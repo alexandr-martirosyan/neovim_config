@@ -59,6 +59,9 @@ M.check = function()
 		if st.system then
 			where[#where + 1] = "system " .. vim.fn.fnamemodify(st.system, ":~")
 		end
+		if st.broken then
+			h.warn(tool.name .. ": " .. vim.fn.fnamemodify(st.broken, ":~") .. " is on the search path but doesn't run (ignored)")
+		end
 		if st.active then
 			local text = tool.name .. ": " .. table.concat(where, ", ") .. " — Neovim uses " .. st.active
 			if #where > 1 then

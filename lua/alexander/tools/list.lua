@@ -5,6 +5,7 @@
 --   bins     programs the tool provides (the first one is used to find existing copies)
 --   purpose  short description
 --   mason    Mason's package name (to show Mason's copy; Mason is the second choice after ours)
+--   verify   true: a copy found on the system only counts if `<bin> --version` runs successfully
 --   one source:
 --     npm    = { "package", ... }   JavaScript tools: `npm install` into the tool's own folder
 --     pypi   = "package"            Python tools: `uv tool install` into the tools folder
@@ -55,6 +56,9 @@ return {
 		bins = { "rust-analyzer" },
 		purpose = "Rust language server",
 		mason = "rust-analyzer",
+		-- rustup puts a stand-in rust-analyzer in ~/.cargo/bin that fails unless the component is added; a system copy
+		-- only counts if `rust-analyzer --version` works.
+		verify = true,
 		github = {
 			repo = "rust-lang/rust-analyzer",
 			assets = {

@@ -14,7 +14,10 @@ local lazy_config = {
 	-- (Nov 2026). 15 min leaves room for slower machines; only a hung git command waits longer.
 	git = { timeout = 900 },
 	rocks = {
-		hererocks = true, -- recommended if you do not have global installation of Lua 5.1.
+		-- hererocks = true, -- recommended if you do not have global installation of Lua 5.1.
+		-- Off: no plugin here needs a Lua rock (image.nvim's `magick` rock is unused with processor = "magick_cli"),
+		-- and hererocks would compile Lua 5.1 + luarocks on every new machine. Turn on again if a plugin needs a rock.
+		enabled = false,
 	},
 
 	performance = {

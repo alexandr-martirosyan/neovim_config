@@ -58,7 +58,12 @@ end
 M.config = function(_, opts)
 	local telescope = require("telescope")
 	telescope.setup(opts)
-	telescope.load_extension("fzf")
+	-- telescope.load_extension("fzf")
+	-- fzf-native is built with `make`; where that failed (no make, e.g. Windows on ARM) Telescope keeps its own sorter
+	-- instead of failing its whole setup.
+	if not pcall(telescope.load_extension, "fzf") then
+		vim.notify("telescope-fzf-native isn't built (needs make); using Telescope's built-in sorter.", vim.log.levels.INFO)
+	end
 	telescope.load_extension("frecency")
 	telescope.load_extension("ui-select")
 

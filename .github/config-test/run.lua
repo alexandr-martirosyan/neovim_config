@@ -22,25 +22,14 @@ vim.notify = function(msg, level)
 end
 say(("System: %s %s, %s"):format(vim.uv.os_uname().sysname, vim.uv.os_uname().machine, tostring(vim.version())))
 
--- 1. Every plugin is installed; every build step succeeds.
+-- 1. Every plugin is installed.
 local Config = require("lazy.core.config")
-local with_build = {}
 for name, plugin in pairs(Config.plugins) do
 	if not plugin._.installed then
 		fail("plugin not installed: " .. name)
-	elseif plugin.build then
-		with_build[#with_build + 1] = name
 	end
 end
-say(("plugins: %d active, %d with a build step: %s"):format(vim.tbl_count(Config.plugins), #with_build, table.concat(with_build, ", ")))
-require("lazy").build({ plugins = with_build, wait = true, show = false })
-for _, name in ipairs(with_build) do
-	for _, task in ipairs(Config.plugins[name]._.tasks or {}) do
-		if task:has_errors() then
-			fail(("build of %s: %s"):format(name, vim.trim(task:get_log(vim.log.levels.ERROR) or "?"):gsub("\n", " | "):sub(1, 300)))
-		end
-	end
-end
+say(("plugins: %d active, all installed"):format(vim.tbl_count(Config.plugins)))
 
 -- 2. Tools (own installer).
 local tools = require("alexander.tools")
@@ -74,6 +63,40 @@ end
 say("loaded: " .. #vim.tbl_filter(function(p)
 	return p._.loaded
 end, vim.tbl_values(Config.plugins)) .. " plugins")
+
+-- Build results really exist (lazy keeps no build log after the run). Required ones fail the test, optional extras
+-- (the plugin works without them) are warnings.
+local ext = vim.fn.has("win32") == 1 and "dll" or "so"
+local root_dir = Config.options.root
+local builds = {
+	{ "avante.nvim (native libraries)", true, function()
+		return pcall(require, "avante_acp")
+	end },
+	{ "nvim-treesitter (test parsers)", true, function()
+		for _, lang in ipairs(require("alexander.plugins.nvim-treesitter.nvim-treesitter").parsers) do
+			if not pcall(vim.treesitter.language.add, lang) then
+				return false, lang
+			end
+		end
+		return true
+	end },
+	{ "telescope-fzf-native (fast sorter)", false, function()
+		return vim.uv.fs_stat(root_dir .. "/telescope-fzf-native.nvim/build/libfzf." .. ext) ~= nil
+	end },
+	{ "LuaSnip jsregexp (regex transforms)", false, function()
+		return pcall(require, "luasnip-jsregexp")
+	end },
+}
+for _, b in ipairs(builds) do
+	local ok_build, detail = b[3]()
+	if ok_build then
+		say("ok   build: " .. b[1])
+	elseif b[2] then
+		fail("build missing: " .. b[1] .. (type(detail) == "string" and (" (" .. detail .. ")") or ""))
+	else
+		warnings[#warnings + 1] = "optional build missing: " .. b[1]
+	end
+end
 
 -- 4. Real files: language server attaches, Treesitter colours, formatting.
 local root = vim.fn.tempname()
@@ -110,6 +133,10 @@ for _, f in ipairs(files) do
 			lsp = f[3]
 		else
 			fail(f[1] .. ": language server " .. f[3] .. " did not attach")
+			local log = vim.fn.readfile(vim.lsp.log.get_filename())
+			for k = math.max(1, #log - 12), #log do
+				say("     lsp.log: " .. log[k]:sub(1, 220))
+			end
 		end
 	end
 	say(("ok   %-12s treesitter=%s lsp=%s"):format(f[1], tostring(ts), lsp))

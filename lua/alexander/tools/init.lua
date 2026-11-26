@@ -128,6 +128,18 @@ local function mason_version(tool)
 	return id and id:match("@([^@]+)$") or nil
 end
 
+-- Whether a program runs (`--version` exits 0); remembered for the session.
+local works_cache = {}
+local function works(path)
+	if works_cache[path] == nil then
+		local ok, res = pcall(function()
+			return vim.system({ path, "--version" }, { text = true, timeout = 5000 }):wait()
+		end)
+		works_cache[path] = ok and res.code == 0
+	end
+	return works_cache[path]
+end
+
 ---Where a tool is available: our copy, Mason's, the system's, and which one Neovim uses.
 function M.status(tool)
 	local name = tool.bins[1]
@@ -135,10 +147,15 @@ function M.status(tool)
 	local own = receipt and M.find_in(M.bin, name) and receipt or nil
 	local mason = M.find_in(M.mason_bin, name)
 	local system = M.find_in(system_path or vim.env.PATH, name)
+	local broken
+	if system and tool.verify and not works(system) then
+		broken, system = system, nil -- e.g. rustup's stand-in without the component
+	end
 	return {
 		own = own,
 		mason = mason and { path = mason, version = mason_version(tool) } or nil,
 		system = system,
+		broken = broken,
 		active = own and "ours" or mason and "Mason" or system and "system" or nil,
 	}
 end
