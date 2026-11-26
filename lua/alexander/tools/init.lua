@@ -359,19 +359,16 @@ local function asset_for(tool)
 	end
 end
 
+-- Newest release tag from the redirect of github.com/<repo>/releases/latest (to .../releases/tag/<tag>). Not the
+-- GitHub API: that allows only 60 requests an hour per address without login (shared on VPNs and CI machines).
 local function github_latest(tool, cb)
-	local args = { "curl", "-fsSL", "-H", "Accept: application/vnd.github+json" }
-	local token = vim.env.GITHUB_TOKEN or vim.env.GH_TOKEN
-	if token and token ~= "" then
-		vim.list_extend(args, { "-H", "Authorization: Bearer " .. token })
-	end
-	args[#args + 1] = "https://api.github.com/repos/" .. tool.github.repo .. "/releases/latest"
-	run(args, {}, function(res)
-		local ok, data = pcall(vim.json.decode, res.stdout or "")
-		if res.code ~= 0 or not ok or type(data) ~= "table" or not data.tag_name then
+	local url = "https://github.com/" .. tool.github.repo .. "/releases/latest"
+	run({ "curl", "-sSIL", "-o", is_win and "NUL" or "/dev/null", "-w", "%{url_effective}", url }, {}, function(res)
+		local tag = res.code == 0 and (res.stdout or ""):match("/releases/tag/([^/%s]+)%s*$")
+		if not tag then
 			return cb(nil, "GitHub: no release found for " .. tool.github.repo .. " (" .. first_line(res) .. ")")
 		end
-		cb(data.tag_name)
+		cb(tag)
 	end)
 end
 
