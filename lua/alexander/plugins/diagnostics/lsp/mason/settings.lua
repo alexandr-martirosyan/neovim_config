@@ -44,7 +44,8 @@ M.servers = {
 	"pyright",
 	"denols",
 	"eslint",
-	"ts_ls",
+	-- "ts_ls", -- typescript-language-server: needs TypeScript ≤ 6 (no tsserver in TypeScript 7)
+	"tsc", -- TypeScript 7's own language server (installed by lua/alexander/tools: `typescript`)
 	"typos_lsp",
 	"dockerls",
 	"tombi",

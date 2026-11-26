@@ -1,0 +1,51 @@
+# Tests the config's own tool installer (lua/alexander/tools) on fresh machines. Manual or on pushes that change it.
+name: tools-test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "lua/alexander/tools/**"
+      - ".github/tools-test/**"
+      - ".github/workflows/tools-test.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Neovim (stable)
+        shell: bash
+        run: |
+          case "$RUNNER_OS-$RUNNER_ARCH" in
+            Linux-X64) f=nvim-linux-x86_64.tar.gz; d=nvim-linux-x86_64 ;;
+            macOS-ARM64) f=nvim-macos-arm64.tar.gz; d=nvim-macos-arm64 ;;
+            Windows-X64) f=nvim-win64.zip; d=nvim-win64 ;;
+            Windows-ARM64) f=nvim-win-arm64.zip; d=nvim-win-arm64 ;;
+          esac
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/neovim/neovim/releases/download/stable/$f"
+          case "$f" in *.zip) unzip -q "$RUNNER_TEMP/$f" -d "$RUNNER_TEMP" ;; *) tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" ;; esac
+          echo "$RUNNER_TEMP/$d/bin" >> "$GITHUB_PATH"
+      - name: Install uv (unix)
+        if: runner.os != 'Windows'
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install uv (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+          "$env:USERPROFILE\.local\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Health check (before)
+        run: nvim --headless -u .github/tools-test/init.lua "+checkhealth alexander.tools" "+w! health.txt" +qa && cat health.txt
+        shell: bash
+      - name: Install all tools, start them by name, start language servers
+        run: nvim --headless -u .github/tools-test/init.lua -c "luafile .github/tools-test/run.lua"
+        shell: bash

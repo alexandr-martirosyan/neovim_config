@@ -6,6 +6,8 @@ M.opts = {
 		icons = { package_pending = " ", package_installed = " ", package_uninstalled = " " },
 	},
 	max_concurrent_installers = 10,
+	-- The search path is set by lua/alexander/tools (ours → Mason → system); Mason must not put itself first.
+	PATH = "skip",
 }
 
 M.InstallAll = function()
@@ -25,10 +27,12 @@ end
 
 M.config = function(_, opts)
 	require("mason").setup(opts)
-	vim.api.nvim_create_user_command("MasonInstallAll", M.InstallAll, {})
-	vim.api.nvim_create_user_command("MasonReinstallAll", function()
-		vim.cmd("MasonInstall --force " .. table.concat(settings.ensure_installed, " "))
-	end, {})
+	-- Replaced by the config's own installer (:ToolsInstall / :ToolsInstallAll, lua/alexander/tools). Mason stays
+	-- for browsing and quick installs (:Mason), and is the second source after our tools.
+	-- vim.api.nvim_create_user_command("MasonInstallAll", M.InstallAll, {})
+	-- vim.api.nvim_create_user_command("MasonReinstallAll", function()
+	-- 	vim.cmd("MasonInstall --force " .. table.concat(settings.ensure_installed, " "))
+	-- end, {})
 	vim.g.mason_binaries_list = settings.ensure_installed
 end
 
