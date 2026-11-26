@@ -1,0 +1,56 @@
+# Tests the whole config on fresh machines: lazy.nvim installs every plugin (lockfile versions, with builds), the
+# own installer installs the tools, every plugin is loaded, real files get language servers / Treesitter /
+# formatting, health checks. Runs on pushes to the test branch only. Treesitter installs only a few parsers here.
+name: config-test
+on:
+  push:
+    branches: [tools-installer-test]
+permissions:
+  contents: read
+jobs:
+  config:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      XDG_CONFIG_HOME: ${{ github.workspace }}
+      NVIM_TS_PARSERS: lua,vim,vimdoc,query,markdown,markdown_inline,json,typescript,python,rust
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: nvim
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Neovim (stable)
+        shell: bash
+        run: |
+          case "$RUNNER_OS-$RUNNER_ARCH" in
+            Linux-X64) f=nvim-linux-x86_64.tar.gz; d=nvim-linux-x86_64 ;;
+            macOS-ARM64) f=nvim-macos-arm64.tar.gz; d=nvim-macos-arm64 ;;
+            Windows-X64) f=nvim-win64.zip; d=nvim-win64 ;;
+            Windows-ARM64) f=nvim-win-arm64.zip; d=nvim-win-arm64 ;;
+          esac
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/neovim/neovim/releases/download/stable/$f"
+          case "$f" in *.zip) unzip -q "$RUNNER_TEMP/$f" -d "$RUNNER_TEMP" ;; *) tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" ;; esac
+          echo "$RUNNER_TEMP/$d/bin" >> "$GITHUB_PATH"
+      - name: Install uv (unix)
+        if: runner.os != 'Windows'
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install uv (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+          "$env:USERPROFILE\.local\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Install tree-sitter CLI (builds the parsers)
+        run: npm install -g tree-sitter-cli
+      - name: Install plugins (lazy.nvim, lockfile versions)
+        shell: bash
+        run: nvim --headless "+Lazy! restore" +qa 2>&1 | tail -60
+      - name: Test the whole config
+        shell: bash
+        run: nvim --headless -c "luafile $XDG_CONFIG_HOME/nvim/.github/config-test/run.lua"

@@ -5,7 +5,7 @@ every shortcut and where it is defined, every plugin and what it does here, and 
 the repository. It is a reference for people and AI assistants working on this config.
 
 > **Snapshot.** Fully checked against commit `3abb37c` (2026-10-12), then updated with every later
-> change, up to and including CHANGELOG section 27 (2026-11-12). Verified by reading every file and by inspecting a running
+> change, up to and including CHANGELOG section 29 (2026-11-26). Verified by reading every file and by inspecting a running
 > Neovim (loaded plugins, real key mappings, buffer-local LSP/Kulala mappings).
 >
 > **Freshness check.** Compare the last commit that changed this file with the last commit that
@@ -22,7 +22,8 @@ the repository. It is a reference for people and AI assistants working on this c
 
 Related files: `AGENTS.md` (current state, the owner's rules for changes, open items),
 `CHANGELOG.md` (history in plain language), `MIGRATION_NOTES.md` (technical history),
-`TMUX_PLAN.md` (tmux setup, finished; § Final state), `README.md` (short overview).
+`TMUX_PLAN.md` (tmux setup, finished; § Final state), `AVANTE_BUILTIN_LOGINS.md` (Avante's own subscription
+logins and auto-suggestions — not enabled, notes for a decision), `README.md` (short overview).
 
 ---
 
@@ -39,11 +40,11 @@ Related files: `AGENTS.md` (current state, the owner's rules for changes, open i
 | Completion | blink.cmp 1.x (+ LuaSnip, Copilot, lazydev, dadbod, Avante sources) |
 | Pickers | Telescope (fzf-native, frecency, ui-select) |
 | Files | neo-tree (sidebar), Oil (floating, `-`), Harpoon |
-| LSP | Neovim built-in `vim.lsp` + nvim-lspconfig configs + Mason / mason-lspconfig |
+| LSP | Neovim built-in `vim.lsp` + nvim-lspconfig configs; tools from the config's own installer (`lua/alexander/tools`), Mason as second source |
 | Format / lint | Conform (manual only, `<leader>fm`), nvim-lint (automatic) |
 | Syntax | nvim-treesitter **main** branch, every parser installed |
 | Git | gitsigns, Neogit (+ diffview), LazyGit, Telescope git pickers |
-| AI | Avante (Codex or Claude via ACP), CodeCompanion (chat: Claude/Codex via ACP; inline: Copilot fallback), Copilot completions; no local AI (templates only) |
+| AI | Avante (Codex or Claude via ACP, ChatGPT login), CodeCompanion (chat: Claude/Codex via ACP; inline/cmd/background: local AI → Copilot Free → off), Copilot completions; local AI servers (oMLX/vLLM, llama.cpp, LM Studio) detected when running |
 | Other tools | Kulala (HTTP client), vim-dadbod-ui (databases), toggleterm, grug-far, auto-session, image.nvim |
 | UI | lualine (global statusline + winbar), Barbar tabs (owner's fork), Noice, which-key, alpha start screen |
 
@@ -63,6 +64,7 @@ Related files: `AGENTS.md` (current state, the owner's rules for changes, open i
 │   │   │   ├── diagnostics-commands.lua  vim.diagnostic.config + 2 commands
 │   │   │   ├── mappings.lua              core key mappings
 │   │   │   └── lazy.lua                  lazy.nvim bootstrap + settings
+│   │   ├── tools/                -- own tool installer: init.lua (installer, :Tools), list.lua (recipes), health.lua
 │   │   └── plugins/              -- one folder per plugin (or group), see below
 │   └── other-user/.gitkeep       -- placeholder: another user folder can be selected in init.lua
 ├── lazy-lock.json                -- exact plugin commits (tracked)
@@ -71,7 +73,7 @@ Related files: `AGENTS.md` (current state, the owner's rules for changes, open i
 ├── .stylua.toml                  -- Lua formatting: tabs, width 2, 120 columns, double quotes, always parens
 ├── .gitignore                    -- build artefacts, .DS_Store, .nvimlog/nvim.log (lazy-lock.json is tracked)
 ├── AGENTS.md, CLAUDE.md          -- AI assistant notes (CLAUDE.md only imports AGENTS.md)
-└── CONFIG_GUIDE.md, CHANGELOG.md, MIGRATION_NOTES.md, README.md, TMUX_PLAN.md
+└── CONFIG_GUIDE.md, CHANGELOG.md, MIGRATION_NOTES.md, README.md, TMUX_PLAN.md, AVANTE_BUILTIN_LOGINS.md
 ```
 
 ### Plugin folder pattern
@@ -88,7 +90,7 @@ Related files: `AGENTS.md` (current state, the owner's rules for changes, open i
 
 | Folder | Contents |
 |---|---|
-| `ai/` | `init.lua` = specs for avante.nvim, codecompanion.nvim, render-markdown.nvim, img-clip.nvim; `avante/avante.lua`, `avante/file_reference.lua` (shared helper), `codecompanion/codecompanion.lua` |
+| `ai/` | `init.lua` = specs for avante.nvim, codecompanion.nvim, render-markdown.nvim, img-clip.nvim; `avante/avante.lua`, `avante/file_reference.lua` (shared helper), `codecompanion/codecompanion.lua`, `local_ai.lua` (local AI servers, shared by Avante and CodeCompanion) |
 | `blink-cmp/` | blink.cmp + blink.compat specs; `blink-cmp.lua` = all completion options |
 | `colorschemes/` | catppuccin spec with options inline (no separate module) |
 | `comments/` | ts-comments.nvim + Comment.nvim specs; `ts-comments.lua`, `comment-nvim.lua` |
@@ -226,8 +228,9 @@ All mappings are listed in section 6. Commented-out mappings (kept intentionally
 ### 4.7 User commands defined by this config
 
 `:DiagnosticsToggle`, `:DiagnosticsToggleVirtualText` (diagnostics-commands.lua),
-`:MasonInstallAll` (install missing tools from the list), `:MasonReinstallAll` (force-reinstall the
-list) (`diagnostics/lsp/mason/init.lua`). All other commands come from plugins.
+`:Tools`, `:ToolsInstall [name…]`, `:ToolsInstallAll`, `:ToolsUpdate [name…]`, `:ToolsUninstall name…`, `:ToolsLog`
+(`lua/alexander/tools/init.lua`, see 7.26; `:MasonInstallAll`/`:MasonReinstallAll` are commented out), `:LocalAI` (pick the local AI tool for `auto_local`; `configs/mappings.lua`,
+code in `ai/local_ai.lua`). All other commands come from plugins.
 
 ---
 
@@ -449,6 +452,9 @@ Built-in help for keys: `<leader>?` (buffer-local keys via which-key), `<leader>
 | `<leader>icp` | n, x | prompt the CLI |
 | `<leader>ics` | n, x | send current context (`#{this}`) to the CLI |
 | `<leader>icd` | n | send diagnostics to the CLI and submit "Can you fix these?" |
+
+**AI: local servers** — `configs/mappings.lua` (code in `ai/local_ai.lua`): `<leader>il` / `:LocalAI` lists oMLX/vLLM,
+llama.cpp and LM Studio with ✓ running (model) / ✗ not running, and pins one for `auto_local` (or back to automatic).
 
 **Harpoon (`<leader>j…`)** — `harpoon/harpoon.lua` (lazy): `<leader>ja` add file, `<leader>jj` quick menu.
 
@@ -692,10 +698,11 @@ only as blink menu items (blink-copilot). Login: `:Copilot auth`. Next-edit sugg
 
 ### 7.4 LSP — `diagnostics/lsp/`
 
-- Activation: mason-lspconfig `automatic_enable` = the approved list in `mason/settings.lua`
-  `M.servers`: `lua_ls`, `solidity_ls_nomicfoundation`, `rust_analyzer`, `pyright`, `denols`, `eslint`,
-  `ts_ls`, `typos_lsp`, `dockerls`, `tombi`. Installing another server through Mason does not enable it;
-  add it to `M.servers`. `M.disabled_servers` in `lspconfig/init.lua` can switch one off.
+- Activation: the approved list in `mason/settings.lua` `M.servers`: `lua_ls`, `solidity_ls_nomicfoundation`,
+  `rust_analyzer`, `pyright`, `denols`, `eslint`, `tsc` (TypeScript 7's own server; `ts_ls` commented — it needs
+  TypeScript ≤ 6), `typos_lsp`, `dockerls`, `tombi`. mason-lspconfig `automatic_enable` covers Mason-installed
+  servers; `mason-lspconfig/init.lua` `M.enable_found()` enables every approved server whose program is found
+  from any source (our tools, Mason, system) — also run after `:ToolsInstall`. Another server: add it to `M.servers`. `M.disabled_servers` in `lspconfig/init.lua` can switch one off.
 - Per-server overrides (`lsp/lspconfig/<server>.lua`, applied with `vim.lsp.config`):
   - `lua_ls`: global `vim`, `workspace.checkThirdParty = false` (lazydev provides libraries).
   - `rust_analyzer`: proc macros on, check command `clippy`.
@@ -706,12 +713,10 @@ only as blink menu items (blink-copilot). Login: `:Copilot auth`. Next-edit sugg
   - `circom-lsp`: custom server, opt-in via `M.enable_circom = false` in `mason/settings.lua`.
 - On attach: semantic tokens disabled (Treesitter colours win), buffer mappings (6.3), code lens enabled
   when supported, capabilities with `positionEncodings = { "utf-16" }`.
-- Mason tool list (`M.ensure_installed`, installed with `:MasonInstallAll`): stylua,
-  lua-language-server, solhint, nomicfoundation-solidity-language-server, rust-analyzer, pyright,
-  flake8, black, deno, prettier, eslint-lsp, typescript-language-server, typos-lsp,
-  dockerfile-language-server, hadolint, circom-lsp, tombi. Mason UI: custom icons, 10 parallel installs.
-  kulala-fmt is not from Mason (its Mason package uses the abandoned `@mistweaverco` npm name, stuck at 4.5.3,
-  whose engine download is gone): global npm `@dont-be-evil-company/kulala-fmt` (commented in the list).
+- Tools come from the config's own installer (7.26, list in `lua/alexander/tools/list.lua`). Mason stays for
+  browsing and quick installs and is the second source: `PATH = "skip"` (the installer orders the search path),
+  `M.ensure_installed` kept for reference, `:MasonInstallAll`/`:MasonReinstallAll` commented out. Mason UI:
+  custom icons, 10 parallel installs.
 - lazydev (Lua files): Neovim/plugin types, `vim.uv` types via luv, go-to-definition into the config's own
   modules (requires lazydev's main branch).
 - Observed on a Lua file: clients `lua_ls` and `typos_lsp` attach.
@@ -828,18 +833,23 @@ Telescope `<leader>gt` status / `<leader>cm` commits.
   native libraries with cargo (incl. `avante_acp`, required for ACP since Nov 2026).
   Behaviour: automatic keymaps off (all keys defined in `avante.lua`), no auto suggestions, no auto-apply,
   minimal diffs, current file auto-added, tool permissions not auto-approved, inline confirmation buttons,
-  follows agent locations. Second ACP provider `claude-code` (`claude-agent-acp`, Claude Pro via the `claude` CLI
-  login; switch with `<leader>iap`). History in `stdpath("data")/avante`. Commented templates for local servers
-  (`local-openai`, `local-anthropic`: oMLX :8000, llama.cpp :8080, LM Studio :1234) are in `avante.lua`. `gR` opens file references (shared helper `file_reference.lua`, also used by CodeCompanion's
+  follows agent locations. Built-in provider `openai` with `auth_type = "subscription"` (Avante's own ChatGPT
+  login: `:Avante chatgpt login`, default model gpt-6-luna; Avante's own assistant, not an ACP agent; auto-suggestions
+  stay off, see `AVANTE_BUILTIN_LOGINS.md`). Second ACP provider `claude-code` (`claude-agent-acp`, Claude Pro via the `claude` CLI
+  login; switch with `<leader>iap`). History in `stdpath("data")/avante`. Local providers `omlx_vllm`, `llama_cpp`,
+  `lm_studio`, `auto_local` from `ai/local_ai.lua` (see 7.16 Local AI). Commented templates for local servers
+  (`local-openai`, `local-anthropic`) are still in `avante.lua`. `M.config` = setup + `local_ai.hook_avante()`. `gR` opens file references (shared helper `file_reference.lua`, also used by CodeCompanion's
   "go to file": finds the path in `[](…)`, `<…>`, backticks, quotes or words; resolves relative to cwd,
   project roots and open files; opens in an existing normal code window or a vertical split).
 - **CodeCompanion** (`^19.0.0`): chat uses the ACP adapter `claude_code` (`claude-agent-acp`, Claude Pro via the
-  `claude` CLI login; `ga` in a chat switches to `codex`); inline/cmd/background have no adapter set, so
-  CodeCompanion falls back to its default GitHub Copilot (they need a plain HTTP API, which the subscriptions don't
-  include; ACP agents only work in the chat); ACP adapter `codex` (`codex-acp`, chat-gpt auth); CLI agents `codex`
+  `claude` CLI login; its `CLAUDE_CODE_OAUTH_TOKEN` env is a function returning the variable only when set —
+  the default passed the variable's name as the token when unset → 401; `ga` in a chat switches to `codex`); inline/cmd/background use `auto_local`
+  (they need a plain HTTP API, which the subscriptions don't include; ACP agents only work in the chat): a running
+  local server, else Copilot Free, else CodeCompanion's own request error (see 7.16 Local AI); HTTP adapters `omlx_vllm`,
+  `llama_cpp`, `lm_studio`, `auto_local` (`ga`; model read from the server by the adapter itself); ACP adapter `codex` (`codex-acp`, chat-gpt auth); CLI agents `codex`
   (default, `codex --no-alt-screen --search`) and `claude_code` (`claude`; `:CodeCompanionCLI agent=claude_code`).
   Log level ERROR. Commented templates for local servers (`local_openai` via `openai_compatible`, `local_anthropic`
-  via `anthropic`; oMLX :8000, llama.cpp :8080, LM Studio :1234) are in `codecompanion.lua`. mcphub is a dependency awaiting configuration (`TODO`).
+  via `anthropic`) are still in `codecompanion.lua`. mcphub is a dependency awaiting configuration (`TODO`).
 - **render-markdown**: Markdown rendering in `markdown`, `codecompanion`, `Avante` buffers.
 - **img-clip**: image paste into CodeCompanion (Markdown link, absolute path, no name prompt) and Avante
   (drag & drop in Insert mode, absolute path).
@@ -875,6 +885,42 @@ backend). `~/.tmux.conf` has `terminal-features …:sixel` and `allow-passthroug
 are read-only (`i` shows E21). Known limitation inside tmux (accepted by the owner): tmux drops a
 picture when Neovim rewrites any cell in its area (popup closing, buffer switch, opening it after another
 file) and image.nvim does not notice, so it stays gone until Neovim restarts. Yazi previews work in tmux.
+
+#### Local AI — `ai/local_ai.lua`
+
+- Tools (named after the tool, default port; edit `M.tools` to change): `omlx_vllm` :8000 (oMLX or vLLM),
+  `llama_cpp` :8080 (llama.cpp `llama-server`; llamafile/llama-swap use the same port), `lm_studio` :1234; plus
+  `auto_local` = the first running one, or the one pinned with `:LocalAI` / `<leader>il` (session only).
+- Nothing is checked at startup. Each use asks the server (`curl`, 1 s limit; answer cached 5 s; cache cleared after a
+  failed CodeCompanion request), so servers started/stopped while Neovim runs are picked up without a restart.
+- Model: read from the server, never one that would have to be loaded. oMLX: only models its `/v1/models/status` marks
+  `loaded: true` (its `/v1/models` lists every model on disk and loads on demand); vLLM (same port, no such endpoint):
+  plain `/v1/models`. LM Studio: only models its `/api/v0/models` marks `loaded` (its `/v1/models` lists downloaded ones
+  and would JIT-load them). llama.cpp: `/v1/models`. Running but none loaded → "<tool> is running but has no model
+  loaded" (treated like not running). Helpers (oMLX draft models for speculative decoding, `is_helper`) and non-chat
+  models (embedding, reranker, audio) are skipped; with several loaded chat models the most recently used one
+  (oMLX `last_access`) is taken — choose another with `:LocalAI` (asks which model) or, in a CodeCompanion chat, `ga`. oMLX here listens on 127.0.0.1 with `skip_api_key_verification`, so the dummy key works (if that is turned
+  off, oMLX would need its API key).
+- Nothing usable running (no server, or no model loaded): no extra messages — the plugins behave as usual and the
+  request fails with their own error (CodeCompanion "[Inline] Request failed … curl: (7)", Avante "HttpError … error
+  sending request"); nothing breaks. The owner chose this over friendly pre-checks (option B, 2026-11-12).
+- **Never makes a server load a model:** oMLX and LM Studio load any model a request names (oMLX may even evict
+  another one; it has no setting to refuse). So right before **every** request the server is asked again (no cache):
+  the current model is kept if still loaded, otherwise the loaded one is used; nothing loaded → nothing is sent.
+- CodeCompanion inline / `:CodeCompanionCmd` / background use `auto_local`: local server → Copilot Free (login file in
+  `~/.config/github-copilot`) → CodeCompanion's own error. The adapter's `handlers.setup` (run by CodeCompanion before
+  each request) does the per-request check and sets `parameters.model`; nothing loaded → returns false
+  ("Failed to setup adapter"). No hook.
+- Avante: `<leader>iap` → a local provider (placeholder model `loaded-model`). The one hook (`avante.lua` `M.config` →
+  `local_ai.hook_avante`) wraps `avante.libs.rig_client.start`, Avante's request step: it fills in the address and the
+  loaded model and clears the inherited ChatGPT extras (`reasoning_effort`, 16k output limit); nothing loaded →
+  `on_stop` error ("… has no model loaded"), nothing sent. Needed because Avante takes `model`/`endpoint` only as fixed
+  strings (rig_client: "Provider model is not set"; oMLX's request schema requires `model`). If an Avante update
+  removes `rig_client.start`, one warning and only local AI is affected.
+- A request already running when the server is stopped ends with one CodeCompanion/Avante error; nothing retries.
+- Tested with fake servers (no model loaded): plugin errors when nothing runs, Copilot fallback, oMLX/LM Studio
+  loaded-only (helper/embedding/unloaded skipped, most recent chosen), auto switching between ports, `:LocalAI` pin,
+  start/stop within one session.
 
 ### 7.20 HTTP client (Kulala) — `kulala/`
 
@@ -921,6 +967,36 @@ See 4.4. Tested cases: a 2.4 MB file and a minified file are protected, also aft
 After `nvim .` the leftover `[No Name]` is removed once a real file opens; empty buffers created later
 are kept.
 
+### 7.26 Tool installer — `lua/alexander/tools/`
+
+Replaces Mason as the installer of the editor tools (language servers, formatters, linters); outside programs
+(git, rg, fd, node, lazygit …) are only checked.
+- **Where:** `stdpath("data")/tools` (`NVIM_TOOLS_DIR` overrides it, for tests): `packages/<tool>/` + `receipt.json`
+  (source, version), launchers in `bin/` (unix: `#!/bin/sh exec`; Windows: `.cmd`). Never global, never sudo, never
+  automatic.
+- **Search path** (`setup()` in `lua/alexander/init.lua`, before plugins): ours (`tools/bin`) → Mason (`mason/bin`)
+  → system. Mason/system copies are used as they are and never changed.
+- **Sources** (`list.lua`, one recipe per tool): JavaScript tools via `npm install --prefix packages/<tool>`;
+  Python tools via `uv tool install` (`UV_TOOL_DIR`/`UV_TOOL_BIN_DIR` inside the tools folder); native programs
+  from the official GitHub release (newest tag read from the `github.com/<repo>/releases/latest` redirect — not the
+  API, which allows 60 requests/hour per address), the file for this system (`darwin/linux/win` × `arm64/x64`,
+  Linux `_gnu`/`_musl`; ARM falls back to x64 on Windows and on macOS with Rosetta 2), unpacked with tar/unzip/gzip
+  (Windows: the built-in `System32\tar.exe`, since Git's GNU tar reads `C:` as a host). cargo only if a tool ever
+  has no ready-made build (none now). circom-lsp: Intel builds only (Rosetta on Apple Silicon; none on Linux ARM).
+- **Tools:** lua-language-server, stylua, rust-analyzer, pyright, black, flake8, typescript (TypeScript 7: `tsc`,
+  its own language server), eslint-lsp (vscode-langservers-extracted), prettier, deno, solidity-language-server,
+  solhint, dockerfile-language-server, hadolint, tombi, typos-lsp, codespell, circom-lsp, kulala-fmt.
+- **Commands:** `:Tools` (window: ✓/✗, ours/Mason/system with versions and unused duplicates; `i` install ours,
+  `u` update, `x` remove ours, `I` install missing, `A` install all ours, `U` update all, `l` log, `r`, `q`),
+  `:ToolsInstall` (no name: tools missing everywhere; with names: our copy even if others exist),
+  `:ToolsInstallAll`, `:ToolsUpdate` (our copies: newest npm/PyPI/GitHub version; others only reported),
+  `:ToolsUninstall`, `:ToolsLog` (`tools/tools.log`). At most 4 installs at a time; results as one notification.
+- **Health:** `:checkhealth alexander.tools` — system (+ Rosetta), search-path order, installers (curl, tar, npm, uv;
+  unzip/gzip on Linux) with the install command for this system, each tool's copies, outside programs.
+- **Tests:** `.github/workflows/tools-test.yml` (manual, or on changes to the installer/test) on fresh Windows x64,
+  Windows ARM, Linux x64 and macOS ARM machines: install all, start each tool by name, start `lua_ls` and `tsc`
+  (`.github/tools-test/`). Also tested locally: macOS, Docker Ubuntu 24.04 ARM and x64.
+
 ---
 
 ## 7.25 tmux companion setup (outside the repo)
@@ -962,7 +1038,7 @@ Neovim ≥ 0.12; git, curl, C compiler, make; **tree-sitter-cli ≥ 0.26.1** (`b
 tree-sitter-cli`); Rust/Cargo (Avante build, LuaSnip jsregexp); `rg`, `fd`; ImageMagick (`magick`);
 a Nerd Font; `lazygit`; database clients for dadbod; `codex` and `codex-acp` on PATH (ChatGPT login); `claude` and
 `claude-agent-acp` (`npm i -g @agentclientprotocol/claude-agent-acp`, Claude login `claude auth login --claudeai`);
-`kulala-fmt` (`npm i -g @dont-be-evil-company/kulala-fmt`); a GitHub
+for the tool installer (7.26): npm (Node), uv, curl, tar (+ unzip, gzip on Linux); a GitHub
 Copilot login (completions, CodeCompanion inline fallback); Node (Copilot, JS tools); Kulala Core license.
 
 ---

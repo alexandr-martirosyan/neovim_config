@@ -223,5 +223,27 @@ See [MIGRATION_NOTES.md](MIGRATION_NOTES.md) for implementation decisions, compa
 - Treesitter: the `cylc` language was dropped upstream and removed; updates no longer print "Parser not available" warnings for it or for Kulala's parser.
 - kulala-fmt (formats `.http` files) now comes from npm at its newest version (4.7.0): the project moved to a new npm name, and Mason's package still points at the old one, whose version can't download the engine it needs and formatted nothing. It updates with your other global npm tools. The new version is stricter about the file format (e.g. a header needs a space after the colon).
 - Removed Mason's `typos` tool (an Intel-only build that couldn't run on this Mac; Neovim doesn't use it). Homebrew's native `typos` (newest) stays.
-- Tested for real: Codex in Avante answered a prompt; Kulala sent requests to public test APIs (200) and `<leader>fm` formatted the file. After logging in to Claude again, Claude in Avante answered too.
+- Tested for real: Codex in Avante answered a prompt; Kulala sent requests to public test APIs (200) and `<leader>fm` formatted the file. After logging in to Claude again, all four AI paths answered a tiny test prompt: Codex and Claude in Avante, and Claude and Codex in CodeCompanion.
+- CodeCompanion's Claude chat (`<leader>icc`) never actually worked: it sent a wrong login token ("401 Invalid bearer token"). Fixed; it now uses your normal `claude` login like Avante does.
+- Avante: new provider `openai` that uses your ChatGPT subscription through Avante's own login (`:Avante chatgpt login` once, then pick `openai` with `<leader>iap`). Codex (ACP) stays the default. Tested after your login: gpt-6-luna answered in 1 s. Note: `<leader>iap` opens a picker (`:AvanteSwitchProvider name` only pre-fills its search).
+- New file `AVANTE_BUILTIN_LOGINS.md`: what Avante's own ChatGPT/Claude/Copilot logins would add (automatic suggestions while typing), the costs and risks, and how to turn them on later. Nothing changed in the config.
 - Opened a fix for Mason's outdated kulala-fmt package: [mason-org/mason-registry#17992](https://github.com/mason-org/mason-registry/pull/17992).
+
+### 28. Local AI in Avante and CodeCompanion
+
+- Local AI servers can be used without editing the config: **oMLX / vLLM** (port 8000), **llama.cpp** (8080) and **LM Studio** (1234). Entries are named after the tool; the model is read from the running server. oMLX and LM Studio: only a model you have loaded is used, so nothing gets loaded by accident (both list every downloaded model and would load the one asked for). Note: Avante always has to send a model name; llama.cpp ignores it, but oMLX, LM Studio and vLLM need the right one, which is why it's read from the server.
+- Avante: pick `omlx_vllm`, `llama_cpp`, `lm_studio` or `auto_local` (first one running) with `<leader>iap`.
+- Neither plugin ever makes oMLX or LM Studio load a model: before every message they check which model is loaded right then. If you load a different model in oMLX mid-session, the next message uses it; if none is loaded, nothing is sent.
+- CodeCompanion: inline edits, `:CodeCompanionCmd` and background tasks now use a running local AI first, then Copilot Free, and if neither is available the request fails with the plugin's usual error (nothing breaks, nothing shown at startup). In a chat, `ga` lists the local tools too.
+- `<leader>il` / `:LocalAI`: shows which tools are running (✓/✗ and the model) and lets you pin one for this session, or go back to automatic.
+- Start or stop a local server while Neovim is open — no restart needed. Stopping it in the middle of a request gives one error for that request only.
+
+### 29. Own tool installer instead of Mason
+
+- Language servers, formatters and linters are now installed by the config itself: `:ToolsInstall` (only what's missing), `:ToolsInstallAll` (our copy of everything), `:ToolsUpdate`, `:ToolsUninstall`, and `:Tools` shows a window with every tool, where it comes from (ours / Mason / system) and which copy Neovim uses.
+- Tools come straight from their makers: JavaScript tools from npm, Python tools through uv, native programs as the official GitHub downloads — always the newest versions, nothing compiled, no admin rights. They live in Neovim's own folder, not globally.
+- Order inside Neovim: ours, then Mason, then whatever is installed on the system. Mason stays for browsing and quick installs (`:Mason`); copies from Mason or the system are used as they are and never changed.
+- `:checkhealth alexander.tools` lists what's missing on a new machine (tools, npm/uv, and outside programs like ripgrep, fd, lazygit, Node) with the install command for that system.
+- Works on macOS, Linux and Windows (tested on fresh machines: macOS, Linux Intel/ARM, Windows Intel/ARM).
+- TypeScript/JavaScript now uses TypeScript 7's own language server (`tsc`); typescript-language-server no longer works with TypeScript 7.
+- Language servers installed by the new installer (or found on the system) now start too — before, only Mason-installed ones did.

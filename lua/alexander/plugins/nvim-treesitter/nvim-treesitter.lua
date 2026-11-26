@@ -4,6 +4,10 @@ local M = {}
 -- ("all" skips parsers upstream marks as unsupported.) Kulala still manages its
 -- own kulala_http parser and queries.
 M.parsers = "all"
+-- Test machines only (.github/workflows/config-test.yml): NVIM_TS_PARSERS="lua,vim,…" installs just those.
+if vim.env.NVIM_TS_PARSERS and vim.env.NVIM_TS_PARSERS ~= "" then
+	M.parsers = vim.split(vim.env.NVIM_TS_PARSERS, ",", { trimempty = true })
+end
 M.opts = {}
 
 M.build = function()

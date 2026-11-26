@@ -487,7 +487,17 @@ Method: (A) version fields of every spec in the pre-Codex backup, (B) each repo'
 - `git.timeout` raised 300 → 900 (cold Avante build ~180 s on M2 Max). `Lazy! build avante.nvim` completes via lazy.
 - Real prompts via `ACPClient:send_prompt` ("Reply with exactly the word OK"): codex → "OK" (end_turn, 4 s);
   claude-code → "Authentication required" (claude CLI `loggedIn: false`, login expired); after the owner's
-  `claude auth login --claudeai`: claude-code → "OK" (6 s).
+  `claude auth login --claudeai`: claude-code → "OK" (6 s). CodeCompanion `:CodeCompanionChat <prompt>`:
+  claude_code → "401 Invalid bearer token": the adapter's `env.CLAUDE_CODE_OAUTH_TOKEN = "CLAUDE_CODE_OAUTH_TOKEN"`
+  isn't an existing env var, so `utils.get_env_vars` falls through to the literal string and the `auth` handler exports
+  it as the token. Override in `codecompanion.lua`: env value is a function returning `vim.env.CLAUDE_CODE_OAUTH_TOKEN`
+  (nil → `auth` returns false → no advertised auth methods → CLI login). Then claude_code "OK" (2 s), codex "OK" (4 s).
+- Avante `providers.openai = { auth_type = "subscription" }` (Rig ChatGPT OAuth via auth.openai.com device/browser flow,
+  creds in `stdpath("data")/avante/chatgpt/`); model left at Avante's default `gpt-6-luna` (present in
+  `rig_client.chatgpt_models()`). Default provider still `codex`; `behaviour.auto_suggestions` still false.
+  Tested after the owner's login: `rig_client.start(Providers.openai, …)` → "OK" (complete, 1 s);
+  `api.switch_provider("openai")`/back works. `:AvanteSwitchProvider` is now a cmdparse command that always opens the
+  selector; a positional arg is only the selector's `default_query` (`--save` persists, `--acp=false` hides ACP).
 - Mason registry PR mason-org/mason-registry#17992: `source.id` → `pkg:npm/%40dont-be-evil-company/kulala-fmt@4.7.0`,
   new homepage; tested with `registries = { "file:<clone>" }` (+ yq) in an isolated `install_root_dir`.
 - Avante's own `:Avante claude login` uses `rig-claude-cloak` 0.46.0: OAuth against claude.ai/api.anthropic.com only
@@ -498,6 +508,78 @@ Method: (A) version fields of every spec in the pre-Codex backup, (B) each repo'
 - Tested: hover from lua_ls, rust_analyzer, ts_ls, pyright, denols, tombi, solidity, dockerls (+ typos_lsp attach);
   conform formats lua/py/ts/toml/http; flake8, hadolint, codespell run; UI start in a pty: no errors; Kulala GET
   jsonplaceholder + POST httpbin → 200, `<leader>fm` formatted the file.
+
+## 8x. Local AI (oMLX/vLLM, llama.cpp, LM Studio)
+
+- New `lua/alexander/plugins/ai/local_ai.lua` (not a lazy spec: lazy only imports `plugins/*` top level). Tool table,
+  `curl --max-time 1` probe with 5 s cache, LM Studio `/api/v0/models` `state == "loaded"` filter (context7: LM Studio
+  docs — with JIT `/v1/models` lists all downloaded models and inference loads them), `resolve(id)`, `:LocalAI` picker.
+- Avante: `providers` = `openai` (ChatGPT login) + `local_ai.avante_providers()` (`__inherited_from = "openai"`,
+  `auth_type = "api_key"` — required, providers/init.lua copies the child's auth_type only when the base is
+  subscription —, `api_key_name = "cmd:echo local"`). `ai/init.lua` avante spec now `config = avante.config`
+  (setup + `hook_avante`): wraps `avante.api.switch_provider` (used by the `:AvanteSwitchProvider` picker's
+  on_select); probes, sets endpoint/model, `rawset(Providers, name, nil)` (providers/init.lua caches `t[k]`, so a
+  changed endpoint was otherwise ignored), calls original with `save = false`, then `extra_request_body = {}` (the
+  deep merge with the `openai` base otherwise sent `reasoning_effort = "medium"`, `max_tokens = 16384`).
+- CodeCompanion: `adapters.http` = `auto_local`, `omlx_vllm`, `llama_cpp`, `lm_studio` (factories extending
+  `openai_compatible` with per-tool url and model; its own `get_models` cache is module-global, so not used).
+  `auto_local` with no server and a Copilot login returns `extend("copilot")` (resolve keeps the key as name; url is
+  api.githubcopilot.com). `interactions.inline/cmd/background.adapter = "auto_local"` (was: unset → copilot).
+  Option A (friendly pre-checks: wrappers around `codecompanion.inline`/`.cmd` and `Chat:change_adapter`, a
+  `CodeCompanionRequestFinished` cache reset, Avante "stay on current") was built and tested, then replaced by option B
+  at the owner's request: no CodeCompanion hooks (`config` removed from the spec), plugins' own errors when nothing
+  runs. Kept: one Avante wrapper for model/endpoint only (rig_client: "Provider model is not set"; oMLX
+  `ChatCompletionRequest.model: str` is required, so the field can't be omitted).
+- Per-request check (2026-11-13, owner's "option 2"): a model chosen earlier may be unloaded later, and oMLX's
+  `pool.get_engine` would load it again (evicting others; no setting forbids it; `SubKeyEntry` has no model limits).
+  `M.models(tool, fresh)` / `M.resolve(id, current, fresh)` (keep `current` if still loaded). Avante wrapper moved from
+  `avante.api.switch_provider` to `avante.libs.rig_client.start` (called by `llm.request` for every non-ACP request):
+  identifies local providers by `rawget(Providers, id) == provider`, sets endpoint/model/`extra_request_body = {}` on the
+  cached provider, or `handler_opts.on_stop({ reason = "error" })` + return nil (rig_client's own error path). CodeCompanion
+  adapters: `handlers.setup` re-checks (`http.lua` `prepare_adapter` runs setup on a copy before `merge_body`, which
+  reads `adapter.parameters`), sets `parameters.model`, returns false when nothing is loaded, else calls
+  `openai_compatible`'s setup. Tested with a fake oMLX switching A → B → none mid-session: Avante A, B, nothing sent;
+  chat A, B, nothing sent ("Failed to setup adapter"); inline C — every request named a loaded model.
+- oMLX (source: Homebrew `omlx` HEAD-17fce1d, `server.py`): `/v1/models` lists all available models (no load
+  state) and `pool.get_engine` loads on demand; `/v1/models/status` returns `models[].loaded`. `omlx_vllm` now uses
+  `loaded_api = "/v1/models/status"` (vLLM: 404 → falls back to `/v1/models`). `model.model_fallback` (off here)
+  would swap an unknown model for oMLX's default model (loading it). Auth: `auth.api_key` set,
+  `skip_api_key_verification = true` + host 127.0.0.1 → requests without the key are accepted. Tested with fake
+  servers: loaded model chosen over an unloaded one; none loaded → message; vLLM-like → served model.
+  `engine_pool.get_status()` sorts by id and reports `is_helper` (draft models loaded beside the main one),
+  `engine_type` (`batched`/`vlm` chat; `embedding`, `reranker`, `decision`, `audio_*`), `last_access`. Detection skips
+  helpers/non-chat and sorts loaded chat models by `last_access` desc (tested: helper, embedding, unloaded ignored;
+  most recent of two chosen).
+- `configs/mappings.lua`: `:LocalAI`, `<leader>il`.
+- Tests (fake OpenAI-style servers in Python, no model loaded; real config): no startup notify; inline soft message
+  (Copilot hidden via `CODECOMPANION_TOKEN_PATH`); chat `ga` and Avante keep current when down; llama.cpp model
+  detected, Avante request "OK" without extras; `auto_local` 8080 → 8000 after restart of servers; LM Studio picks
+  `loaded-model` not `big-not-loaded`; `:LocalAI` list/pin → inline request to :1234; servers killed → soft message.
+  Inline replies from the fake server failed to parse (plain text instead of CodeCompanion's format) — expected.
+
+## 8y. Own tool installer (`lua/alexander/tools`)
+
+- New `lua/alexander/tools/{init,list,health}.lua`; `require("alexander.tools").setup()` in `lua/alexander/init.lua`
+  after options (PATH = tools/bin : mason/bin : original; commands). Mason opts `PATH = "skip"`; `:MasonInstallAll` /
+  `:MasonReinstallAll` creation commented out. `mason-lspconfig/init.lua`: `M.enable_found()` — `vim.lsp.enable` for
+  approved servers whose `vim.lsp.config[s].cmd` is a function or an executable on PATH (mason-lspconfig v2
+  `automatic_enable` only covers Mason-installed packages, so our/system servers never started).
+- Recipes checked against the latest releases (gh): Mason's registry was stale for hadolint (lowercase
+  `hadolint-linux-*`/`-windows-*` now) and lua-language-server (no linux-x64-musl). typos-lsp Windows zips keep the exe
+  in `target/<triple>/release/`. circom-lsp: Intel-only builds.
+- Async details: `vim.system` exit callbacks are fast events — `vim.fn` there throws (E5560) and silently stopped the
+  chain; callbacks are wrapped in `vim.schedule_wrap`. Windows: `npm` via `cmd.exe /c`; GNU tar from Git for Windows
+  (`/usr/bin/tar`) reads `C:` as host → use `%SystemRoot%\System32\tar.exe`. GitHub API (unauthenticated: 60/h per
+  IP) returned 403 on CI → newest tag from the `releases/latest` redirect (`curl -sSIL -w %{url_effective}`).
+- TypeScript: `typescript@latest` is 7.0.2 (native; no `lib/tsserver.js`) → typescript-language-server 6.1 fails
+  ("Could not find a valid TypeScript installation"). Switched the server to nvim-lspconfig `tsc` (`tsc --lsp
+  --stdio`, cmd function prefers a `--lsp`-capable tsc on PATH); list entry `typescript`; ts_ls entries commented.
+- Tests: macOS (NVIM_TOOLS_DIR scratch): every install path, update, uninstall → Mason fallback, `lua_ls` from our copy,
+  full config attaches `tsc` + hover. Docker Ubuntu 24.04 arm64/amd64 fresh: health lists npm/uv/unzip with hints;
+  19/19 (arm64: circom-lsp "no download"). Parallels Windows 11 ARM: installs OK; its `prlctl exec` channel hung when
+  nvim was started via `Start-Process` (test harness). GitHub Actions (`.github/workflows/tools-test.yml`, branch
+  `tools-installer-test`): windows-latest, windows-11-arm, ubuntu-latest, macos-latest — install all, start each tool by
+  name, `lua_ls` + `tsc` initialize.
 
 ## 9. Prompt for the next AI
 

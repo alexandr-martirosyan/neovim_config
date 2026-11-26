@@ -16,8 +16,8 @@ formatting, UFO folds, ToggleTerm, and two AI frontends (Avante, CodeCompanion) 
 - `lazygit` for the LazyGit UI; the database's command-line client (e.g. `psql`, `mysql`) for
   vim-dadbod-ui. Connections are stored outside the repo in `~/.local/share/nvim/db_ui/`.
 - `codex` and `codex-acp` on PATH for the configured Codex integrations; `claude` and `claude-agent-acp`
-  (`npm i -g @agentclientprotocol/claude-agent-acp`) for Claude, logged in with `claude auth login --claudeai`. No local AI is
-  configured; commented templates for oMLX, llama.cpp and LM Studio are in the Avante and CodeCompanion configs.
+  (`npm i -g @agentclientprotocol/claude-agent-acp`) for Claude, logged in with `claude auth login --claudeai`. Local AI
+  servers (oMLX/vLLM :8000, llama.cpp :8080, LM Studio :1234) are used when running: `<leader>il` / `:LocalAI`.
 - Kulala Core license access for the upgraded HTTP backend; see below.
 
 ## Layout and ownership
@@ -67,9 +67,10 @@ remains available. Bufferline was removed on request.
 
 ## Language tools
 
-Use `:MasonInstallAll` for missing packages from
-`plugins/diagnostics/lsp/mason/settings.lua`. `:MasonReinstallAll` intentionally
-forces reinstallation of that list. Merely installing another LSP does not enable
+Use `:ToolsInstall` for missing tools (the config's own installer, list in
+`lua/alexander/tools/list.lua`; needs npm and uv — `:checkhealth alexander.tools` shows
+what's missing and how to install it). `:Tools` shows every tool and which copy is used (ours → Mason →
+system). Mason stays for browsing and quick installs. Merely installing another LSP does not enable
 it: edit `settings.servers` to opt it in. Approved servers installed during a
 session activate automatically. Circom remains opt-in via `enable_circom`.
 Lua libraries are supplied by lazydev. Native root detection separates Node and
@@ -92,8 +93,8 @@ this machine; the old 0.7.0 backend is not used). The steps below are for a new 
    Alternatively pass `KULALA_CORE_LICENSE_TOKEN` through the environment of the
    process launching Neovim. Never commit a token in this configuration.
 4. After activation, check a local request with `<leader>Rs` and the response window's
-   tabs/winbar. `<leader>fm` formats `.http` files with `kulala-fmt` (`npm i -g
-   @dont-be-evil-company/kulala-fmt`; Mason's package is outdated); Kulala's language server does not format.
+   tabs/winbar. `<leader>fm` formats `.http` files with `kulala-fmt` (installed by
+   `:ToolsInstall`); Kulala's language server does not format.
 
 The public demo's response assertions were corrected without executing its
 POST/PATCH/DELETE requests. A script-only mock check is documented in the notes.

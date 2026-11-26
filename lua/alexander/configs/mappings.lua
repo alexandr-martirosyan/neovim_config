@@ -76,3 +76,10 @@ map("n", "<leader>sS", "<cmd>botright vsplit<CR>", { desc = "Split full height o
 -- Insert new line without entering insert mode
 map("n", "<leader>o", 'o<ESC>0"_D', { desc = "New line without insert mode" })
 map("n", "<leader>O", 'O<ESC>0"_D', { desc = "New line without insert mode" })
+
+-- Local AI (oMLX/vLLM, llama.cpp, LM Studio): choose which running tool CodeCompanion's auto_local uses
+-- (inline / cmd / background), or go back to automatic. See lua/alexander/plugins/ai/local_ai.lua.
+vim.api.nvim_create_user_command("LocalAI", function()
+	require("alexander.plugins.ai.local_ai").pick()
+end, { desc = "Pick the local AI tool" })
+vim.keymap.set("n", "<leader>il", "<cmd>LocalAI<CR>", { desc = "local AI: pick tool" })

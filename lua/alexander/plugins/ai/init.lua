@@ -12,6 +12,7 @@ local M = {
 		init = avante.init,
 		keys = avante.keys,
 		opts = avante.opts,
+		config = avante.config,
 		cmd = avante.cmd,
 		dependencies = {
 			{ "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },

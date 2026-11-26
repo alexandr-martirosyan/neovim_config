@@ -1,4 +1,5 @@
 local M = {}
+local local_ai = require("alexander.plugins.ai.local_ai")
 
 local function open_file_in_existing_window(path)
 	return require("alexander.plugins.ai.avante.file_reference").open_file(path)
@@ -11,7 +12,16 @@ M.opts = {
 			-- It uses the `claude` CLI's own login (once: `claude auth login --claudeai`). The adapter also accepts
 			-- a CLAUDE_CODE_OAUTH_TOKEN env var (from `claude setup-token`) if that login is ever not enough.
 			claude_code = function()
-				return require("codecompanion.adapters").extend("claude_code", {})
+				return require("codecompanion.adapters").extend("claude_code", {
+					-- The default env value is the variable's name; when that variable isn't set, CodeCompanion passes
+					-- the name itself as the token ("401 Invalid bearer token"). Return the token only if it exists;
+					-- otherwise claude-agent-acp uses the `claude` CLI login.
+					env = {
+						CLAUDE_CODE_OAUTH_TOKEN = function()
+							return vim.env.CLAUDE_CODE_OAUTH_TOKEN
+						end,
+					},
+				})
 			end,
 			codex = function()
 				return require("codecompanion.adapters").extend("codex", {
@@ -28,8 +38,16 @@ M.opts = {
 				})
 			end,
 		},
-		-- Local AI servers (none configured). Uncomment one, set the model, and select it in a chat with `ga`
-		-- (or set it as the adapter of inline / cmd / background below).
+		-- Local AI servers, named after the tool; the model is read from the running server (see ai/local_ai.lua).
+		-- In a chat: `ga` → omlx_vllm / llama_cpp / lm_studio / auto_local.
+		http = {
+			auto_local = local_ai.codecompanion_adapter("auto_local"),
+			omlx_vllm = local_ai.codecompanion_adapter("omlx_vllm"),
+			llama_cpp = local_ai.codecompanion_adapter("llama_cpp"),
+			lm_studio = local_ai.codecompanion_adapter("lm_studio"),
+		},
+		-- Earlier hand-written templates (replaced by the entries above; kept for the Anthropic-style API).
+		-- To use one, copy its entry into the `http` table above, set the model, and select it in a chat with `ga`.
 		-- oMLX http://localhost:8000, llama.cpp server http://localhost:8080, LM Studio http://localhost:1234;
 		-- all three offer an OpenAI-style (/v1/chat/completions) and an Anthropic-style (/v1/messages) API.
 		-- http = {
@@ -67,8 +85,12 @@ M.opts = {
 			},
 		},
 		-- inline / cmd / background need a plain HTTP API, which the Claude Pro / ChatGPT subscriptions don't
-		-- include, so no adapter is set: CodeCompanion falls back to its default, GitHub Copilot.
-		-- To use a local server instead, uncomment a local adapter above and add e.g. `inline = { adapter = "local_openai" }`.
+		-- include. They use a running local AI (oMLX/vLLM, llama.cpp, LM Studio; pick one with :LocalAI), else
+		-- Copilot Free, else the request fails with CodeCompanion's own error (ai/local_ai.lua).
+		-- (Before: no adapter set → CodeCompanion's default, GitHub Copilot.)
+		inline = { adapter = "auto_local" },
+		cmd = { adapter = "auto_local" },
+		background = { adapter = "auto_local" },
 		cli = {
 			agent = "codex",
 			agents = {

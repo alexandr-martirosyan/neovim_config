@@ -1,4 +1,5 @@
 local M = {}
+local local_ai = require("alexander.plugins.ai.local_ai")
 
 M.init = function()
 	local group = vim.api.nvim_create_augroup("AlexanderAvanteFileReference", { clear = true })
@@ -50,7 +51,19 @@ M.opts = {
 		},
 	},
 
-	-- Local AI servers (none configured; uncomment one and set the model to use it with :AvanteSwitchProvider).
+	-- Avante's own ChatGPT login (Plus/Pro subscription, no API key): `:Avante chatgpt login` once, then pick
+	-- `openai` with <leader>iap; models with :AvanteModels (default gpt-6-luna). Unlike the ACP providers, Avante's
+	-- own assistant does the work here. See AVANTE_BUILTIN_LOGINS.md (auto-suggestions, limits, Claude login risk).
+	-- Local AI (omlx_vllm, llama_cpp, lm_studio, auto_local; see ai/local_ai.lua): pick with <leader>iap. Before every
+	-- request the loaded model and the address are read from the server (M.config); nothing loaded → nothing is sent.
+	providers = vim.tbl_extend("force", {
+		openai = {
+			auth_type = "subscription",
+		},
+	}, local_ai.avante_providers()),
+
+	-- Local AI servers (none configured; uncomment one, set the model and pick it with <leader>iap).
+	-- (Put an uncommented local provider inside the `providers` table above.)
 	-- oMLX http://localhost:8000, llama.cpp server http://localhost:8080, LM Studio http://localhost:1234;
 	-- all three offer an OpenAI-style (/v1/chat/completions) and an Anthropic-style (/v1/messages) API.
 	-- providers = {
@@ -127,6 +140,11 @@ M.opts = {
 		provider = "telescope",
 	},
 }
+
+M.config = function(_, opts)
+	require("avante").setup(opts)
+	local_ai.hook_avante()
+end
 
 M.cmd = {
 	"Avante",

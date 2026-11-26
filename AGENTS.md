@@ -2,7 +2,7 @@
 
 Read this first. `CONFIG_GUIDE.md` describes the whole config as it is now (structure, every plugin, every
 shortcut and where it is defined, features, files outside the repo); its top has a freshness check.
-`CHANGELOG.md` (user-facing, sections 1–27) and `MIGRATION_NOTES.md` (technical details, sections 1–8w)
+`CHANGELOG.md` (user-facing, sections 1–29) and `MIGRATION_NOTES.md` (technical details, sections 1–8y)
 hold the history.
 
 ## Where things stand (2026-10-12)
@@ -42,12 +42,16 @@ hold the history.
   Don't run huge repeated checks — the user is token-conscious.
 - Explain in plain language, step by step; the user often replies inline to parts of a message.
 - Ask before outward actions (pushing to GitHub, installing system software, downloading).
-- **AI:** only Codex and Claude (subscriptions, via ACP) are configured. No local AI: the user does not use Ollama;
-  for local models they use oMLX (:8000), llama.cpp (:8080) or LM Studio (:1234) and will ask — commented
-  templates are in `ai/avante/avante.lua` and `ai/codecompanion/codecompanion.lua`.
-  Uncommitted on purpose (2026-11-12, kept in the working copy until the user has tested AI in Neovim): Avante's
-  ChatGPT login provider, the CodeCompanion `claude_code` token fix, local AI (`ai/local_ai.lua`, `:LocalAI`),
-  `AVANTE_BUILTIN_LOGINS.md` — documented in the uncommitted CHANGELOG 27/28 and MIGRATION_NOTES 8w/8x parts.
+- **Tools:** editor tools are installed by the config's own installer (`lua/alexander/tools`, list.lua recipes;
+  `:ToolsInstall`, `:Tools`, `:checkhealth alexander.tools`) into `stdpath("data")/tools`; search path ours →
+  Mason → system. Mason stays as browser/second source. Sources: npm / uv / official GitHub releases (newest,
+  nothing compiled); never pin older versions. New tool → add a recipe to list.lua (verify file names against
+  the real release).
+- **AI:** only Codex and Claude (subscriptions, via ACP) are configured, plus Avante's own ChatGPT login
+  (`providers.openai.auth_type = "subscription"`, not the default provider). Local AI: `ai/local_ai.lua` (oMLX/vLLM
+  :8000, llama.cpp :8080, LM Studio :1234, `auto_local`; named after tools, model read from the server; CodeCompanion
+  inline/cmd/background: local → Copilot Free → the plugin's own error; one Avante hook only, on its request step, fills in the loaded model/address; the loaded model is re-checked before every request so a server is never made to load one). No Ollama (user's choice). Not yet tried with a real local
+  server by the user (tested with fake servers).
   Not yet tested by the user in real use: Claude in Neovim (needs `claude auth login --claudeai` in iTerm2 once;
   if a plugin rejects the CLI login, fall back to `claude setup-token` stored in the macOS Keychain and read via
   CodeCompanion's `cmd:` env value — never write the token into a file).
@@ -72,6 +76,8 @@ hold the history.
   (merge commit 3aa77e1) and local master fast-forwarded; **not pushed**. The config's fallback `commit`
   pin is still a49658503… (update only after a push). Upstream PR romgrk/barbar.nvim#661 awaits review.
 - Per-window buffer tabs (custom winbar feature) — user said not now.
+- Avante's built-in subscription logins (ChatGPT / Claude / Copilot) and auto-suggestions: see
+  `AVANTE_BUILTIN_LOGINS.md`; the user may decide later. Don't enable without asking.
 - **tmux: set up (2026-10-13), see `TMUX_PLAN.md` § Final state.** tmux files live outside this repo (`~/.tmux.conf`,
   `~/.tmux/scripts/tmux-project.sh`) — **user rule: tmux is a separate app; never put its config into, or link it
   to, the Neovim folder.** The user
