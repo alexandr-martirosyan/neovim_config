@@ -384,6 +384,18 @@ local function expand(text, tag)
 	end))
 end
 
+-- On Windows use the built-in tar.exe (bsdtar, also unpacks .zip). A GNU tar earlier on the search path (Git for
+-- Windows' Unix tools) reads "C:" in a path as a network host and fails.
+local function tar_program()
+	if is_win then
+		local builtin = (vim.env.SystemRoot or "C:\\Windows") .. "\\System32\\tar.exe"
+		if vim.fn.executable(builtin) == 1 then
+			return builtin
+		end
+	end
+	return "tar"
+end
+
 local function unpack_file(file, dir, cb)
 	local os_name = M.platform()
 	local function done(res, what)
@@ -394,7 +406,7 @@ local function unpack_file(file, dir, cb)
 		cb()
 	end
 	if file:match("%.tar%.gz$") or file:match("%.tgz$") then
-		run({ "tar", "-xzf", file, "-C", dir }, {}, function(res)
+		run({ tar_program(), "-xzf", file, "-C", dir }, {}, function(res)
 			done(res, "tar")
 		end)
 	elseif file:match("%.zip$") then
@@ -403,7 +415,7 @@ local function unpack_file(file, dir, cb)
 				done(res, "unzip")
 			end)
 		else -- bsdtar (macOS, Windows 10+) unpacks zip files
-			run({ "tar", "-xf", file, "-C", dir }, {}, function(res)
+			run({ tar_program(), "-xf", file, "-C", dir }, {}, function(res)
 				done(res, "tar")
 			end)
 		end
