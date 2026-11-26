@@ -581,6 +581,18 @@ Method: (A) version fields of every spec in the pre-Codex backup, (B) each repo'
   `tools-installer-test`): windows-latest, windows-11-arm, ubuntu-latest, macos-latest — install all, start each tool by
   name, `lua_ls` + `tsc` initialize.
 
+- Whole-config CI (`.github/workflows/config-test.yml`, `.github/config-test/run.lua`) first run: all 4 OSes installed and
+  loaded 70 plugins; lua_ls/tsc/pyright attached, Treesitter + conform OK. Failures and fixes: (1) rust_analyzer "quit
+  with exit code 1" everywhere — runners have rustup's proxy `~/.cargo/bin/rust-analyzer` (component not installed), so
+  `:ToolsInstall` saw it and skipped ours (18/19) → list field `verify = true` + `works(path)` (`--version` exit 0,
+  cached) in `status()`; broken copy ignored (`st.broken`, health warns). (2) windows-11-arm: no `make` → fzf-native not
+  built → `telescope.load_extension("fzf")` threw in telescope's config → `pcall` + INFO notice. (3) `:checkhealth lazy`
+  ERROR "hererocks … luarocks not installed" (nothing needed a rock on CI) → `rocks.enabled = false` (rockspec deps:
+  image.nvim `magick` only; unused with `magick_cli`). Test: lazy keeps no task logs after `build({wait=true})`, so build
+  results are checked by artifacts (`require("avante_acp")`, parsers via `vim.treesitter.language.add`,
+  `build/libfzf.{so,dll}`, `require("luasnip-jsregexp")`); LSP failure prints the lsp.log tail. Test-only
+  `NVIM_TS_PARSERS` env in `nvim-treesitter.lua`.
+
 ## 9. Prompt for the next AI
 
 > Read AGENTS.md first: it has the current state, the user's rules, and what is pending. The prompt below is from the original migration and is partly outdated.

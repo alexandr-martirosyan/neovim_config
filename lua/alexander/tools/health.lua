@@ -69,6 +69,8 @@ M.check = function()
 			else
 				h.ok(text)
 			end
+		elseif not tools.available(tool) then
+			h.info(tool.name .. ": not available on this system (no build published)")
 		else
 			h.warn(tool.name .. ": missing (" .. tool.purpose .. ")", { ":ToolsInstall " .. tool.name })
 		end

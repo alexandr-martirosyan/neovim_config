@@ -247,3 +247,7 @@ See [MIGRATION_NOTES.md](MIGRATION_NOTES.md) for implementation decisions, compa
 - Works on macOS, Linux and Windows (tested on fresh machines: macOS, Linux Intel/ARM, Windows Intel/ARM).
 - TypeScript/JavaScript now uses TypeScript 7's own language server (`tsc`); typescript-language-server no longer works with TypeScript 7.
 - Language servers installed by the new installer (or found on the system) now start too — before, only Mason-installed ones did.
+- Whole config tested on fresh Windows (Intel, ARM), Linux and macOS machines: all plugins install, load and work (language servers, Treesitter colours, formatting). Fixes found there:
+  - rust-analyzer: rustup places a stand-in program that only works if its component was added; the installer now checks that a found copy really runs, and installs its own otherwise (on such machines Rust's language server didn't start).
+  - Telescope no longer fails to start where its fast sorter couldn't be built (no `make`, e.g. Windows on ARM); it uses its built-in sorter then.
+  - lazy.nvim's Lua packages ("rocks") are turned off: nothing used them, and new machines would compile Lua 5.1 + luarocks for nothing (and `:checkhealth lazy` reported an error).

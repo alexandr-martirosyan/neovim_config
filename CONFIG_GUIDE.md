@@ -184,7 +184,9 @@ Fold options are set by nvim-ufo's config (section 7.10): `foldcolumn=1`, `foldl
 - `git = { timeout = 900 }`: lazy stops git and build processes after this many seconds (default 120,
   too short for Avante's cargo build; 15 min leaves room for slower machines).
 - `install.colorscheme = { "habamax" }` (only used while installing on a fresh machine).
-- `rocks.hererocks = true` (lazy builds its own Lua 5.1 for luarocks plugins).
+- `rocks.enabled = false` (was `hererocks = true`, kept as a comment): no plugin needs a Lua rock — image.nvim's
+  `magick` rock is unused with `processor = "magick_cli"` — and hererocks would compile Lua 5.1 + luarocks on
+  every new machine (and `:checkhealth lazy` reported it missing on fresh machines).
 - `performance.rtp.disabled_plugins`: 2html_plugin, tohtml, getscript(+Plugin), gzip, logipat, netrw,
   netrwPlugin, netrwSettings, netrwFileHandlers, matchit, tar(+Plugin), rrhelper, spellfile_plugin,
   vimball(+Plugin), zip(+Plugin), tutor, rplugin, syntax, synmenu, optwin, compiler, bugreport, ftplugin.
@@ -274,7 +276,7 @@ telescope-frecency, lazydev). Exact installed commits: `lazy-lock.json`.
 | todo-comments.nvim | BufEnter + keys | default | `todo-comments/` | highlight/search TODO etc. |
 | focus.nvim | WinEnter, `:FocusEnable/Toggle` | default | `focus/` | auto-resize; **globally disabled** (`vim.g.focus_disable = true`) |
 | telescope.nvim | `:Telescope`, keys | `version=false` | `telescope/` | pickers |
-| telescope-fzf-native.nvim | dependency (`build=make`) | default | `telescope/` | fast fuzzy sorter |
+| telescope-fzf-native.nvim | dependency (`build=make`) | default | `telescope/` | fast fuzzy sorter; loaded with `pcall` — where it isn't built (no make, e.g. Windows ARM) Telescope uses its own sorter |
 | telescope-ui-select.nvim | dependency | default | `telescope/` | `vim.ui.select` as Telescope dropdown |
 | telescope-frecency.nvim | dependency | `version=false` | `telescope/` | `<leader>fr` frequency/recency file list |
 | trouble.nvim | LspAttach, `:Trouble`, keys | default | `trouble/` | diagnostics/symbols/quickfix lists; statusline symbols |
@@ -983,6 +985,8 @@ Replaces Mason as the installer of the editor tools (language servers, formatter
   Linux `_gnu`/`_musl`; ARM falls back to x64 on Windows and on macOS with Rosetta 2), unpacked with tar/unzip/gzip
   (Windows: the built-in `System32\tar.exe`, since Git's GNU tar reads `C:` as a host). cargo only if a tool ever
   has no ready-made build (none now). circom-lsp: Intel builds only (Rosetta on Apple Silicon; none on Linux ARM).
+  `verify = true` (rust-analyzer): a system copy only counts if `--version` works — rustup's stand-in in
+  `~/.cargo/bin` fails unless the component is added; it's ignored (health warns) and ours gets installed.
 - **Tools:** lua-language-server, stylua, rust-analyzer, pyright, black, flake8, typescript (TypeScript 7: `tsc`,
   its own language server), eslint-lsp (vscode-langservers-extracted), prettier, deno, solidity-language-server,
   solhint, dockerfile-language-server, hadolint, tombi, typos-lsp, codespell, circom-lsp, kulala-fmt.
@@ -996,6 +1000,11 @@ Replaces Mason as the installer of the editor tools (language servers, formatter
 - **Tests:** `.github/workflows/tools-test.yml` (manual, or on changes to the installer/test) on fresh Windows x64,
   Windows ARM, Linux x64 and macOS ARM machines: install all, start each tool by name, start `lua_ls` and `tsc`
   (`.github/tools-test/`). Also tested locally: macOS, Docker Ubuntu 24.04 ARM and x64.
+- **Whole-config test:** `.github/workflows/config-test.yml` (pushes to the test branch `tools-installer-test`):
+  fresh machine, `XDG_CONFIG_HOME` = checkout, `Lazy! restore` (lockfile versions, builds), `:ToolsInstall`, `Lazy
+  load all`, build results (Avante libraries, parsers required; fzf-native, LuaSnip jsregexp optional), Lua/TS/Python/
+  Rust/JSON/Markdown files (LSP attach, Treesitter, conform formatting), health checks (`.github/config-test/run.lua`).
+  `NVIM_TS_PARSERS=lua,vim,…` (only set there) limits nvim-treesitter's parser list; normally `"all"`.
 
 ---
 

@@ -497,6 +497,11 @@ sources.github = {
 	end,
 }
 
+---False when a GitHub tool publishes no build for this system (e.g. circom-lsp on Linux ARM).
+function M.available(tool)
+	return not tool.github or asset_for(tool) ~= nil
+end
+
 local function source_of(tool)
 	return tool.npm and "npm" or tool.pypi and "pypi" or "github"
 end
@@ -602,7 +607,7 @@ function M.install(names, all)
 	else
 		for _, tool in ipairs(M.list) do
 			local st = M.status(tool)
-			if (all and not st.own) or (not all and not st.active) then
+			if M.available(tool) and ((all and not st.own) or (not all and not st.active)) then
 				tools[#tools + 1] = tool
 			end
 		end
@@ -707,8 +712,9 @@ local function line_for(tool)
 	if st.system then
 		parts[#parts + 1] = "system " .. vim.fn.fnamemodify(st.system, ":~") .. ((st.own or st.mason) and " (unused)" or "")
 	end
-	local icon = st.active and "✓" or "✗"
-	return ("%s %-28s %s"):format(icon, tool.name, #parts > 0 and table.concat(parts, "  ·  ") or "missing")
+	local icon = st.active and "✓" or (M.available(tool) and "✗" or "–")
+	local missing = M.available(tool) and "missing" or "not available on this system (no build published)"
+	return ("%s %-28s %s"):format(icon, tool.name, #parts > 0 and table.concat(parts, "  ·  ") or missing)
 end
 
 function M.open()
