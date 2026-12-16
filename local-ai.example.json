@@ -1,0 +1,12 @@
+{
+  "_about": "Example. Your own list goes into local-ai.json next to this file (git-ignored), or use :LocalAI host add. Without it, only this computer is used. Hosts are tried in this order after this computer ('auto'), or pick one with :LocalAI host. Keys: \"api_key\" (stays in your local file) or \"api_key_env\" (name of an environment variable).",
+  "hosts": [
+    { "name": "mac", "address": "my-mac.example.ts.net" },
+    { "name": "tunnel", "url": "https://ai.example.com", "tool": "lm_studio", "api_key_env": "MY_TUNNEL_KEY" },
+    {
+      "name": "lab",
+      "urls": { "llama_cpp": "http://lab.example:8080", "lm_studio": "http://lab.example:1234" },
+      "api_key": "only-in-your-local-file"
+    }
+  ]
+}

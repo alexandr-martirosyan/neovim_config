@@ -44,10 +44,13 @@ M.servers = {
 	"pyright",
 	"denols",
 	"eslint",
-	"ts_ls",
+	-- "ts_ls", -- typescript-language-server: needs TypeScript ≤ 6 (no tsserver in TypeScript 7)
+	"tsc", -- TypeScript 7's own language server (installed by lua/alexander/tools: `typescript`)
 	"typos_lsp",
 	"dockerls",
 	"tombi",
+	-- PowerShell (2026-12-14): Editor Services from the config's own installer, run by pwsh (lspconfig/powershell_es.lua)
+	"powershell_es",
 }
 M.enable_circom = false -- Keep the custom server opt-in.
 

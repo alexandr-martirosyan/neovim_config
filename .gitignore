@@ -45,3 +45,7 @@ luac.out
 # Runtime logs
 .nvimlog
 nvim.log
+
+
+# Local AI hosts (host names, links, keys) — local only, never in the public repo; see local-ai.example.json
+local-ai.json

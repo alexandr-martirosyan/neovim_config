@@ -4,6 +4,13 @@ local M = {}
 -- ("all" skips parsers upstream marks as unsupported.) Kulala still manages its
 -- own kulala_http parser and queries.
 M.parsers = "all"
+-- Test machines only (.github/workflows/config-test.yml): NVIM_TS_PARSERS="lua,vim,…" installs just those.
+if vim.env.NVIM_TS_PARSERS and vim.env.NVIM_TS_PARSERS ~= "" then
+	-- (names trimmed; empty ones, e.g. from "lua,,vim", left out)
+	M.parsers = vim.tbl_filter(function(lang)
+		return lang ~= ""
+	end, vim.tbl_map(vim.trim, vim.split(vim.env.NVIM_TS_PARSERS, ",")))
+end
 M.opts = {}
 
 M.build = function()
@@ -43,7 +50,7 @@ M.install_missing_once = function()
 			end
 			local file = io.open(stamp, "w")
 			if file then
-				file:write(os.date("%Y-%m-%d %H:%M:%S"))
+				file:write(os.date("%Y-%m-%d %H:%M:%S") --[[@as string]])
 				file:close()
 			end
 		end)
@@ -60,7 +67,8 @@ M.config = function(_, opts)
 		group = group,
 		callback = function(args)
 			if
-				vim.bo[args.buf].buftype ~= "" and not vim.tbl_contains({ "Avante", "codecompanion", "kulala_ui" }, args.match)
+				vim.bo[args.buf].buftype ~= ""
+				and not vim.tbl_contains({ "Avante", "codecompanion", "kulala_ui" }, args.match)
 			then
 				return
 			end

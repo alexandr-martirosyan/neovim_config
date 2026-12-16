@@ -14,6 +14,20 @@ o.laststatus = 3
 o.showmode = false
 
 o.clipboard = "unnamedplus"
+-- WSL: Neovim would pick xclip (WSLg sets DISPLAY), whose clipboard syncs with Windows unreliably. Use Neovim's
+-- built-in win32yank entry instead (win32yank.exe comes with Neovim for Windows and is on WSL's PATH), so copy and
+-- paste go straight to Windows. macOS keeps pbcopy, native Windows already uses win32yank.
+-- Sessions not started from Windows Terminal (e.g. SSH) don't get the Windows PATH, so also look in Neovim for
+-- Windows' install folder and add it to Neovim's search path.
+if vim.fn.has("wsl") == 1 then
+	local yank_dir = "/mnt/c/Program Files/Neovim/bin"
+	if vim.fn.executable("win32yank.exe") == 0 and vim.fn.executable(yank_dir .. "/win32yank.exe") == 1 then
+		vim.env.PATH = vim.env.PATH .. ":" .. yank_dir
+	end
+	if vim.fn.executable("win32yank.exe") == 1 then
+		vim.g.clipboard = "win32yank"
+	end
+end
 o.cursorline = true
 o.cursorlineopt = "number"
 

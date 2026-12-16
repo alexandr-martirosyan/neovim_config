@@ -1,4 +1,5 @@
 local M = {}
+local local_ai = require("alexander.plugins.ai.local_ai")
 
 local function open_file_in_existing_window(path)
 	return require("alexander.plugins.ai.avante.file_reference").open_file(path)
@@ -10,9 +11,20 @@ M.opts = {
 			-- Claude (Pro subscription) through Zed's claude-agent-acp (npm i -g @agentclientprotocol/claude-agent-acp).
 			-- It uses the `claude` CLI's own login (once: `claude auth login --claudeai`). The adapter also accepts
 			-- a CLAUDE_CODE_OAUTH_TOKEN env var (from `claude setup-token`) if that login is ever not enough.
-			claude_code = function()
-				return require("codecompanion.adapters").extend("claude_code", {})
-			end,
+			-- Not needed since CodeCompanion 20.0.1: its claude_code adapter now drops the variable's name when
+			-- CLAUDE_CODE_OAUTH_TOKEN isn't set (the bug this worked around), so the default adapter is used.
+			-- claude_code = function()
+			-- 	return require("codecompanion.adapters").extend("claude_code", {
+			-- 		-- The default env value is the variable's name; when that variable isn't set, CodeCompanion passes
+			-- 		-- the name itself as the token ("401 Invalid bearer token"). Return the token only if it exists;
+			-- 		-- otherwise claude-agent-acp uses the `claude` CLI login.
+			-- 		env = {
+			-- 			CLAUDE_CODE_OAUTH_TOKEN = function()
+			-- 				return vim.env.CLAUDE_CODE_OAUTH_TOKEN
+			-- 			end,
+			-- 		},
+			-- 	})
+			-- end,
 			codex = function()
 				return require("codecompanion.adapters").extend("codex", {
 					commands = {
@@ -28,8 +40,16 @@ M.opts = {
 				})
 			end,
 		},
-		-- Local AI servers (none configured). Uncomment one, set the model, and select it in a chat with `ga`
-		-- (or set it as the adapter of inline / cmd / background below).
+		-- Local AI servers, named after the tool; the model is read from the running server (see ai/local_ai.lua).
+		-- In a chat: `ga` → omlx_vllm / llama_cpp / lm_studio / auto_local.
+		http = {
+			auto_local = local_ai.codecompanion_adapter("auto_local"),
+			omlx_vllm = local_ai.codecompanion_adapter("omlx_vllm"),
+			llama_cpp = local_ai.codecompanion_adapter("llama_cpp"),
+			lm_studio = local_ai.codecompanion_adapter("lm_studio"),
+		},
+		-- Earlier hand-written templates (replaced by the entries above; kept for the Anthropic-style API).
+		-- To use one, copy its entry into the `http` table above, set the model, and select it in a chat with `ga`.
 		-- oMLX http://localhost:8000, llama.cpp server http://localhost:8080, LM Studio http://localhost:1234;
 		-- all three offer an OpenAI-style (/v1/chat/completions) and an Anthropic-style (/v1/messages) API.
 		-- http = {
@@ -67,8 +87,12 @@ M.opts = {
 			},
 		},
 		-- inline / cmd / background need a plain HTTP API, which the Claude Pro / ChatGPT subscriptions don't
-		-- include, so no adapter is set: CodeCompanion falls back to its default, GitHub Copilot.
-		-- To use a local server instead, uncomment a local adapter above and add e.g. `inline = { adapter = "local_openai" }`.
+		-- include. They use a running local AI (oMLX/vLLM, llama.cpp, LM Studio; pick one with :LocalAI), else
+		-- Copilot Free, else the request fails with CodeCompanion's own error (ai/local_ai.lua).
+		-- (Before: no adapter set → CodeCompanion's default, GitHub Copilot.)
+		inline = { adapter = "auto_local" },
+		cmd = { adapter = "auto_local" },
+		background = { adapter = "auto_local" },
 		cli = {
 			agent = "codex",
 			agents = {
@@ -103,15 +127,15 @@ M.cmd = {
 }
 
 M.keys = {
-	{ "<leader>ica", "<cmd>CodeCompanionActions<CR>", mode = { "n", "x" }, desc = "open code companion actions" },
-	{ "<leader>icc", "<cmd>CodeCompanionChat Toggle<CR>", mode = { "n", "x" }, desc = "toggle code companion chat" },
+	{ "<leader>ica", "<cmd>CodeCompanionActions<CR>", mode = { "n", "x" }, desc = "Open code companion actions" },
+	{ "<leader>icc", "<cmd>CodeCompanionChat Toggle<CR>", mode = { "n", "x" }, desc = "Toggle code companion chat" },
 	{
 		"<leader>icx",
 		function()
 			require("codecompanion").toggle_cli()
 		end,
 		mode = { "n", "x" },
-		desc = "toggle code companion cli",
+		desc = "Toggle code companion cli",
 	},
 	{
 		"<leader>icp",
@@ -119,7 +143,7 @@ M.keys = {
 			require("codecompanion").cli({ prompt = true })
 		end,
 		mode = { "n", "x" },
-		desc = "prompt code companion cli",
+		desc = "Prompt code companion cli",
 	},
 	{
 		"<leader>ics",
@@ -127,7 +151,7 @@ M.keys = {
 			require("codecompanion").cli("#{this}", { focus = false })
 		end,
 		mode = { "n", "x" },
-		desc = "send current context to code companion cli",
+		desc = "Send current context to code companion cli",
 	},
 	{
 		"<leader>icd",
@@ -135,9 +159,9 @@ M.keys = {
 			require("codecompanion").cli("#{diagnostics} Can you fix these?", { focus = false, submit = true })
 		end,
 		mode = "n",
-		desc = "send diagnostics to code companion cli",
+		desc = "Send diagnostics to code companion cli",
 	},
-	{ "<leader>icg", "<cmd>CodeCompanionChat Add<cr>", mode = "x", desc = "add selection to code companion chat" },
+	{ "<leader>icg", "<cmd>CodeCompanionChat Add<cr>", mode = "x", desc = "Add selection to code companion chat" },
 }
 
 return M

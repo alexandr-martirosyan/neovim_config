@@ -154,82 +154,82 @@ A repository .stylua.toml gives future edits the same tab indentation/double-quo
 
 The table covers every originally installed repository, plus Avante's two new required dependencies. Full target SHAs are recorded in lazy-lock.json and the saved upgrade-results.json artifact. Local Barbar and its separate portable fallback are described above and are not counted as a managed plugin upgrade.
 
-| Plugin | Selected track | Before | After | Result |
-| --- | --- | --- | --- | --- |
-| Comment.nvim | master | e30b7f20 | e30b7f20 | current |
-| CopilotChat.nvim | main | 2db7b404 | 004ced05 | updated |
-| LuaSnip | v2.5.0 | 642b0c59 | 642b0c59 | current |
-| alpha-nvim | main | 6c6a89d5 | 4ba26e41 | updated |
-| avante.nvim | main | 98547000 | 4f496566 | updated |
-| catppuccin | main | 8edd468a | edefef77 | updated |
-| cmp-buffer | main | b74fab36 | b74fab36 | current |
-| cmp-cmdline | main | d126061b | d126061b | current |
-| cmp-nvim-lsp | main | cbc7b02b | cbc7b02b | current |
-| cmp-nvim-lua | main | e3a22cb0 | e3a22cb0 | current |
-| cmp-path | main | c6424870 | c6424870 | current |
-| cmp_luasnip | master | 98d9cb5c | 98d9cb5c | current |
-| codecompanion.nvim | v19.27.0 | 60d03186 | 6794c8bc | updated |
-| colorful-winsep.nvim | main | 7bbe4e13 | 6134b5cd | updated |
-| conform.nvim | master | 619363c3 | 016802de | updated |
-| copilot-cmp | master | 15fc12af | 15fc12af | current |
-| copilot-lsp | main | 1b6d8273 | 1b6d8273 | current |
-| copilot.lua | master | 7b89909d | b4bf055b | updated |
-| diffview.nvim | main | 4516612f | 4516612f | current |
-| focus.nvim | master | 36ebedee | 36ebedee | current |
-| friendly-snippets | main | 6cd7280a | b4d01b0f | updated |
-| fzf-lua | main | fea9eedc | 48d7c3db | updated |
-| gitsigns.nvim | main | dd3f588b | 851a051e | updated |
-| harpoon | harpoon2 | 87b1a350 | 87b1a350 | current |
-| hererocks | master | 3db37265 | 5d77b0ba | updated |
-| image.nvim | master | 44e07129 | 365e2ace | updated |
-| img-clip.nvim | main | b6ddfb97 | 99848daf | updated |
-| indent-blankline.nvim | master | d28a3f70 | f1e186e4 | updated |
-| kulala.nvim | main | b92e6e96 | 1517fd87 | updated |
-| lazy.nvim | main | 306a0552 | 306a0552 | current |
-| lazydev.nvim | main | ff2cbcba | ff2cbcba | current |
-| lazygit.nvim | main | a04ad0db | 9ffc6103 | updated |
-| lspkind.nvim | master | c7274c48 | c7274c48 | current |
-| luafilesystem | master | a186cca5 | 146ab458 | updated |
-| lualine.nvim | master | 131a558e | 221ce6b2 | updated |
-| mason-lspconfig.nvim | main | 7b01e297 | e17625cd | updated |
-| mason.nvim | main | bb639d4b | 2a6940af | updated |
-| mcphub.nvim | main | 7cd5db33 | 7cd5db33 | current |
-| mini.icons | v0.18.0 | ff2e4f1d | e56797f9 | updated |
-| mini.pick | main | 4522d9ab | 8dbbb2c5 | updated |
-| neo-tree.nvim | v3.x | ebd66767 | 1a140830 | updated |
-| neogit | master | 99326a13 | 70708be9 | updated |
-| noice.nvim | main | 7bfd9424 | 7bfd9424 | current |
-| nui.nvim | main | de740991 | 10fc3618 | updated |
-| nvim-autopairs | master | 7b9923ab | 3172f40c | updated |
-| nvim-cmp | main | a1d50489 | 2ffe79f1 | updated |
-| nvim-dap | master | 53177153 | cfa2d58f | updated |
-| nvim-dbee | master | dda51769 | dda51769 | current |
-| nvim-lint | master | d48f3a76 | f6230a5c | updated |
-| nvim-lspconfig | master | a4ed4e76 | c59fc922 | updated |
-| nvim-notify | master | 8701bece | 8701bece | current |
-| nvim-treesitter | main | cf12346a | 1a4f47b0 | updated |
-| nvim-ufo | main | ab3eb124 | ab3eb124 | current |
-| nvim-web-devicons | master | 0d7d35fa | 58447c1f | updated |
-| oil.nvim | master | b91ee5a7 | b73018b7 | updated |
-| plenary.nvim | master | 74b06c6c | 74b06c6c | current |
-| popup.nvim | master | b7404d35 | b7404d35 | current |
-| promise-async | main | 119e8961 | 119e8961 | current |
-| render-markdown.nvim | main | 5adf0895 | 8e879536 | updated |
-| scope.nvim | main | 228aabdb | 228aabdb | current |
-| telescope-frecency.nvim | 1.2.2 | d4f1bb2a | d4f1bb2a | current |
-| telescope-fzf-native.nvim | main | b25b749b | b25b749b | current |
-| telescope-media-files.nvim | master | 0826c7a7 | 0826c7a7 | current |
-| telescope-ui-select.nvim | master | 6e51d7da | 6e51d7da | current |
-| telescope.nvim | v0.2.2 | a0bbec21 | 5255aa27 | updated |
-| todo-comments.nvim | main | 31e3c38c | 31e3c38c | current |
-| toggleterm.nvim | v2.13.1 | 50ea089f | 50ea089f | current |
-| trouble.nvim | main | bd67efe4 | bd67efe4 | current |
-| ts-comments.nvim | main | 123a9fb1 | a59d6092 | updated |
-| vim-illuminate | master | 0d1e9368 | 1cc33d34 | updated |
-| which-key.nvim | main | 3aab2147 | 3aab2147 | current |
-| window-picker | v2.4.0 | 6382540b | 6382540b | current |
-| mega.cmdparse | required new dependency | new | 47ea5b1b | installed |
-| mega.logging | required new dependency | new | 194ad8c3 | installed |
+| Plugin                     | Selected track          | Before   | After    | Result    |
+| -------------------------- | ----------------------- | -------- | -------- | --------- |
+| Comment.nvim               | master                  | e30b7f20 | e30b7f20 | current   |
+| CopilotChat.nvim           | main                    | 2db7b404 | 004ced05 | updated   |
+| LuaSnip                    | v2.5.0                  | 642b0c59 | 642b0c59 | current   |
+| alpha-nvim                 | main                    | 6c6a89d5 | 4ba26e41 | updated   |
+| avante.nvim                | main                    | 98547000 | 4f496566 | updated   |
+| catppuccin                 | main                    | 8edd468a | edefef77 | updated   |
+| cmp-buffer                 | main                    | b74fab36 | b74fab36 | current   |
+| cmp-cmdline                | main                    | d126061b | d126061b | current   |
+| cmp-nvim-lsp               | main                    | cbc7b02b | cbc7b02b | current   |
+| cmp-nvim-lua               | main                    | e3a22cb0 | e3a22cb0 | current   |
+| cmp-path                   | main                    | c6424870 | c6424870 | current   |
+| cmp_luasnip                | master                  | 98d9cb5c | 98d9cb5c | current   |
+| codecompanion.nvim         | v19.27.0                | 60d03186 | 6794c8bc | updated   |
+| colorful-winsep.nvim       | main                    | 7bbe4e13 | 6134b5cd | updated   |
+| conform.nvim               | master                  | 619363c3 | 016802de | updated   |
+| copilot-cmp                | master                  | 15fc12af | 15fc12af | current   |
+| copilot-lsp                | main                    | 1b6d8273 | 1b6d8273 | current   |
+| copilot.lua                | master                  | 7b89909d | b4bf055b | updated   |
+| diffview.nvim              | main                    | 4516612f | 4516612f | current   |
+| focus.nvim                 | master                  | 36ebedee | 36ebedee | current   |
+| friendly-snippets          | main                    | 6cd7280a | b4d01b0f | updated   |
+| fzf-lua                    | main                    | fea9eedc | 48d7c3db | updated   |
+| gitsigns.nvim              | main                    | dd3f588b | 851a051e | updated   |
+| harpoon                    | harpoon2                | 87b1a350 | 87b1a350 | current   |
+| hererocks                  | master                  | 3db37265 | 5d77b0ba | updated   |
+| image.nvim                 | master                  | 44e07129 | 365e2ace | updated   |
+| img-clip.nvim              | main                    | b6ddfb97 | 99848daf | updated   |
+| indent-blankline.nvim      | master                  | d28a3f70 | f1e186e4 | updated   |
+| kulala.nvim                | main                    | b92e6e96 | 1517fd87 | updated   |
+| lazy.nvim                  | main                    | 306a0552 | 306a0552 | current   |
+| lazydev.nvim               | main                    | ff2cbcba | ff2cbcba | current   |
+| lazygit.nvim               | main                    | a04ad0db | 9ffc6103 | updated   |
+| lspkind.nvim               | master                  | c7274c48 | c7274c48 | current   |
+| luafilesystem              | master                  | a186cca5 | 146ab458 | updated   |
+| lualine.nvim               | master                  | 131a558e | 221ce6b2 | updated   |
+| mason-lspconfig.nvim       | main                    | 7b01e297 | e17625cd | updated   |
+| mason.nvim                 | main                    | bb639d4b | 2a6940af | updated   |
+| mcphub.nvim                | main                    | 7cd5db33 | 7cd5db33 | current   |
+| mini.icons                 | v0.18.0                 | ff2e4f1d | e56797f9 | updated   |
+| mini.pick                  | main                    | 4522d9ab | 8dbbb2c5 | updated   |
+| neo-tree.nvim              | v3.x                    | ebd66767 | 1a140830 | updated   |
+| neogit                     | master                  | 99326a13 | 70708be9 | updated   |
+| noice.nvim                 | main                    | 7bfd9424 | 7bfd9424 | current   |
+| nui.nvim                   | main                    | de740991 | 10fc3618 | updated   |
+| nvim-autopairs             | master                  | 7b9923ab | 3172f40c | updated   |
+| nvim-cmp                   | main                    | a1d50489 | 2ffe79f1 | updated   |
+| nvim-dap                   | master                  | 53177153 | cfa2d58f | updated   |
+| nvim-dbee                  | master                  | dda51769 | dda51769 | current   |
+| nvim-lint                  | master                  | d48f3a76 | f6230a5c | updated   |
+| nvim-lspconfig             | master                  | a4ed4e76 | c59fc922 | updated   |
+| nvim-notify                | master                  | 8701bece | 8701bece | current   |
+| nvim-treesitter            | main                    | cf12346a | 1a4f47b0 | updated   |
+| nvim-ufo                   | main                    | ab3eb124 | ab3eb124 | current   |
+| nvim-web-devicons          | master                  | 0d7d35fa | 58447c1f | updated   |
+| oil.nvim                   | master                  | b91ee5a7 | b73018b7 | updated   |
+| plenary.nvim               | master                  | 74b06c6c | 74b06c6c | current   |
+| popup.nvim                 | master                  | b7404d35 | b7404d35 | current   |
+| promise-async              | main                    | 119e8961 | 119e8961 | current   |
+| render-markdown.nvim       | main                    | 5adf0895 | 8e879536 | updated   |
+| scope.nvim                 | main                    | 228aabdb | 228aabdb | current   |
+| telescope-frecency.nvim    | 1.2.2                   | d4f1bb2a | d4f1bb2a | current   |
+| telescope-fzf-native.nvim  | main                    | b25b749b | b25b749b | current   |
+| telescope-media-files.nvim | master                  | 0826c7a7 | 0826c7a7 | current   |
+| telescope-ui-select.nvim   | master                  | 6e51d7da | 6e51d7da | current   |
+| telescope.nvim             | v0.2.2                  | a0bbec21 | 5255aa27 | updated   |
+| todo-comments.nvim         | main                    | 31e3c38c | 31e3c38c | current   |
+| toggleterm.nvim            | v2.13.1                 | 50ea089f | 50ea089f | current   |
+| trouble.nvim               | main                    | bd67efe4 | bd67efe4 | current   |
+| ts-comments.nvim           | main                    | 123a9fb1 | a59d6092 | updated   |
+| vim-illuminate             | master                  | 0d1e9368 | 1cc33d34 | updated   |
+| which-key.nvim             | main                    | 3aab2147 | 3aab2147 | current   |
+| window-picker              | v2.4.0                  | 6382540b | 6382540b | current   |
+| mega.cmdparse              | required new dependency | new      | 47ea5b1b | installed |
+| mega.logging               | required new dependency | new      | 194ad8c3 | installed |
 
 ## 8a. Post-review corrections
 
@@ -250,20 +250,20 @@ The table covers every originally installed repository, plus Avante's two new re
 
 Inventory: every installed plugin was scanned for `require("cmp")`, `cmp_nvim_lsp`, nvim-cmp references and blink integrations. Consumers and what each now uses:
 
-| Consumer | Before | Now |
-| --- | --- | --- |
-| Completion engine (`plugins/nvim-cmp`) | nvim-cmp, InsertEnter | `plugins/blink-cmp/` (new folder, same init.lua + module pattern): `saghen/blink.cmp` `version = "1.*"` (release tags give prebuilt fuzzy binaries; 1.10.2 / 78336bc), InsertEnter, deps LuaSnip, lspkind, blink.compat. nvim-cmp spec `cond = false`, opts kept. |
-| cmp sources | cmp_luasnip, cmp-nvim-lsp, cmp-buffer, cmp-path (+ already-disabled cmp-nvim-lua/cmp-cmdline) | `cond = false` on each dependency entry. blink built-ins lsp/buffer/path, `snippets.preset = "luasnip"`. |
-| Copilot | copilot-cmp | copilot-cmp `cond = false`; new `fang2hou/blink-copilot` spec in `plugins/copilot/` (`blink-copilot.lua` module, depends on copilot.lua, lazy). Not a blink dependency on purpose: blink loads at the first LSP capabilities request (BufReadPre), and making blink-copilot a dependency would start Copilot then instead of InsertEnter. blink's `module = "blink-copilot"` triggers Lazy's module autoload on first use. `async = true`, no score_offset (copilot-cmp had no priority either). |
-| lazydev | `{ name = "lazydev", group_index = 0 }` | `per_filetype.lua = { inherit_defaults = true, "lazydev" }`, provider `lazydev.integrations.blink`, `score_offset = 100` (lazydev README). lazydev's own cmp auto-registration with the blink.compat shim is harmless. |
-| LSP capabilities (`lspconfig/init.lua`, `diagnostics/init.lua`) | `require("cmp_nvim_lsp").default_capabilities()`, dep cmp-nvim-lsp | `require("blink.cmp").get_lsp_capabilities()` (+ existing utf-16 positionEncodings), dep `saghen/blink.cmp`, cmp-nvim-lsp `cond = false`. Explicit rather than relying on blink's plugin-file `vim.lsp.config("*")` merge, since servers start before InsertEnter. Verified snippetSupport/labelDetailsSupport on lua_ls and typos_lsp. |
-| nvim-autopairs | dep nvim-cmp + `cmp.event:on("confirm_done", …)` | dep `{ "hrsh7th/nvim-cmp", cond = false }`; hook kept but guarded by `lazy.core.config.plugins["nvim-cmp"]._.loaded`. A `pcall(require, "cmp")` guard would be wrong: blink.compat ships a `cmp` shim (with `cmp.event`). Brackets on accept: blink `completion.accept.auto_brackets`. |
-| lspkind | cmp formatter | Still enabled; `kind_icon` component uses `lspkind.symbol_map[ctx.kind]` (Copilot `` via `lspkind.init`). |
-| Avante | dep nvim-cmp; `avante/init.lua` registers avante_commands/mentions/prompt_mentions/shortcuts via `require("cmp")` and calls `cmp.setup.filetype` | deps `{ "hrsh7th/nvim-cmp", cond = false }`, blink.cmp, `saghen/blink.compat` (2.*; its `cmp.setup.filetype` is a no-op). Providers `module = "blink.compat.source"` with avante README's score offsets; `per_filetype.AvanteInput = { avante_commands, avante_mentions, avante_shortcuts }`, `AvantePromptInput = { avante_prompt_mentions }`, matching Avante's old `cmp.setup.filetype` (its `avante_files` entry is never registered by current Avante, so omitted). Verified all four registered. Kaiser-Yang/blink-cmp-avante was not used (separate reimplementation, last updated 2025-07). |
-| CodeCompanion | auto-detects; cmp provider when cmp present and blink absent | Auto-selects `blink` (verified) and self-registers its provider and codecompanion filetype sources. No config change. |
-| Noice | `lsp.override["cmp.entry.get_documentation"] = true` | `false` with note (override is attached only if `cmp.entry` loads; blink highlights docs with Treesitter). |
-| Highlights (`configs/autocmds.lua`) | CmpItemKindCopilot | Kept, plus BlinkCmpKindCopilot (same `#6CC644`). Catppuccin already pins `cmp` and `blink_cmp = { style = "bordered" }` integrations. |
-| CopilotChat, Kulala, render-markdown, Dbee, fzf-lua (disabled), mcphub (disabled) | — | No change: CopilotChat uses its own omnifunc; Kulala completes through its LSP (and has a blink workaround); render-markdown completions were and stay off; Dbee has no completion integration. |
+| Consumer                                                                          | Before                                                                                                                                           | Now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Completion engine (`plugins/nvim-cmp`)                                            | nvim-cmp, InsertEnter                                                                                                                            | `plugins/blink-cmp/` (new folder, same init.lua + module pattern): `saghen/blink.cmp` `version = "1.*"` (release tags give prebuilt fuzzy binaries; 1.10.2 / 78336bc), InsertEnter, deps LuaSnip, lspkind, blink.compat. nvim-cmp spec `cond = false`, opts kept.                                                                                                                                                                                                                                                                                                                                   |
+| cmp sources                                                                       | cmp_luasnip, cmp-nvim-lsp, cmp-buffer, cmp-path (+ already-disabled cmp-nvim-lua/cmp-cmdline)                                                    | `cond = false` on each dependency entry. blink built-ins lsp/buffer/path, `snippets.preset = "luasnip"`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Copilot                                                                           | copilot-cmp                                                                                                                                      | copilot-cmp `cond = false`; new `fang2hou/blink-copilot` spec in `plugins/copilot/` (`blink-copilot.lua` module, depends on copilot.lua, lazy). Not a blink dependency on purpose: blink loads at the first LSP capabilities request (BufReadPre), and making blink-copilot a dependency would start Copilot then instead of InsertEnter. blink's `module = "blink-copilot"` triggers Lazy's module autoload on first use. `async = true`, no score_offset (copilot-cmp had no priority either).                                                                                                    |
+| lazydev                                                                           | `{ name = "lazydev", group_index = 0 }`                                                                                                          | `per_filetype.lua = { inherit_defaults = true, "lazydev" }`, provider `lazydev.integrations.blink`, `score_offset = 100` (lazydev README). lazydev's own cmp auto-registration with the blink.compat shim is harmless.                                                                                                                                                                                                                                                                                                                                                                              |
+| LSP capabilities (`lspconfig/init.lua`, `diagnostics/init.lua`)                   | `require("cmp_nvim_lsp").default_capabilities()`, dep cmp-nvim-lsp                                                                               | `require("blink.cmp").get_lsp_capabilities()` (+ existing utf-16 positionEncodings), dep `saghen/blink.cmp`, cmp-nvim-lsp `cond = false`. Explicit rather than relying on blink's plugin-file `vim.lsp.config("*")` merge, since servers start before InsertEnter. Verified snippetSupport/labelDetailsSupport on lua_ls and typos_lsp.                                                                                                                                                                                                                                                             |
+| nvim-autopairs                                                                    | dep nvim-cmp + `cmp.event:on("confirm_done", …)`                                                                                                 | dep `{ "hrsh7th/nvim-cmp", cond = false }`; hook kept but guarded by `lazy.core.config.plugins["nvim-cmp"]._.loaded`. A `pcall(require, "cmp")` guard would be wrong: blink.compat ships a `cmp` shim (with `cmp.event`). Brackets on accept: blink `completion.accept.auto_brackets`.                                                                                                                                                                                                                                                                                                              |
+| lspkind                                                                           | cmp formatter                                                                                                                                    | Still enabled; `kind_icon` component uses `lspkind.symbol_map[ctx.kind]` (Copilot `` via `lspkind.init`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Avante                                                                            | dep nvim-cmp; `avante/init.lua` registers avante_commands/mentions/prompt_mentions/shortcuts via `require("cmp")` and calls `cmp.setup.filetype` | deps `{ "hrsh7th/nvim-cmp", cond = false }`, blink.cmp, `saghen/blink.compat` (2.*; its `cmp.setup.filetype` is a no-op). Providers `module = "blink.compat.source"` with avante README's score offsets; `per_filetype.AvanteInput = { avante_commands, avante_mentions, avante_shortcuts }`, `AvantePromptInput = { avante_prompt_mentions }`, matching Avante's old `cmp.setup.filetype` (its `avante_files` entry is never registered by current Avante, so omitted). Verified all four registered. Kaiser-Yang/blink-cmp-avante was not used (separate reimplementation, last updated 2025-07). |
+| CodeCompanion                                                                     | auto-detects; cmp provider when cmp present and blink absent                                                                                     | Auto-selects `blink` (verified) and self-registers its provider and codecompanion filetype sources. No config change.                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Noice                                                                             | `lsp.override["cmp.entry.get_documentation"] = true`                                                                                             | `false` with note (override is attached only if `cmp.entry` loads; blink highlights docs with Treesitter).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Highlights (`configs/autocmds.lua`)                                               | CmpItemKindCopilot                                                                                                                               | Kept, plus BlinkCmpKindCopilot (same `#6CC644`). Catppuccin already pins `cmp` and `blink_cmp = { style = "bordered" }` integrations.                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| CopilotChat, Kulala, render-markdown, Dbee, fzf-lua (disabled), mcphub (disabled) | —                                                                                                                                                | No change: CopilotChat uses its own omnifunc; Kulala completes through its LSP (and has a blink workaround); render-markdown completions were and stay off; Dbee has no completion integration.                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 Behavior mapping: keymap `preset = "none"` with the old keys only. `<Tab>`: `select_and_accept` when the menu is visible, else `luasnip.expand_or_locally_jumpable()` → `expand_or_jump` (scheduled, since blink keymaps are `expr`), then `snippet_forward`, then fallback. `snippet_forward`/`snippet_backward` are listed because blink only installs select-mode mappings for keys that contain a snippet command; without them Tab/S-Tab would not jump from a selected LuaSnip placeholder (verified: expand → `<Tab>` selects 2nd placeholder → `<S-Tab>` back to 1st, mode `s`). Sorting: `{ "exact", "score", cmp_kind, "sort_text", cmp_length }` where `cmp_kind`/`cmp_length` reproduce nvim-cmp's comparators (Snippet first, Text last); recently_used/locality map to blink's frecency/proximity inside `score`; offset/order have no blink equivalent. Selection: preselect + auto_insert (nvim-cmp `select_next_item` default Insert behaviour, `completeopt = menu,menuone`). `lsp.fallbacks = {}` keeps buffer items alongside LSP as in nvim-cmp's single group. Menu: rounded border, old Pmenu winhighlight, no scrollbar, padding 0, label max 50, source-icon column (unmapped sources show their name, as before). Docs: auto-show with 0 ms delay, old (undefined) CmpDoc winhighlight kept for identical look. `cmdline.enabled = false`, `signature.enabled = false`, ghost text on.
 
@@ -341,6 +341,7 @@ Correction: an earlier note claimed plain `nvim` shows no Alpha dashboard. That 
 8d's "release < 12 months and close to main" rule caused real downgrades (installed commits vs the pre-8d lockfile): neo-tree -44 (branch v3.x → tag), image.nvim -22, nvim-lspconfig -20, mason-lspconfig -20, catppuccin -16, oil -8, render-markdown -2, lazydev -7 (see 8i). It also left blink.cmp on `"*"`, whose README warns v2 is breaking (stay on `version = "1.*"` / `branch = 'v1'`), so v2 would have been installed on release.
 
 Method: (A) version fields of every spec in the pre-Codex backup, (B) each repo's current GitHub README (install snippets), (C) current specs; plus installed commits (pre-Codex `installed-plugins.json`, pre-8d lockfile, current). Policy: docs recommendation > user's original setting > default branch (`defaults.version = false`).
+
 - Docs/original restored: neo-tree `branch = "v3.x"`, LuaSnip `"v2.*"`, window-picker `"2.*"`, toggleterm `"*"`, telescope-frecency `"*"` (user's comment restored; the pre-migration `file_frecency.bin` is still read by the release), CodeCompanion `"^19.0.0"` (user's original; README gives none).
 - Docs: blink.cmp `"1.*"`, blink.compat `"2.*"`, nvim-surround `"^4.0.0"`. mega.cmdparse/mega.logging README suggests `"v1.*"`, but they are Avante dependencies and stay on their default branch like Avante.
 - Default branch (no docs version, none originally): catppuccin, image.nvim, nvim-lspconfig, mason, mason-lspconfig, oil, render-markdown, copilot.lua, kulala, indent-blankline, todo-comments.
@@ -440,7 +441,7 @@ Method: (A) version fields of every spec in the pre-Codex backup, (B) each repo'
 - `avante.lua`: `mappings.files.add_current` is only bound in `sidebar.lua` when `behaviour.auto_set_keymaps` is true;
   added `<leader>iaF` to `M.keys` doing the same (`require("avante").get()` → `is_open()` →
   `file_selector:add_current_buffer()`). Gemini's suggested `avante.extensions.nvim_tree` is for nvim-tree, not used.
-  `add_current_buffer()` is a toggle: returns true after adding *or removing* (already listed), false for a buffer
+  `add_current_buffer()` is a toggle: returns true after adding _or removing_ (already listed), false for a buffer
   without a file; the key compares `#selected_filepaths` before/after to report added/removed.
 - CONFIG_GUIDE startup list: image.nvim stays in it. It is a `dependencies` entry of neo-tree (VeryLazy), so lazy
   loads it with neo-tree whenever its `cond` is true (tested with `TERM_PROGRAM=iTerm.app`: loaded after
@@ -487,7 +488,17 @@ Method: (A) version fields of every spec in the pre-Codex backup, (B) each repo'
 - `git.timeout` raised 300 → 900 (cold Avante build ~180 s on M2 Max). `Lazy! build avante.nvim` completes via lazy.
 - Real prompts via `ACPClient:send_prompt` ("Reply with exactly the word OK"): codex → "OK" (end_turn, 4 s);
   claude-code → "Authentication required" (claude CLI `loggedIn: false`, login expired); after the owner's
-  `claude auth login --claudeai`: claude-code → "OK" (6 s).
+  `claude auth login --claudeai`: claude-code → "OK" (6 s). CodeCompanion `:CodeCompanionChat <prompt>`:
+  claude_code → "401 Invalid bearer token": the adapter's `env.CLAUDE_CODE_OAUTH_TOKEN = "CLAUDE_CODE_OAUTH_TOKEN"`
+  isn't an existing env var, so `utils.get_env_vars` falls through to the literal string and the `auth` handler exports
+  it as the token. Override in `codecompanion.lua`: env value is a function returning `vim.env.CLAUDE_CODE_OAUTH_TOKEN`
+  (nil → `auth` returns false → no advertised auth methods → CLI login). Then claude_code "OK" (2 s), codex "OK" (4 s).
+- Avante `providers.openai = { auth_type = "subscription" }` (Rig ChatGPT OAuth via auth.openai.com device/browser flow,
+  creds in `stdpath("data")/avante/chatgpt/`); model left at Avante's default `gpt-6-luna` (present in
+  `rig_client.chatgpt_models()`). Default provider still `codex`; `behaviour.auto_suggestions` still false.
+  Tested after the owner's login: `rig_client.start(Providers.openai, …)` → "OK" (complete, 1 s);
+  `api.switch_provider("openai")`/back works. `:AvanteSwitchProvider` is now a cmdparse command that always opens the
+  selector; a positional arg is only the selector's `default_query` (`--save` persists, `--acp=false` hides ACP).
 - Mason registry PR mason-org/mason-registry#17992: `source.id` → `pkg:npm/%40dont-be-evil-company/kulala-fmt@4.7.0`,
   new homepage; tested with `registries = { "file:<clone>" }` (+ yq) in an isolated `install_root_dir`.
 - Avante's own `:Avante claude login` uses `rig-claude-cloak` 0.46.0: OAuth against claude.ai/api.anthropic.com only
@@ -499,8 +510,596 @@ Method: (A) version fields of every spec in the pre-Codex backup, (B) each repo'
   conform formats lua/py/ts/toml/http; flake8, hadolint, codespell run; UI start in a pty: no errors; Kulala GET
   jsonplaceholder + POST httpbin → 200, `<leader>fm` formatted the file.
 
+## 8x. Local AI (oMLX/vLLM, llama.cpp, LM Studio)
+
+- New `lua/alexander/plugins/ai/local_ai.lua` (not a lazy spec: lazy only imports `plugins/*` top level). Tool table,
+  `curl --max-time 1` probe with 5 s cache, LM Studio `/api/v0/models` `state == "loaded"` filter (context7: LM Studio
+  docs — with JIT `/v1/models` lists all downloaded models and inference loads them), `resolve(id)`, `:LocalAI` picker.
+- Avante: `providers` = `openai` (ChatGPT login) + `local_ai.avante_providers()` (`__inherited_from = "openai"`,
+  `auth_type = "api_key"` — required, providers/init.lua copies the child's auth_type only when the base is
+  subscription —, `api_key_name = "cmd:echo local"`). `ai/init.lua` avante spec now `config = avante.config`
+  (setup + `hook_avante`): wraps `avante.api.switch_provider` (used by the `:AvanteSwitchProvider` picker's
+  on_select); probes, sets endpoint/model, `rawset(Providers, name, nil)` (providers/init.lua caches `t[k]`, so a
+  changed endpoint was otherwise ignored), calls original with `save = false`, then `extra_request_body = {}` (the
+  deep merge with the `openai` base otherwise sent `reasoning_effort = "medium"`, `max_tokens = 16384`).
+- CodeCompanion: `adapters.http` = `auto_local`, `omlx_vllm`, `llama_cpp`, `lm_studio` (factories extending
+  `openai_compatible` with per-tool url and model; its own `get_models` cache is module-global, so not used).
+  `auto_local` with no server and a Copilot login returns `extend("copilot")` (resolve keeps the key as name; url is
+  api.githubcopilot.com). `interactions.inline/cmd/background.adapter = "auto_local"` (was: unset → copilot).
+  Option A (friendly pre-checks: wrappers around `codecompanion.inline`/`.cmd` and `Chat:change_adapter`, a
+  `CodeCompanionRequestFinished` cache reset, Avante "stay on current") was built and tested, then replaced by option B
+  at the owner's request: no CodeCompanion hooks (`config` removed from the spec), plugins' own errors when nothing
+  runs. Kept: one Avante wrapper for model/endpoint only (rig_client: "Provider model is not set"; oMLX
+  `ChatCompletionRequest.model: str` is required, so the field can't be omitted).
+- Per-request check (2026-11-13, owner's "option 2"): a model chosen earlier may be unloaded later, and oMLX's
+  `pool.get_engine` would load it again (evicting others; no setting forbids it; `SubKeyEntry` has no model limits).
+  `M.models(tool, fresh)` / `M.resolve(id, current, fresh)` (keep `current` if still loaded). Avante wrapper moved from
+  `avante.api.switch_provider` to `avante.libs.rig_client.start` (called by `llm.request` for every non-ACP request):
+  identifies local providers by `rawget(Providers, id) == provider`, sets endpoint/model/`extra_request_body = {}` on the
+  cached provider, or `handler_opts.on_stop({ reason = "error" })` + return nil (rig_client's own error path). CodeCompanion
+  adapters: `handlers.setup` re-checks (`http.lua` `prepare_adapter` runs setup on a copy before `merge_body`, which
+  reads `adapter.parameters`), sets `parameters.model`, returns false when nothing is loaded, else calls
+  `openai_compatible`'s setup. Tested with a fake oMLX switching A → B → none mid-session: Avante A, B, nothing sent;
+  chat A, B, nothing sent ("Failed to setup adapter"); inline C — every request named a loaded model.
+- oMLX (source: Homebrew `omlx` HEAD-17fce1d, `server.py`): `/v1/models` lists all available models (no load
+  state) and `pool.get_engine` loads on demand; `/v1/models/status` returns `models[].loaded`. `omlx_vllm` now uses
+  `loaded_api = "/v1/models/status"` (vLLM: 404 → falls back to `/v1/models`). `model.model_fallback` (off here)
+  would swap an unknown model for oMLX's default model (loading it). Auth: `auth.api_key` set,
+  `skip_api_key_verification = true` + host 127.0.0.1 → requests without the key are accepted. Tested with fake
+  servers: loaded model chosen over an unloaded one; none loaded → message; vLLM-like → served model.
+  `engine_pool.get_status()` sorts by id and reports `is_helper` (draft models loaded beside the main one),
+  `engine_type` (`batched`/`vlm` chat; `embedding`, `reranker`, `decision`, `audio_*`), `last_access`. Detection skips
+  helpers/non-chat and sorts loaded chat models by `last_access` desc (tested: helper, embedding, unloaded ignored;
+  most recent of two chosen).
+- `configs/mappings.lua`: `:LocalAI`, `<leader>il`.
+- Tests (fake OpenAI-style servers in Python, no model loaded; real config): no startup notify; inline soft message
+  (Copilot hidden via `CODECOMPANION_TOKEN_PATH`); chat `ga` and Avante keep current when down; llama.cpp model
+  detected, Avante request "OK" without extras; `auto_local` 8080 → 8000 after restart of servers; LM Studio picks
+  `loaded-model` not `big-not-loaded`; `:LocalAI` list/pin → inline request to :1234; servers killed → soft message.
+  Inline replies from the fake server failed to parse (plain text instead of CodeCompanion's format) — expected.
+
+## 8y. Own tool installer (`lua/alexander/tools`)
+
+- New `lua/alexander/tools/{init,list,health}.lua`; `require("alexander.tools").setup()` in `lua/alexander/init.lua`
+  after options (PATH = tools/bin : mason/bin : original; commands). Mason opts `PATH = "skip"`; `:MasonInstallAll` /
+  `:MasonReinstallAll` creation commented out. `mason-lspconfig/init.lua`: `M.enable_found()` — `vim.lsp.enable` for
+  approved servers whose `vim.lsp.config[s].cmd` is a function or an executable on PATH (mason-lspconfig v2
+  `automatic_enable` only covers Mason-installed packages, so our/system servers never started).
+- Recipes checked against the latest releases (gh): Mason's registry was stale for hadolint (lowercase
+  `hadolint-linux-*`/`-windows-*` now) and lua-language-server (no linux-x64-musl). typos-lsp Windows zips keep the exe
+  in `target/<triple>/release/`. circom-lsp: Intel-only builds.
+- Async details: `vim.system` exit callbacks are fast events — `vim.fn` there throws (E5560) and silently stopped the
+  chain; callbacks are wrapped in `vim.schedule_wrap`. Windows: `npm` via `cmd.exe /c`; GNU tar from Git for Windows
+  (`/usr/bin/tar`) reads `C:` as host → use `%SystemRoot%\System32\tar.exe`. GitHub API (unauthenticated: 60/h per
+  IP) returned 403 on CI → newest tag from the `releases/latest` redirect (`curl -sSIL -w %{url_effective}`).
+- TypeScript: `typescript@latest` is 7.0.2 (native; no `lib/tsserver.js`) → typescript-language-server 6.1 fails
+  ("Could not find a valid TypeScript installation"). Switched the server to nvim-lspconfig `tsc` (`tsc --lsp
+--stdio`, cmd function prefers a `--lsp`-capable tsc on PATH); list entry `typescript`; ts_ls entries commented.
+- Tests: macOS (NVIM_TOOLS_DIR scratch): every install path, update, uninstall → Mason fallback, `lua_ls` from our copy,
+  full config attaches `tsc` + hover. Docker Ubuntu 24.04 arm64/amd64 fresh: health lists npm/uv/unzip with hints;
+  19/19 (arm64: circom-lsp "no download"). Parallels Windows 11 ARM: installs OK; its `prlctl exec` channel hung when
+  nvim was started via `Start-Process` (test harness). GitHub Actions (`.github/workflows/tools-test.yml`, branch
+  `tools-installer-test`): windows-latest, windows-11-arm, ubuntu-latest, macos-latest — install all, start each tool by
+  name, `lua_ls` + `tsc` initialize.
+
+- Whole-config CI (`.github/workflows/config-test.yml`, `.github/config-test/run.lua`) first run: all 4 OSes installed and
+  loaded 70 plugins; lua_ls/tsc/pyright attached, Treesitter + conform OK. Failures and fixes: (1) rust_analyzer "quit
+  with exit code 1" everywhere — runners have rustup's proxy `~/.cargo/bin/rust-analyzer` (component not installed), so
+  `:ToolsInstall` saw it and skipped ours (18/19) → list field `verify = true` + `works(path)` (`--version` exit 0,
+  cached) in `status()`; broken copy ignored (`st.broken`, health warns). (2) windows-11-arm: no `make` → fzf-native not
+  built → `telescope.load_extension("fzf")` threw in telescope's config → `pcall` + INFO notice. (3) `:checkhealth lazy`
+  ERROR "hererocks … luarocks not installed" (nothing needed a rock on CI) → `rocks.enabled = false` (rockspec deps:
+  image.nvim `magick` only; unused with `magick_cli`). Test: lazy keeps no task logs after `build({wait=true})`, so build
+  results are checked by artifacts (`require("avante_acp")`, parsers via `vim.treesitter.language.add`,
+  `build/libfzf.{so,dll}`, `require("luasnip-jsregexp")`); LSP failure prints the lsp.log tail. Test-only
+  `NVIM_TS_PARSERS` env in `nvim-treesitter.lua`.
+
+- Later: tools without an asset for the platform → `M.available(tool)` false → skipped by install-missing/all, `–` in
+  `:Tools`, health info (was "failed" on Linux ARM for circom-lsp). Test matrix: GitHub workflows Windows only
+  (windows-latest, windows-11-arm); macOS in a Tart VM (tart 2.42.0 from its GitHub release, `~/Applications/tart.app`,
+  `~/.local/bin/tart`; image `macos-tahoe-base` 27 GB download / ~33 GB on disk in `~/.tart`), Linux in Docker. Results
+  (2026-11-26): Windows x64/ARM, macOS 26 VM, Linux arm64 — whole config ALL PASSED (Windows ARM: LuaSnip jsregexp not
+  built, optional); Linux amd64 under emulation: all passed except Avante's cargo build (cut off; passed on GitHub's real
+  x64 Linux).
+- lua_ls warnings cleared (2026-11-26), checked in the real editor (lua_ls + lazydev) on every changed file and on the
+  files the CLI check `lua-language-server --check` flagged: `---@return` split into one line per value
+  (`tools.platform`), `find_in` → `string|nil`, `os.date(...)`/`vim.fn.argv(0)` cast with `--[[@as string]]`
+  (tools, nvim-treesitter, configs/autocmds, neo-tree), `denols.root_dir` cast to function, local_ai `base_setup` nil
+  check and `state` as if/elseif, lspkind `symbol_map` (blink-cmp, nvim-cmp) `---@diagnostic disable-next-line:
+missing-fields` (lspkind's `SymbolMap` type marks every kind required), test scripts mark their `vim.notify`
+  overrides. New files formatted with stylua. Left as is: hints/info only (telescope unused locals, typos note).
+
+## 8z. Update 2026-11-29
+
+- `lazy.check()` listed 16 plugins; all but barbar updated with `lazy.update({ plugins = … })` (barbar's spec has
+  `dir = ~/projects/lua/barbar.nvim` + `commit = a4965…`, so lazy wanted to check the fork out at the old pin — skip it
+  until the fork is pushed and the pin moved). Upstream romgrk/barbar has nothing new beyond the local merge.
+  `hererocks` dropped from lazy-lock.json (rocks disabled, CHANGELOG 29).
+- Avante 79 commits. Relevant: `6ac5ace refactor(providers)!` — `providers.openai` now `use_response_api = true`,
+  `support_previous_response_id = true`, `extra_request_body = {}` (was `copilot_use_response_api`, i.e. Responses only
+  for GPT-5/6, plus max_completion_tokens 16384 / reasoning_effort medium). The local providers inherit from `openai`
+  → `resolve_api_route` gave "responses"; `local_ai.avante_providers()` now sets `use_response_api = false`,
+  `support_previous_response_id = false` → "chat". Checked: fake llama.cpp on :8080 saw `GET /v1/models`,
+  `POST /v1/chat/completions model=fake-model`, stop "complete" (through the hooked `rig_client.start`, still
+  `M.start(provider, prompt_opts, handler_opts, on_response_headers, session_ctx)`). openai (ChatGPT login) left on
+  upstream defaults (Responses, no fixed reasoning effort); real tiny prompt → "OK".
+  `5ecf022 refactor!` removed `:AvanteSwitchSelectorProvider` / `:AvanteSwitchInputProvider` and the dressing input
+  provider → both commented out in `avante.lua` `M.cmd`; `selector.provider = "telescope"` still valid.
+  `7fed9d1 refactor(acp)!` — history keeps only ACP provider + session id + cwd and restores the last session on
+  start; `:Avante resume` shows only the current provider's sessions. `18f470e` `:AvanteModels [timeout]` →
+  `--timeout` (not used here). `6da5637` ACP SDK 5.4, custom transport removed: real prompt through `codex-acp` and
+  `claude-agent-acp` with `ACPClient` (connect → session/new → prompt) → "OK", stop `end_turn`. Build output now
+  goes to `lua/*.so` (Makefile `BUILD_DIR := lua`); `avante_acp` / `avante_llm` load. All option names in our opts
+  still exist in the new `config.lua`.
+- nvim-treesitter: `feat(csharp)!` parser v0.24.0, zsh/systemverilog/… updated; parsers rebuilt by the build step;
+  the config has no custom queries. nvim-lspconfig: of the enabled servers only `rust_analyzer` changed (sysroot via
+  `rustc --print sysroot`, cached; workspace root cached). Kulala 8.0.1 requires core 3.1.1 →
+  `require("kulala.backend").ensure_installed()` downloaded it (checksum-verified). fzf-lua added `ctrl-/`,
+  `ctrl-\` (fzf) / `<C-/>`, `<C-\><C-\>` (builtin) — old F-keys kept. telescope-frecency: fixes for telescope's
+  `ui_select` confirmation and telescope `next` (`utils.file_extension`).
+- Mason: prettier 3.10.1 (release notes: fixes/new syntax only, no option changes), rust-analyzer 2026-11-23, tombi
+  1.11.3, typescript-language-server 6.1.0. Global npm packages used by the config were current; Neovim 0.12.6 latest.
+- Checks: `:checkhealth avante lazy render-markdown kulala telescope vim.lsp` (no new problems; lazy warns about the
+  empty `site/pack/core` from 2026-10-11, render-markdown about optional LaTeX converters), UI start in a pty with a
+  file and with the start screen (no messages besides the pty's E1568).
+- Installer split (2026-11-29, after graphify showed `tools/init.lua` with cohesion 0.10): `init.lua` (856 lines) →
+  `init.lua` (entry/facade: same public fields and functions — `list root bin mason_bin log_file platform rosetta
+find_in hint prerequisites receipt status available install update uninstall open setup` — forwarded lazily, so
+  health.lua and the CI scripts are unchanged), `util.lua`, `platform.lua` (`keys()` = old `platform_keys`,
+  `missing(programs)`), `status.lua`, `launchers.lua`, `operations.lua`, `window.lua`, `sources/{init,npm,pypi,github}.lua`.
+  Source interface: `name`, `needs(tool)`, `available(tool)`, `latest(tool, cb)`, `install(tool, cb)` → `cb(nil,
+{ version, bins })`, optional `uninstall`; operations writes `receipt.json` (`source = source.name`) for every source
+  (github no longer writes its own; `already_written` flag gone). `.tgz` now also counts tar as needed. Window:
+  tools sorted by name, `–` explained in the header; refreshed via `package.loaded["alexander.tools.window"]`.
+  list.lua sorted: groups A–Z, tools A–Z inside (comments move with their entry; recipe contents compared equal
+  before/after). Tests: lua_ls clean, stylua clean, every module loads, real install into a temp `NVIM_TOOLS_DIR` of
+  prettier (npm), codespell (PyPI), lua-language-server (.tar.gz), stylua (.zip), rust-analyzer (.gz), hadolint
+  (plain file) — all run; update → "up to date"; uninstall of the PyPI tool removes uv's copy; window renders;
+  `:checkhealth alexander.tools` no warnings. Windows not re-run (needs a push to `tools-installer-test`).
+- graphify (code knowledge graph, tried 2026-11-29 – 12-04) removed on the owner's request: Lua plugin specs gave its
+  code pass almost nothing and every refresh re-read the long docs (~280k tokens). `graphify-out/` and its `.gitignore`
+  line are gone; the graphify tool/skill outside this repo is untouched.
+
+## 8za. Update 2026-12-04 (newest everything; version-pin rule)
+
+- Rule from the owner: no pins unless the plugin's docs require one; remaining pins get the comment "Pinned because
+  the docs ask for it. On every update: check for a newer major version (or branch) and migrate." lazy's update
+  check stays inside a semver range, so on every update also compare pinned majors with the newest tag
+  (`git ls-remote --tags`). Changes: codecompanion `^19.0.0` → `^20.0.0` (its install doc at v20.5.0 still says
+  `^19.0.0` — stale; intent = current major); nvim-surround pin commented out (README: optional, "omit to use main for
+  the latest features"); blink.compat `2.*` → `*` (README: `'*'` with blink.cmp on its newest release). Kept with the
+  note: blink.cmp `1.*` (prebuilt fuzzy binary needs a release tag; 2.0 unreleased — newest tag v1.10.2), LuaSnip
+  `v2.*`, smart-splits `^3.0.0`, window-picker `2.*`, neo-tree `v3.x` (newest tag 3.42.0, no v4 branch), harpoon
+  `harpoon2`, nvim-treesitter / textobjects `main`. mini.icons / toggleterm `*` unchanged.
+- lazy.check: 17 (barbar again a no-op from = to 3aa77e1 → skipped; the user pushed the fork and set the pin).
+  Updated 19 (incl. codecompanion → v20.5.0, nvim-surround → main, blink.compat), no errors; Avante rebuilt.
+- CodeCompanion 20 (doc/configuration/upgrading.md "v19.27.0 to v20.0.0"): `openai` = Responses API (old one
+  `openai_legacy`); `openai_compatible` still extends `openai_legacy` (chat completions) and is flat-format — our
+  local adapters keep the flat `handlers.setup` (deprecated but supported; adding `lifecycle` would mark the adapter
+  as nested and the flat form_messages/chat_output of openai_compatible would be ignored). Inline uses the
+  `edit_file` tool (model must support tool calling; default inline adapter copilot gpt-5.4-mini → "unusable on
+  Copilot's free and student plans" per upstream; our `auto_local` chain unchanged, the plugin's own error applies).
+  New shared keymaps accept_hunk `ga` / reject_hunk `gr` / undo_hunk `u` (inline diff only; chat change_adapter is
+  still `ga`). fetch_webpage + `/fetch` default adapter markitdown (runs `markitdown <url>`) → tools recipe
+  `markitdown` (pypi). web_search → DuckDuckGo. Removed options/handlers not used here. `cli(prompt, opts)` /
+  `toggle_cli()` unchanged. 20.0.1 fixed claude_code: `setup` clears `CLAUDE_CODE_OAUTH_TOKEN` when it equals the
+  variable name → our env override commented out. Tests: adapters resolve (claude_code, codex acp; auto_local →
+  copilot when no local server; omlx_vllm / llama_cpp / lm_studio http); chat via `require("codecompanion").chat({
+params = { adapter = … }, user_prompt = …, auto_submit = true })`: llama_cpp against a fake server → GET
+  /v1/models, POST /v1/chat/completions model=fake-model, reply streamed; claude_code real prompt → "OK".
+- Avante (7): f506130 Keenable web search on by default (no key; queries go to Keenable; disable with
+  `disabled_tools = { "web_search_keenable" }`) — kept on the owner's word ("use its defaults"); cancel notice,
+  error handling, ACP header fixes. Local provider via fake server → chat completions, "complete". Native modules
+  load; `rig_client.start` unchanged.
+- conform c5fc174: Neovim 0.12.6+ `apply_text_edits` drops a trailing empty line for edits past EOF → anchored to
+  the last line (fix only). gitsigns 8ea60d7: diff panel Unstaged/Staged sections (diffthis unchanged). Kulala
+  8.1.1 → core 3.2.1 (`ensure_installed`, checksum). render-markdown 8.15.0 (features/fixes only). dadbod-ui:
+  jq query-buffer mappings (`g:db_ui_disable_mappings_jq`). nvim-treesitter: faust 2.0.0 parser (breaking for custom
+  faust queries; none here), menhir fork; parsers rebuilt by the build step.
+- Installer fix (`sources/pypi.lua`): install = PyPI JSON → `uv tool install --force --upgrade --python
+<requires_python> <pkg>==<version>`. Before, uv resolved against its default Python 3.15 and silently took
+  markitdown 0.0.2 (0.1.10 requires <3.15). Verified in a temp NVIM_TOOLS_DIR: markitdown 0.1.10 on Python 3.14,
+  codespell 2.4.3 / black 26.10.1 / flake8 7.5.0 = PyPI newest. Then on the owner's tools: `update()` → prettier
+  3.10.2, rust-analyzer 2026-11-30, tombi v1.11.4; `install({"markitdown"})` → 0.1.10. Mason: rust-analyzer
+  2026-11-30 (only update).
+- Neovim 0.12.7 (15 commits: security fixes in trust/rmd syntax, LSP diagnostic refresh, LSP cmd cwd = root_dir) —
+  already installed and used by the owner (bob 4.3.0); 0.12.6 no longer installed, 0.11.7 kept. Global npm (ACP
+  adapters, kulala-fmt/kulala-ls), Codex CLI 0.174.0, Claude Code, tree-sitter 0.27.2: current.
+- Checks: health (lazy, avante, codecompanion, render-markdown, kulala, conform, vim.lsp, nvim-treesitter,
+  alexander.tools): only the known site/pack/core + optional LaTeX warnings; UI start (pty) with a file and with the
+  start screen: no messages besides the pty's E1568.
+
+## 8zb. Windows ARM + WSL (Surface Pro X2 Elite); local AI addresses (2026-12-04)
+
+- Avante on Windows: `build` = `Build.ps1 -BuildFromSource (cargo on PATH ? true : false)` (old line commented).
+  README's `-BuildFromSource false` downloads release assets for `lua/avante/version.lua` (0.5.0, 2026-10-31) while
+  `version = false` follows main (157 commits later; Rust changes 597bac5, a8caadc, cefa4df, 6da5637 ACP SDK 5.4,
+  6ac5ace routing, feb10ad) → Lua/native mismatch risk on Windows only (unix `make` always compiles). Build.ps1's
+  source path: `cargo build --workspace --release --no-default-features --features=luajit`, copies
+  `crates/*` → `lua/<crate>.dll`. Releases do ship windows-aarch64 zips. Surface: VS Build Tools 2026 ARM64 C++
+  present; Rust (rustup, aarch64-pc-windows-msvc) was missing on Windows.
+- Kulala on Windows ARM: `kulala.backend` builds `kulala-core-<os>-<arch>` (`ARM64` → `aarch64`); releases/checksums
+  have only `windows-x86_64.exe`. `kulala.lua` `M.config` → `use_x64_core_on_windows_arm()` (via
+  `alexander.tools.platform.platform()` = win/arm64) wraps `backend.get_release_bin_name` (every download/checksum
+  use goes through it) → `-windows-x86_64` (keeps `.exe`), unless the checksum list has the native name. Kulala's
+  own `platform()` has an unrelated `os_name == "macos"` slip (it's "darwin"; harmless).
+- Other ARM checks: blink.cmp has `aarch64-pc-windows-msvc.dll`; magika (markitdown dep) 1.0.3 has a py3-none-any
+  wheel, onnxruntime 1.32 has win_arm64 wheels; our tools passed on windows-11-arm in Nov.
+- local_ai.lua hosts (first an env-variable version — NVIM_LOCAL_AI_HOST / _<TOOL>_URL / _API_KEY — replaced the same
+  day: the owner wants no per-device settings and nothing outside the config folder): `M.tools[].url` → `port`;
+  hosts from `stdpath("config")/local-ai.json` (git-ignored; `local-ai.example.json` committed), re-read on mtime/size
+  change, invalid entries skipped with one warning. Host kinds: address (tool ports) / url + tool (required, so the
+  loaded-model check of that tool is used — a bare url would let LM Studio JIT-load) / urls map. Mode "auto" (THIS =
+  127.0.0.1 first, then hosts in file order) | "local" | host name, persisted per machine in
+  `stdpath("state")/local-ai-host.json`; removed host → auto. `M.resolve` returns tool, model, place; cache keyed
+  `<host>|<tool>`. Keys: session (`:LocalAI key`, inputsecret, memory) > `api_key` > `api_key_env`; curl `-H @-` stdin;
+  Avante: the hook sets `provider.parse_api_key` (providers/init.lua only installs its env reader when absent) and the
+  endpoint; `api_key_name` stays `cmd:echo local` (Avante runs `cmd:` through the shell → fine on Windows);
+  CodeCompanion `setup` sets `env.url` + `env.api_key` (runs on the per-request deepcopy before `get_env_vars`).
+  `write_settings` writes one host per line, keeps other top-level fields, chmod 0600 (not on Windows).
+  `:LocalAI host [auto|local|<name>|add <name> <address|url> [tool]|remove <name>|edit]`, `:LocalAI status`,
+  `:LocalAI key [host]`, completion. Tests (fake servers :8080 = this computer, :18080 = a host; temp settings file
+  and XDG_STATE_HOME): no file → nothing; `host add remote http://127.0.0.1:18080 llama_cpp` → file (0600) and both
+  plugins answer from :18080; auto with :8080 up → local wins; `host remote` → remembered in a new Neovim; `api_key` in
+  the file → "Bearer secret-xyz" on GET+POST; `host auto` + `host remove` → empty list; address host `localhost`;
+  invalid host skipped. Earlier env-variable tests (per-tool URL, switch inside an open chat) still hold for the same
+  setup path. lua_ls clean.
+- Surface results (run by the Surface's Claude): WSL Ubuntu aarch64 — Lazy restore, `make` build (fresh lua/*.so,
+  cargo 1.100.1), tools (markitdown 0.1.10), kulala-core-linux-aarch64 3.2.1, config-test ALL PASSED. Windows ARM64 —
+  rustup stable-aarch64-pc-windows-msvc installed; `Build.ps1 -BuildFromSource true` failed in aws-lc-sys 0.45.0
+  (MSVC cl.exe on stdalign_check.c, then LNK1181 for chacha-armv8.o). aws-lc-sys builder (cc_builder.rs): for
+  aarch64-pc-windows-msvc it looks for clang-cl (`find_clang_cl`) and warns "requires clang-cl. Install the 'C++
+  Clang Compiler for Windows' component"; `AWS_LC_SYS_NO_ASM` panics in release builds. Upstream's own windows-aarch64
+  assets are cross-built on windows-latest (x64, clang preinstalled) with the same Build.ps1. → Surface needs the VS
+  component Microsoft.VisualStudio.Component.VC.Llvm.Clang; health.lua checks clang-cl on win/arm64 (PATH, else
+  vswhere `-find VC\Tools\Llvm\**\clang-cl.exe`). The failed build left the old prebuilt DLLs + lua/.tag and no
+  avante_llm.dll (the v0.5.0 Windows zip lacks it) — config-test's Avante check now requires avante_acp AND
+  avante_llm. Kulala: `ensure_installed` prompted for the license token (none on that Windows yet) and blocked the
+  headless run; nothing downloaded, so the x86_64 fix is still unverified there. rustup's `~/.cargo/bin/rust-analyzer.exe`
+  proxy (component not added) → health now reports a broken system copy as info when another copy is active.
+  LuaSnip jsregexp not built on Windows (README: needs gcc/clang + make and `%GIT%\bin` on PATH for sh.exe).
+- Windows re-run: with clang-cl installed aws-lc built, then ring 0.17.14 failed: cc-rs ran plain `clang` (LLVM-MinGW's
+  was first on PATH) without the MSVC environment → "'assert.h' file not found". New `ai/avante/build-windows.ps1`
+  (Windows `build` runs it via `powershell -NoProfile -ExecutionPolicy Bypass -File`, cwd = plugin dir): no cargo →
+  `Build.ps1 -BuildFromSource false`; else vswhere → `Enter-VsDevShell -Arch/-HostArch arm64|amd64` (retry without
+  -HostArch) → prepend `VC\Tools\Llvm\<ARM64|x64>\bin` → `Build.ps1 -BuildFromSource true`; exit code passed on.
+  LuaSnip jsregexp built on the Surface (LLVM-MinGW + make). health: clang-cl OK; rust-analyzer proxy now info.
+  Kulala token: Windows path %LOCALAPPDATA%\kulala-core\license-token (Mac: ~/Library/Application Support/kulala-core/,
+  Linux: $XDG_DATA_HOME or ~/.local/share/kulala-core/); copied machine-to-machine without displaying it.
+- Windows round 3: the build string had quotes around the script path → PowerShell got them literally ("Illegal
+  characters in path"): lazy's B.shell spawns `cmd.exe /c <string>` and libuv escapes inner `"` as `\"`, which cmd.exe
+  passes through. Now no quotes; `fnamemodify(path, ":8")` (8.3 short form on Windows, no spaces). Kulala 3.2.1 core
+  downloads (x86_64 under emulation; `--version` prints a literal "${VERSION:-dev}"), but HTTPS fails: curl (60)
+  "no trust anchors configured" / "unable to get local issuer certificate". `kulala.lua` `ca_bundle_on_windows()`
+  sets SSL_CERT_FILE and CURL_CA_BUNDLE (both; unknown which the core honours) to Git for Windows' bundle
+  (`<git>/{mingw64,clangarm64}/etc/ssl/certs/ca-bundle.crt` or `usr/ssl/certs/ca-bundle.crt`, from `exepath("git")`
+  or %ProgramFiles%\Git) when neither is set — process-wide on Windows (the bridge passes `vim.fn.environ()`).
+  WSL clipboard: Neovim's provider tries `$DISPLAY` + xclip before win32yank and WSLg sets DISPLAY → options.lua sets
+  `g:clipboard = "win32yank"` (built-in entry, resolves the WSL symlink) when `has("wsl")` and win32yank.exe exists.
+  image.nvim: `image_backend()` returns nil on `has("win32")` (WT_SESSION had selected sixel; native Windows → "unsupported
+  OS — cannot query terminal size").
+- Round 3 results (Surface): Windows — build-windows.ps1 ran ("Visual Studio environment: …\18\BuildTools (arm64)"),
+  cargo release build 1m58s, all six lua\avante_*.dll fresh (avante_llm 25.7 MB); config-test ALL PASSED (warnings only
+  for missing CLIs: magick, codex, codex-acp, claude, claude-agent-acp). Kulala: SSL_CERT_FILE/CURL_CA_BUNDLE =
+  Git's clangarm64 bundle; still failing until the kulala-core daemon started before the variables existed was stopped
+  (kulala_core_daemon.lua reuses a running daemon via its meta file unless it is older than the exe) → GET httpbin
+  status 200 (curl/8.19.0). Which of the two variables the core honours wasn't isolated. WSL — config-test 0 warnings,
+  Kulala 200 without CA variables, clipboard both ways incl. tmux and SSH. build-windows.ps1 now deletes lua\.tag
+  after a successful source build (check pending until the user's Neovim releases the DLLs).
+
+- 2026-12-06 Avante model lists: local providers get `list_models = local_ai.avante_models` (Avante deep-extends the
+  provider config over the `openai` module, so it replaces `openai:list_models`, which returned the server's plain
+  `/v1/models` = every oMLX model on disk). It returns the loaded models of the server `resolve()` would use, named
+  `<provider>/<model>` so `--all` has no duplicate ids; nothing loaded → the unavailable message and `{}`. Avante keeps
+  model lists per session (`list_models_cached_result` + `provider._model_list_cache`); `avante.lua`
+  `M.fresh_model_lists()` wraps `avante.model_selector.open` to always pass `no_cache = true` (= `:AvanteModels
+--no-cache`; covers `<leader>iam`, `:AvanteModels`, `/models`). `no_cache` is read only in model_selector.lua
+  (lines 40/45), never on the request path. Avante's own `select_model` key is skipped because lazy already maps
+  `<leader>iam` (`Utils.safe_keymap_set` filters keys lazy has). Tested with a fake oMLX (2 models, 1 loaded, then 2,
+  then 1): list follows within one session; picked model used; unloaded pick falls back to the loaded one.
+  **Changes Avante's default behaviour (deliberate, owner's choice).** Undo: comment out `M.fresh_model_lists()` in
+  `avante.lua` `M.config` and/or `list_models = M.avante_models` in `local_ai.lua` (both have NOTE comments).
+
+## 8zc. Update 2026-12-06
+
+- lazy: avante.nvim c20875d→863b839 (#3472 sidebar keeps the shown chat on re-render; #3473 AtomCode added to default
+  ACP providers — our `acp_providers` are unaffected), copilot.lua 3ff6dea→6b47f91 (Copilot LSP bump), neogit
+  ebbfc87→08e2f8f (read-only git config lookups hidden), nvim-treesitter d3b7292→5cd21b8 (parser bumps). barbar stays
+  on the fork commit 3aa77e1. No config change; Avante `make` rebuilt all six `lua/*.so` from source.
+- Pinned majors vs newest tags/branches (`git ls-remote`): blink.cmp v1.10.2, codecompanion v20.5.0 (installed),
+  nvim-window-picker v2.4.0, smart-splits v3.0.0, LuaSnip v2.5.0, toggleterm v2.13.1, neo-tree v3.x, harpoon2 — no new major.
+- Tools: black 26.10.1→26.12.0 (ours, `operations.update`), Mason tombi v1.11.3→v1.11.4. Current: Neovim 0.12.7
+  (bob 4.3.0), kulala-core 3.2.1 (= kulala.nvim `BACKEND_VERSION`), codex 0.174.0, claude 2.1.337, claude-agent-acp
+  0.115.0, codex-acp 2.13.0 (@agentclientprotocol), tree-sitter 0.27.2, kulala-fmt 4.8.2 (@dont-be-evil-company),
+  kulala-ls 1.11.1.
+- `.github/config-test/run.lua`: the parser check did `ipairs(parsers)`, but `parsers` is `"all"` without
+  NVIM_TS_PARSERS → crash on a normal machine; now falls back to `require("nvim-treesitter").get_installed()`.
+- Don't run plain `:TSUpdate` for tests: it prints "Parser not available for language kulala_http" (the config's
+  build uses `update(managed)` to avoid it).
+- Mac: config test ALL PASSED; one warning = lazy health "found existing packages at site/pack/core" (an empty
+  `opt` folder from vim.pack, Oct 11; harmless, left alone).
+
+## 8zd. Neovim 0.13.0 (2026-12-09)
+
+- Read `news.txt` + `deprecated.txt` of 0.13.0; grepped the config and all plugins for removed/renamed items. Nothing
+  in use breaks. nvim-dbee (`cond = false`) still creates a `BufModifiedSet` autocmd (event removed in 0.13) → expect
+  an error if it is re-enabled before upstream fixes it.
+- Multicursor: the default clear key `<C-L>` is smart-splits here → `<Esc>` (configs/mappings.lua) runs `:noh` and
+  clears the `nvim.multicursor` namespace (the documented way); old line commented out. `al`/`il` stay ours
+  (treesitter-textobjects loops) over the new built-in `v_al`/`v_il` (whole buffer / line).
+- Deprecated calls replaced, with the old call kept for 0.12 (`has("nvim-0.13")`): `vim.uri_to_fname` →
+  `vim.uri.to_fname` (avante/file_reference.lua), `nvim_win_set_width` → `nvim_win_resize(win, width, -1)`
+  (neo-tree/keep-layout.lua). Still deprecated inside plugins (removal in 0.15): plenary `vim.F.if_nil`, lazydev and
+  copilot.lua `vim.uri_from_*`. Check them on updates.
+- New built-in folder browser (runtime/plugin/dir.lua): neo-tree still takes `nvim .` and `:edit dir/`.
+- `stdpath("log")` is now `stdpath("state")/logs`. On Windows the trust store (`:trust`) resets once.
+- lazy: gitsigns c932f60, nvim-treesitter a7250f6, conform a4938f6, nvim-web-devicons ff24e6b, trouble 2013559, neogit
+  0c367e5, avante ca06d15 (#3456 ACP inline edit), oil a4f13be. New opt-in options, not set: neogit
+  `exit_if_last_buf`, `treesitter.determine_parser`.
+- Tests (Mac): config test ALL PASSED, 0 warnings; tmux screen captures 0.12.7 vs 0.13.0 the same for a file, `nvim .`
+  and `:edit dir/`; neo-tree proportional widths identical on both; `Esc`, `gQ` and cursor edits checked with the real config.
+
+## 8ze. Restructuring, tests, load events (2026-12-14)
+
+Backup before any change: `~/nvim-backups/2026-12-14-before-restructure/` (config tarball incl. `.git`, ignored and
+untracked files; `git-status.txt`, `git-head.txt`, `uncommitted.patch`). Work was done in a copy
+(`~/nvim-restructure/nvim`, original copy in `…/orig/nvim`) and copied back when finished.
+
+Ownership (git history + the 2026-10-11 pre-AI backup): the owner wrote `configs/*`, every `plugins/<name>/init.lua` +
+`<name>.lua` pair and the structure. AI-written: `lua/alexander/tools/`, `plugins/ai/local_ai*`,
+`neo-tree/keep-layout.lua`, `avante/build-windows.ps1`, `.github/`, the docs; "probably AI" per the owner:
+`avante/file_reference.lua` and the May AI code inside `avante.lua`/`codecompanion.lua`. AI code inside the owner's
+plugin files stays where it is (owner's style), but is tested.
+
+- **local AI** (`plugins/ai/local_ai.lua`, 793 lines, 5 jobs) → `plugins/ai/local_ai/`: `servers.lua` (kinds, ports,
+  `url`, `notify`), `hosts.lua` (local-ai.json, host choice in `stdpath("state")/local-ai-host.json`, session keys;
+  `generation` counter instead of clearing models' cache directly → no require cycle), `models.lua` (`get_json` = the
+  only network access, cache, `resolve`, `pin/pinned/chosen`, `where`, `unavailable_message`), `avante.lua`,
+  `codecompanion.lua`, `menu.lua`. `init.lua` exports only what other files use (`avante_providers`, `hook_avante`,
+  `codecompanion_adapter`, `pick`, `command`, `complete`); the path `alexander.plugins.ai.local_ai` is unchanged, so no
+  owner file changed. lazy imports only `plugins/*` top level, so the nested folder is never taken for a spec. The
+  loaded-model check in `fetch_models` now uses the same `is_loaded` as the plain list (also accepts
+  `status.value == "loaded"`; no server sends that together with the other flags differently). `:LocalAI` stays
+  registered in `configs/mappings.lua`.
+- **Shared JSON helper** `lua/alexander/util/json.lua` (`read` → table or nil, `write`); `tools/util.lua` re-exports
+  it as `read_json`/`write_json`; `local_ai/hosts.lua` uses it (choice file write wrapped in pcall, as the old
+  `io.open` check).
+- **Tool installer:** `:ToolsInstall` (no names, or empty `fargs`) = our copy of every tool not ours yet;
+  `:ToolsInstallMissing` = only tools found nowhere (`operations.install(nil, true)`); `:ToolsInstallAll` removed
+  (commented out); `:Tools` keys `I` all / `M` missing (`A` removed). `status.copies(st)` builds the "ours / Mason /
+  system" text for both the window and the health check (was duplicated). Health warns when a listed tool's active
+  copy isn't ours (`:ToolsInstall <name>`). `util.swap_in(new, dir)`: rename current → `<dir>.old`, new → dir, delete
+  `.old`; on failure the old copy stays (Windows can't rename a folder while a program in it runs) and the error is
+  returned. GitHub installs use it (before: `delete(dir)` + unchecked `fs_rename` — on Windows a running tool left the
+  receipt saying "new version"); npm now installs into `<dir>.new` and swaps (relative `.bin` links survive the move).
+  PyPI: uv keeps the working copy when an update fails before replacing it (checked offline: unknown version, no
+  matching Python), so no change. `pypi.installed_version` matches `<pkg> v…` at the start of a line only.
+  `config-test/run.lua` installs tools only when `CI=true`.
+- **file_reference.lua:** `M.is_absolute` (`/x`, `C:\x`, `C:/x`, `\\server\share`); before, Windows absolute paths
+  were joined onto the current folder.
+- **Load events** (owner's files, old line kept as a comment): gitsigns, indent-blankline, nvim-ufo, vim-illuminate,
+  todo-comments `BufEnter` → `{ "BufReadPost", "BufNewFile" }`; auto-session `session_lens.load_on_setup = false`
+  (its setup did `require("telescope")` at startup → telescope + frecency, fzf-native, ui-select, nvim-dap, trouble).
+  Not changed, with reasons: window-picker `VeryLazy` (its README), kulala `SessionLoadPost` (its docs), trouble
+  `LspAttach` (lualine symbols), neo-tree `VeryLazy` + init (folder takeover, 8n), Comment/ts-comments/surround/
+  noice/which-key `VeryLazy` (their docs), focus `WinEnter`, lazy=false plugins (their docs). gitsigns still loads
+  at start as barbar's dependency (barbar README). Telescope's dependencies nvim-dap/trouble: owner's spec, noted in
+  STATUS.md. Measured in a real pty, median of 7 (Mac, M2 Max): start screen 103.1 → 74.2 ms (34 → 23 plugins),
+  `nvim file.lua` 172.3 → 150.8 ms (45 → 40), `nvim .` 121.2 → 90.3 ms (35 → 24). Same results before/after for a file
+  given at start, opened later and restored by a session (gitsigns, ibl extmarks, ufo attached + foldlevel 99,
+  illuminate, todo-comments extmarks).
+- **Formatting:** conform `markdown`, `yaml` → prettier (the existing `formatters/prettier.lua` already had their
+  parsers); `.prettierrc.json` (`printWidth` 120), `.prettierignore` (`lazy-lock.json`). Formatted: all Lua (stylua;
+  only line wrapping changed, e.g. one key in gitsigns.lua), Markdown/JSON/YAML (prettier: table alignment, `*em*` →
+  `_em_`; word content checked identical), TOML (tombi: typos.toml), kulala-demo.http (kulala-fmt: titles → request
+  names, long query split over lines; 8 requests unchanged), `build-windows.ps1` (PSScriptAnalyzer, see PowerShell
+  below). Not formatted: `lazy-lock.json` (lazy's own format), `.gitignore`.
+- **PowerShell** (owner's OK, 2026-12-14): installer recipes `pwsh` (PowerShell/PowerShell, 7.7.1: `powershell-{v}-osx-
+arm64.tar.gz`, `…-osx-x64`, `…-linux-x64`, `…-linux-musl-x64`, `…-linux-arm64`, `PowerShell-{v}-win-x64.zip`,
+  `…-win-arm64.zip`; bin `pwsh`/`pwsh.exe`) and `powershell-editor-services` (4.7.0, `PowerShellEditorServices.zip`,
+  asset key `any`, `bins = {}`). Installer: `any` asset fallback in `github.asset_for`; module receipts with empty
+  `bins` (no launcher); `status.status` for a module = receipt only; tools-test skips starting modules. LSP:
+  `powershell_es` in `M.servers`, `lspconfig/powershell_es.lua` (`bundle_path`, `program = "pwsh"`);
+  `enable_found` now accepts `config.program` for function `cmd`s (before: every function `cmd` was enabled, which
+  would have errored on every `.ps1` without pwsh). Formatter: `conform/formatters/psscriptanalyzer.lua` (stdin,
+  `Import-Module <bundle>/PSScriptAnalyzer; Invoke-Formatter`, UTF-8 console encodings, condition = bundle present);
+  `formatters_by_ft.ps1`. Checked headless with the full config: filetype `ps1`, powershell_es attached and initialized,
+  0 diagnostics on build-windows.ps1, conform output identical to the direct pwsh run; pwsh (the server) exits within
+  ~1 s after Neovim quits. Also installed system-wide on the Mac with Homebrew (`powershell` formula, owner's request;
+  zsh CHANGELOG 2026-12-14).
+- **Tests added** (`.github/`):
+  - `unit-test/run.lua`: tiny runner (`describe`/`it`/`T.*` helpers), re-executes itself sealed (HOME, XDG_*,
+    LOCALAPPDATA, TMP → an empty temp folder; refuses to run if a stdpath is outside it; only lazy's plugin folder
+    passed in via `NVIM_UNIT_LAZY`). `--coverage`: `debug.sethook` line hook with `jit.off()`, code lines from LuaJIT
+    bytecode line info (`jit.util.funcinfo`/`funck`, nested protos). Specs: `local_ai`, `tools`, `file_reference`,
+    `keep_layout`, `autocmds`, `plugin_glue` (kulala, treesitter, mason-lspconfig, avante helpers + key actions),
+    fakes for servers/programs/plugins. 150 tests, 100% of lines in every COVERED file.
+  - `unit-test/mutate.lua`: mutation testing ("break test"): operators `== ~=`, `and or`, `true false`, `< <=`,
+    `> >=`, `+ 1 / - 1`, removed `not`, emptied strings, early `return`; keeps a `.mutate-backup` and restores it (also
+    after an interrupted run). Run per file in separate copies of the config to parallelise.
+  - `startup-test/run.lua`: starts the config headless over RPC (`--headless --embed`) and sends `UIEnter` after
+    `VimEnter` (lazy fires VeryLazy and measures startuptime there; a Neovim can't be another Neovim's UI: "failed to
+    parse redraw event"). Sealed: temp state/cache; data folder = links (junctions on Windows) to the real data
+    entries except `sessions`. Checks plugins not loaded at start (file plugins, on-use plugins) and the file plugins
+    on a file given/opened later/restored (session saved with `:AutoSession save`: a quit sent over RPC doesn't run
+    auto-session's VimLeavePre save). Against the original config it reports the old problems.
+  - `snapshot/snapshot.lua`: behaviour snapshot (plugin specs, resolved opts, keymaps, commands, options sorted,
+    autocmds; `<CONFIG>`/`<STATE>` placeholders; lazy's `spec.disabled` left out — its content varies between runs;
+    runtimepath sorted, `/after` dirs left out). Final diff original → new: exactly the intended changes (5 events,
+    auto-session `session_lens`, `ToolsInstallAll` → `ToolsInstallMissing`).
+- **Side effects found and cleaned** (before the sealing existed): a mutant (`NVIM_TOOLS_DIR or …` → `and`) made one
+  test run use the real tools folder: 14 fake packages, 12 fake launchers (`a`, `b`, `tprog`, `*-bin`…), 30 log lines —
+  moved to `~/nvim-backups/2026-12-14-test-leftovers/` (real tools untouched: dates unchanged). pty benchmark runs
+  saved 2 sessions for the test folders in the real `stdpath("data")/sessions` (moved), added 8540 `luac` cache files
+  for temp paths (moved) and filled barbar's `recently_closed` in `~/.cache/nvim/barbar.json` (test entries removed;
+  the owner's earlier entries were already pushed out — not recoverable, cache only).
+- Bugs found and fixed (owner's OK): `file_reference.resolve_path` accepted a folder when a buffer inside it was open
+  (`bufnr()` partial match) → exact match over loaded buffers (`loaded_buffer`); `hosts.save_mode` errored when the
+  state folder couldn't be created (`vim.fn.mkdir` E739) → pcall; `NVIM_TS_PARSERS` kept empty names between commas →
+  trimmed, empty names dropped. Each has a test.
+- **Runaway processes (incident, fixed):** after the session stopped at its usage limit, ~9 test processes ran at 100%
+  CPU for over an hour until stopped from outside. Cause (reproduced): mutate.lua → `vim.system(run.lua, {timeout})`;
+  run.lua re-ran itself sealed (outer → inner). `vim.system`'s timeout kills only its direct child, so when a mutant made
+  a test loop forever, the outer run.lua was killed and the inner one kept looping, orphaned; every such mutant over the
+  hours left one. Killing mutate.lua/job.sh at the end didn't reach them either. Fix: `.github/watchdog.lua`, used by
+  every test entry point (unit-test/run.lua outer + inner, mutate.lua, startup-test, config-test, tools-test, snapshot):
+  exits when the parent is gone (`os_getppid()` changed or `kill(ppid, 0)` fails — Windows keeps the old ppid) or a time
+  limit passes; a 1 s uv timer (works during waits; os.exit isn't allowed in a fast event → self-SIGKILL after killing
+  tracked children) plus a debug count hook (works inside endless Lua loops; `jit.off()`); tracked children are killed
+  on exit. run.lua's coverage hook also calls `watchdog.check`. mutate.lua: 30 s per test run (normal runs < 1 s),
+  reports "endless loop" mutants, `--all [jobs]` dispatches workers itself (copies of the config), no xargs. Verified:
+  busy loop, hung `vim.wait`, tracked child (`sleep 300`), orphaned test (parent shell killed), a looping spec under a
+  5 s outer timeout, and mutate.lua killed with SIGKILL mid-run → 0 Neovim processes within seconds.
+  Second cause (found in the round-2 run: 2 orphans at 100% CPU, killed): the inner process's watchdog did call `stop`
+  (debug log: `ppid=1` → STOP), but `os.exit(124)` from a debug hook inside a scheduled callback during `vim.wait`
+  returned without exiting. `stop` now always ends the process with `uv.kill(getpid(), "sigkill")` after killing tracked
+  children (exit status = signal 9). Also: tools_spec's `nvim --clean -c "lua …"` helper got `-c "cquit 4"`, because a
+  failing `-c` (a mutant dropped its env) left a headless Neovim open forever (idle orphan). Re-verified: busy loop,
+  hung wait, tracked child, orphan in main chunk and in a scheduled loop, the exact `operations.lua` line-18 mutant under
+  the 30 s limit, and a full single-file break test of operations.lua (9 endless-loop mutants) → 0 processes left.
+- Owner's requests after the review: 94 key `desc` strings capitalised (first letter only; 96 already were) in 12
+  files; `illuminate/init.lua` wrapped in a list; telescope `dependencies`: `mfussenegger/nvim-dap` commented out with a
+  note, new `plugins/nvim-dap/init.lua` (`lazy = true`, TODO kept); trouble stays (telescope.lua `M.config` requires
+  `trouble.sources.telescope`). Checked: loading telescope loads trouble, not nvim-dap; nvim-dap still installed;
+  snapshot differs only in those specs and the descriptions; unit + startup tests pass.
+- **Break test, round 2** (all files, `--all 4`, ~60 min incl. ~400 runs on settings-only lines; those two files are now
+  left out of `--all`): 4672 changes, 3606 caught. Not caught, by kind: wording only (messages, prompts, help texts,
+  hints); settings values in `avante.lua`/`kulala.lua` (checked by the snapshot instead); no-difference changes — `return
+nil` vs bare `return`/`false` where only truthiness is used, `>=` vs `>` on values that are never equal, sort
+  comparator `<=` on distinct keys, `{ clear = false }` on an augroup created once, `text = false` (same strings on
+  macOS), `get_runtime_file(…, true)`, `fs_stat`'s `stamp` separators, `has("nvim-0.13")` on 0.13 (both functions
+  exist), Neovim clamping the cursor column, keep-layout guards that only matter for events neo-tree never sends twice.
+  Endless-loop changes are counted as caught.
+
+## 8zf. Update 2026-12-14
+
+- Backup: `~/nvim-backups/2026-12-14-before-update/lazy-lock.json`. lazy `check` (sealed state/cache) → 15 with updates;
+  barbar skipped (local `dir`). Commit subjects read for all 14 (no config impact): alpha ca92341→764cb9e (`vim.F.if_nil`
+  0.13 patch), codecompanion 73404a1→bebdb35 (20.6.0: `$XDG_CONFIG_HOME/agents`, n8n adapter, ACP fixes), conform
+  a4938f6→d016443, copilot.lua 6b47f91→e32af8b, fzf-lua ab9617d→eabc396, gitsigns c932f60→27dbb8d (`compat!`: drops 0.11),
+  kulala 6962e6f→74770c9, neogit 0c367e5→d2e984a, nvim-dap cfa2d58→844fb68, nvim-lint 6bf29b9→232133d, nvim-lspconfig
+  06aa01d→be6090f (taplo deprecated for tombi — already tombi), nvim-treesitter a7250f6→194492a, nvim-web-devicons
+  ff24e6b→f7a6f12, oil a4f13be→4111fbe (nvim.dir handling). Pinned majors: blink.cmp 1.10.2 (no 2.0), codecompanion
+  20.6.0, smart-splits 3.0.0, LuaSnip 2.5.0, window-picker 2.4.0, toggleterm 2.13.1, neo-tree 3.42.0 (branches v1–v3 only),
+  harpoon2 branch.
+- Tools via `operations.update`: prettier 3.10.3, lua-language-server 3.19.4, stylua v2.7.0, deno v2.9.9, hadolint
+  v2.16.1, rust-analyzer 2026-12-14, typos-lsp v0.1.59, tombi v1.12.0. Release assets re-checked for every GitHub recipe:
+  new `win_arm64` for deno (`deno-aarch64-pc-windows-msvc.zip`) and stylua (`stylua-windows-aarch64.zip`); hadolint,
+  lua-language-server, circom-lsp still have no Windows ARM build. stylua 2.7 reformatting needed two passes on
+  barbar/init.lua (stable afterwards, checked 4×).
+- Mason (registry refresh, `pkg:install` for outdated): black 26.12.0, deno v2.9.9, hadolint v2.16.1, prettier 3.10.2,
+  rust-analyzer 2026-12-07, tombi v1.12.0, typos-lsp v0.1.59 (Mason's registry lags: stylua 2.6, lua-language-server
+  3.19.2 still listed as newest there).
+- Parsers: `nvim-treesitter.lua` `M.build` (install all + update managed) → go, swift, scala, erlang, perl, vhdl rebuilt.
+- Kulala core: `backend.ensure_installed` 3.2.1 → 3.2.4 (saved license reused).
+- Outside programs: `brew upgrade fzf` (0.76.0), `npm i -g @agentclientprotocol/codex-acp@latest` (2.15.0: quota
+  labels, fixes). Current already: Neovim 0.13.0, Rust 1.100.1, tree-sitter 0.27.3, codex 0.177.4, Claude Code 2.1.346,
+  claude-agent-acp 0.117.1; `brew outdated` and `npm outdated -g` empty afterwards.
+- lua-language-server `--check` over `lua/` (LuaJIT, nvim runtime library): 12 warnings, none real (vim.opt type
+  annotations, os_uname nil, a require-name quirk); local_ai/avante.lua `models.list(...) or {}` added.
+- Tests after the update: unit 154 passed (100%), startup ALL PASSED, config-test ALL PASSED / 0 warnings.
+
+## 8zg. Owner's cleanup decisions (2026-12-14)
+
+- neogit dependency `sindrets/diffview.nvim` (commented) → `{ "dlyongemallo/diffview-plus.nvim", version = "*" }`
+  (repo renamed from dlyongemallo/diffview.nvim; module `diffview`; README installs releases; v0.40 = 8ff0bce).
+  Breaking changes in its changelog only concern `file_panel.show` / `use_icons` / Neovim ≥ 0.10 — not configured here.
+  Checked: neogit `check_integration("diffview")` true, `:DiffviewOpen` opens a tab.
+- `cond = false` (kept installed): fzf-lua (neogit dependency entry), mcphub.nvim (codecompanion dependency entry),
+  nvim-dap (own spec). Checked: not loaded after loading codecompanion/neogit/telescope.
+- `plugins/LuaSnip/{init,LuaSnip}.lua`, `plugins/nvim-autopairs/{init,nvim-autopairs}.lua`, `plugins/lspkind/init.lua`
+  (git mv of the modules; specs copied unchanged; snapshot: no spec/opts difference for the three).
+- Removed: `plugins/nvim-cmp/` (nvim-cmp + cmp-buffer/-path/-cmdline/-nvim-lua/-nvim-lsp + cmp_luasnip), copilot-cmp
+  spec + `copilot/copilot-cmp.lua`; references commented out with a note (avante + nvim-autopairs dependency entries,
+  `cmp-nvim-lsp` in diagnostics/init.lua, the autopairs confirm hook, `CmpItemKindCopilot` highlight — unit test
+  adjusted). Lock rewritten (`lazy.manage.lock.update`): 72 entries. Plugin folders of the 8 removed plugins and the old
+  `diffview.nvim` moved to `~/nvim-backups/2026-12-14-nvim-cmp/plugin-folders/` (no `Lazy clean`).
+- nvim-ufo vs native folding (owner: replace only if it fully replaces): native setup tried (fold options in
+  options.lua; FileType rule: `vim.treesitter.foldexpr()` where `query.get(lang, "folds")` exists, else
+  `foldmethod=indent`; ufo `cond = false`) and compared per line (`foldlevel()` of every line, 9 files). Identical for
+  json, markdown, python, toml, typescript, yaml, gitignore; different for lua (22 lines: ufo keeps two folds that start
+  on the same line — call arguments and the callback inside; native foldexpr can start only one fold per line) and for
+  indentation folds (ufo's indent provider includes the header line, `foldmethod=indent` doesn't). → reverted, ufo kept;
+  folds re-measured identical to the baseline.
+- Checks: unit 154 passed (100%), startup ALL PASSED, config-test ALL PASSED / 0 warnings (67 active plugins), Insert
+  mode: `foo(` → `foo()`, blink/LuaSnip (33 lua snippets)/autopairs/lspkind loaded, cmp not loaded; Copilot server
+  1.579.0 starts and attaches.
+
+## 8zh. Fixes after the Surface's Ubuntu test (2026-12-14)
+
+- pwsh on Linux without libicu aborts at start ("Couldn't find a valid ICU package"; signal 6); conform.format still
+  returned ok. Recipes can now have `env = { [os] = { NAME = "value" } }`, written into the tool's start script
+  (`tools/launchers.lua`); `pwsh` sets `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` on Linux. One place for the formatter and
+  `powershell_es` (both start `tools/bin/pwsh`). Existing installs need `:ToolsInstall pwsh` once (rewrites the script).
+- `tools/health.lua`: a tool used from Mason/system that has no build for this system → info instead of warning.
+- `.github/watchdog.lua`: `family(pid)` (all descendants, `nvim_get_proc_children`), `kill(pids)`; they are stopped on
+  `VimLeavePre` and when the watchdog stops the test. Listing processes isn't allowed in a timer callback → scheduled,
+  with the next tick as fallback. The startup test also stops what its inner Neovims left behind.
+- config-test: formats a `.ps1` and waits for `powershell_es` where pwsh and Editor Services are our copies.
+- Checks (Mac): unit 160 passed (100%); the 3 watchdog tests fail with the old watchdog; break test: launchers 22/22,
+  health: only wording and the Windows-only Visual Studio search not caught; startup ALL PASSED; config-test ALL PASSED /
+  0 warnings, also with `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`. Surface Ubuntu without libicu (its Claude session): pwsh 7.7.1 starts with the variable set by hand and crashes without it; the new start script itself is not tested there yet.
+- `Lazy! restore` with new plugins in the lock: lazy first installs those and rewrites `lazy-lock.json` from the installed
+  versions, so the others stay at their old commits. → copy the lock again and restore a second time (AGENTS.md).
+
+## 8zi. Fixes after the Surface's Windows test (2026-12-14)
+
+- Unit tests on Windows (4 failures, all in the tests): `T.write`/`T.read` used text mode (`\n` ↔ `\r\n`: wrong sizes and
+  line ends) → binary; launchers, json and the tools log write binary too. Kulala spec: `vim.fs.joinpath` turns `\` into
+  `/` on Windows. tar spec: `tar_program()` is `System32\tar.exe` there → the test sets `is_win = false`. Lines only for
+  macOS/Linux (chmod) are now covered on Windows as well.
+- Startup test hang: `stdpath("data")` is `<appname>-data` on Windows, so the started Neovim saw an empty data folder (no
+  lazy.nvim, no plugins); the test then blocked in `rpcrequest`, which has no time limit. → right folder name; "ready" is
+  a file, checked with a 60 s limit. Links (junctions) to the real data folder are removed before Neovim clears its
+  temporary folder.
+- `.ps1` formatting on Windows: "Invoke-Formatter: Cannot determine line endings as the text probably contain mixed line
+  endings" (conform.log). conform joins lines with `\n`, so a mixed file (Neovim: fileformat=unix, some lines end in `\r`)
+  reaches PSScriptAnalyzer mixed. Reproduced on the Mac → the formatter converts to one kind first; the config-test uses
+  such a file.
+- conform's default `timeout_ms` is 1000: `ps1 = { "psscriptanalyzer", timeout_ms = 15000 }` (Mac 0.3 s, Surface Ubuntu
+  0.8 s: too close). Not the cause of the failure on Windows (that took 0.3 s).
+- powershell_es stayed on Windows after Neovim's exit: Neovim ends only its direct child, the `pwsh.cmd` start script. →
+  `shell` = our `pwsh.exe` on Windows. Linux/Mac: PSES sometimes ignores shutdown/exit and stdin EOF (Surface: still
+  running 7 min later). Mac, quitting right after attach: 4/4 left; 1/20 with other timings. Neovim's default
+  `exit_timeout = false` sends shutdown and doesn't wait → `exit_timeout` (wait, then force-stop): with 2000 0/16 left on
+  the Mac, 0/5 on each Surface system; graceful stop 120–206 ms, but right after attach PSES ignores shutdown and the full
+  wait passed every time (Surface) → 1000. Neovim's "Waiting 1s for LSP exit" message can show for a moment at quit.
+- Avante on Windows: ACP providers with a bare `command` fail ("program not found", code -32603): Avante's ACP part
+  doesn't find npm's `.cmd` shims. `M.program(name)` in avante.lua: `exepath()` on Windows (at startup), else the name.
+  Tested by the Surface Claude with exepath set by hand: codex and claude-code answered; CodeCompanion's ACP adapters
+  already worked there. Real chats (one question each) answered on Ubuntu (4/4) and Windows (CodeCompanion 2/2).
+- `:checkhealth` runs in `vim.async` since 0.13 and sets the filetype last → config-test waits for that and checks that
+  every requested section reported. Earlier "0 warnings" since 0.13 didn't include health. Mac now: 1 known warning
+  (lazy: empty `site/pack/core/opt` from 2026-10-11).
+- Checks (Mac): unit 162 passed (100%); Kulala spec with Windows' `joinpath` simulated: old one fails as on Windows, new
+  one passes; startup ALL PASSED, with a Neovim stuck at start 5 failures after 6 minutes instead of a hang; config-test
+  ALL PASSED. Not tested here: Windows itself.
+
+## 8zj. pyright environments, conform errors (2026-12-15)
+
+- pyright (docs, import-resolution.md): `venv` + `venvPath`, then `python.pythonPath`, then `python` on PATH; no search for
+  `.venv`. Checked with pyright 1.1.414: a package only in `.venv` is unresolved, resolved with `--pythonpath`. →
+  `lspconfig/pyright.lua` `before_init` sets `settings.python.pythonPath` (Neovim gives every started server its own
+  copy of the config, so projects don't mix). Skipped with `VIRTUAL_ENV`/`CONDA_PREFIX`; stops below the home folder.
+- The config-test makes a real environment (`uv venv --no-python-downloads`; pyright runs its Python, so an empty fake
+  doesn't work) with a package only there. It fails without `pyright.lua` and passes with it.
+- conform: `err.debounce_message` hides every failure after the first in a row; `quiet = true` + the callback `M.report`
+  shows all of them. A formatter killed by a signal has `code = 0` in `vim.system`'s result, conform checks only `code`
+  and drops the empty output with a log line: still silent (upstream; not reported).
+- barbar in `lazy-lock.json` on the Surface: the Mac uses the local checkout (`dir`), which lazy never locks; the Surface
+  installs from GitHub, so lazy adds a line. Same commit (pinned in the spec), harmless.
+- Surface Claude: `.ps1` `<leader>fm` with real keys on Ubuntu works (4 presses, 0.6–1.0 s, nothing left running).
+- Checks (Mac): unit 169 passed (100%), startup ALL PASSED, config-test ALL PASSED, 0 warnings; break test: pyright.lua
+  11/12 (the other one makes no difference), conform: settings only. Not tested: Ubuntu and Windows.
+
+## 8zk. Sync through git (2026-12-16)
+
+- Trial clones of all 177 files on the Mac, compared by md5: `core.autocrlf=true` (Git for Windows' default) without
+  `.gitattributes` 176 differ; with `* text=auto eol=lf` 0 differ; `autocrlf=false` 0 differ.
+- Pushing changes in `lua/alexander/tools/**` starts the `tools-test` workflow on GitHub (two Windows machines).
+
 ## 9. Prompt for the next AI
 
-> Read AGENTS.md first: it has the current state, the user's rules, and what is pending. The prompt below is from the original migration and is partly outdated.
+> Read AGENTS.md first (the rules), then STATUS.md (current state, what is pending). The prompt below is from the original migration and is partly outdated.
 
 > Continue from this completed migration in /Users/alexandrmartirosyan/.config/nvim. Read CHANGELOG.md, MIGRATION_NOTES.md, and git status first. Preserve pre-existing/uncommitted edits and the branch codex/nvim-plugin-upgrade. Do not merge files, rearrange folders, remove plugin/dependency declarations or the user's comments/commented-out code, modify the separate local Barbar repo without being asked, or run Lazy clean. Disabled plugins stay declared. Do not redo all 72 plugin checks or rerun passed tests without a relevant change. The installed plugin upgrades and API repairs are complete, Neovim runs 0.12.6 through bob, and all Treesitter parsers are installed; Kulala Core 1.3.1 is activated, local HTTP requests and kulala-fmt formatting are verified. Never write tokens into the repository/chat. Remaining: visually confirm Kulala/lualine response tabs in a real UI; repair only a demonstrated failure and update both documents immediately. AI auth/real terminal image checks are manual acceptance items. Snacks, Ruff, AI consolidation, TypeScript 7, or structural redesigns require a separate user selection. Report behavioral changes and limitations, not a line-by-line edit diary.

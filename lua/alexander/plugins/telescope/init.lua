@@ -12,7 +12,9 @@ local M = {
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			-- TODO: configure nvim-dap (adapters + keymaps); then add a Telescope dap extension if wanted
-			"mfussenegger/nvim-dap",
+			-- "mfussenegger/nvim-dap",
+			-- Not a Telescope dependency (Telescope's docs only show it as an example extension): listed here it was
+			-- loaded with every first Telescope use. It has its own spec now (nvim-dap/init.lua), 2026-12-14.
 			"nvim-telescope/telescope-fzf-native.nvim",
 			"nvim-telescope/telescope-ui-select.nvim",
 			"nvim-telescope/telescope-frecency.nvim",

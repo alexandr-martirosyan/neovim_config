@@ -9,7 +9,7 @@ M.keys = {
 		"<leader>fg",
 		"<cmd>lua require('telescope').extensions.lazygit.lazygit()<CR>",
 		mode = "n",
-		desc = "telescope lazygit",
+		desc = "Telescope lazygit",
 	},
 	{ "<leader>lg", "<cmd>LazyGit<cr>", mode = "n", desc = "LazyGit Toggle" },
 }

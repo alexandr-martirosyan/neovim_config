@@ -1,5 +1,4 @@
 local copilot = require("alexander.plugins.copilot.copilot")
-local copilot_cmp = require("alexander.plugins.copilot.copilot-cmp")
 local blink_copilot = require("alexander.plugins.copilot.blink-copilot")
 
 local M = {
@@ -9,13 +8,7 @@ local M = {
 		event = { "InsertEnter" },
 		opts = copilot.opts,
 	},
-	{
-		"zbirenbaum/copilot-cmp",
-		cond = false, -- replaced by blink-copilot (nvim-cmp is disabled)
-		dependencies = { "zbirenbaum/copilot.lua" },
-		lazy = true,
-		config = copilot_cmp.config,
-	},
+	-- copilot-cmp (nvim-cmp removed (owner's request, 2026-12-14; backup: ~/nvim-backups/2026-12-14-nvim-cmp)); blink-copilot below replaces it.
 	{
 		-- Copilot source for blink.cmp
 		"fang2hou/blink-copilot",

@@ -4,6 +4,7 @@ local M = {
 	{
 		"nvim-neo-tree/neo-tree.nvim",
 		event = "VeryLazy",
+		-- Pinned because the docs ask for it. On every update: check for a newer major version (or branch) and migrate.
 		branch = "v3.x", -- docs (and your original setting)
 		cmd = { "Neotree" },
 		dependencies = {

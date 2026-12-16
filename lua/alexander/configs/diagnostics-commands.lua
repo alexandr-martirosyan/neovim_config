@@ -3,7 +3,12 @@ vim.diagnostic.config({
 	severity_sort = true,
 	virtual_text = { prefix = "" },
 	signs = {
-		text = { [severity.ERROR] = "󰅙", [severity.WARN] = "", [severity.INFO] = "󰋼", [severity.HINT] = "󰌵" },
+		text = {
+			[severity.ERROR] = "󰅙",
+			[severity.WARN] = "",
+			[severity.INFO] = "󰋼",
+			[severity.HINT] = "󰌵",
+		},
 	},
 	underline = true,
 	float = { border = "single" },

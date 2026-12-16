@@ -7,6 +7,7 @@ local M = {
 		keys = kulala.keys,
 		ft = kulala.ft,
 		opts = kulala.opts,
+		config = kulala.config,
 	},
 }
 

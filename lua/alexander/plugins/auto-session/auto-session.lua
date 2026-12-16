@@ -21,6 +21,10 @@ M.opts = {
 	close_unsupported_windows = true,
 	-- If one part of a session fails to restore, keep restoring the rest.
 	continue_restore_on_error = true,
+	-- auto-session loads at startup; by default it also loaded Telescope (and everything Telescope depends on) then,
+	-- only to register `:Telescope session-lens`. Off: Telescope loads when it is first used. `:AutoSession search`
+	-- still opens the session picker (2026-12-14).
+	session_lens = { load_on_setup = false },
 }
 
 return M

@@ -34,7 +34,7 @@ local M = {
 		dependencies = {
 			-- Completion capabilities come from blink.cmp (configured in its own folder).
 			"saghen/blink.cmp",
-			{ "hrsh7th/cmp-nvim-lsp", cond = false }, -- nvim-cmp's capabilities source, replaced by blink
+			-- { "hrsh7th/cmp-nvim-lsp", cond = false }, -- nvim-cmp's capabilities source, replaced by blink; nvim-cmp removed (owner's request, 2026-12-14; backup: ~/nvim-backups/2026-12-14-nvim-cmp)
 		},
 		config = lspconfig.config,
 	},

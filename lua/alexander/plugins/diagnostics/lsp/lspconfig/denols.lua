@@ -1,6 +1,6 @@
 -- Preserve upstream native Deno detection, but avoid a nested Node project's
 -- overlapping attachment (upstream denols currently ignores Node lockfiles).
-local native_root = vim.lsp.config.denols.root_dir
+local native_root = vim.lsp.config.denols.root_dir --[[@as function]]
 
 return {
 	root_dir = function(bufnr, on_dir)

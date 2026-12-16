@@ -26,7 +26,9 @@ function M.parse_target(target)
 	end
 	path = path or target
 	if path:match("^file://") then
-		path = vim.uri_to_fname(path)
+		-- Neovim 0.13 renamed vim.uri_to_fname (the old name goes away in 0.15)
+		---@diagnostic disable-next-line: deprecated
+		path = vim.fn.has("nvim-0.13") == 1 and vim.uri.to_fname(path) or vim.uri_to_fname(path)
 	elseif path:match("^%a[%w+.-]*://") then
 		return nil
 	end
@@ -36,9 +38,25 @@ function M.parse_target(target)
 	return { path = path, line = tonumber(row) or 1, column = tonumber(col) or 1 }
 end
 
+-- "/x" on macOS/Linux; "C:\x", "C:/x" or "\\server\share" on Windows (those were joined onto the current folder and
+-- never found).
+function M.is_absolute(path)
+	return path:sub(1, 1) == "/" or path:match("^%a:[/\\]") ~= nil or path:sub(1, 2) == "\\\\"
+end
+
+-- The loaded buffer whose full name is exactly `path` (bufnr() would also accept part of a name, so a folder counted as
+-- a file while a file inside it was open).
+local function loaded_buffer(path)
+	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+		if vim.api.nvim_buf_is_loaded(buf) and vim.fs.normalize(vim.api.nvim_buf_get_name(buf)) == path then
+			return buf
+		end
+	end
+end
+
 function M.resolve_path(path)
 	local candidates = {}
-	if vim.startswith(path, "/") then
+	if M.is_absolute(path) then
 		candidates = { path }
 	else
 		table.insert(candidates, vim.fs.joinpath(vim.fn.getcwd(), path))
@@ -57,10 +75,9 @@ function M.resolve_path(path)
 	end
 	for _, candidate in ipairs(candidates) do
 		candidate = vim.fs.normalize(vim.fn.fnamemodify(candidate, ":p"))
-		local buf = vim.fn.bufnr(candidate)
 		local stat = vim.uv.fs_stat(candidate)
 		-- A named, unsaved buffer is a valid target even before its first write.
-		if (buf >= 0 and vim.api.nvim_buf_is_loaded(buf)) or (stat and stat.type == "file") then
+		if loaded_buffer(candidate) or (stat and stat.type == "file") then
 			return candidate
 		end
 	end
@@ -126,14 +143,11 @@ function M.open_under_cursor()
 	local function add(text, first, last)
 		local target = M.parse_target(text)
 		if target and M.resolve_path(target.path) then
-			table.insert(
-				candidates,
-				{
-					text = text,
-					distance = cursor >= first and cursor <= last and -1
-						or math.min(math.abs(cursor - first), math.abs(cursor - last)),
-				}
-			)
+			table.insert(candidates, {
+				text = text,
+				distance = cursor >= first and cursor <= last and -1
+					or math.min(math.abs(cursor - first), math.abs(cursor - last)),
+			})
 		end
 	end
 	for first, text, last in line:gmatch("()%b[]%(([^%)]+)%)()") do

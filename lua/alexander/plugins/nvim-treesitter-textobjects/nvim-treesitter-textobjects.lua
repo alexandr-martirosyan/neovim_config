@@ -29,18 +29,23 @@ end
 -- Text objects: use after an operator (d, c, y, …) or in Visual mode, e.g.
 --   vaf select a function   dif delete its body   cia change an argument   yac copy a class
 M.keys = {
-	{ "af", select("@function.outer"), mode = { "x", "o" }, desc = "a function" },
-	{ "if", select("@function.inner"), mode = { "x", "o" }, desc = "inside function" },
-	{ "ac", select("@class.outer"), mode = { "x", "o" }, desc = "a class" },
-	{ "ic", select("@class.inner"), mode = { "x", "o" }, desc = "inside class" },
-	{ "aa", select("@parameter.outer"), mode = { "x", "o" }, desc = "an argument (with comma)" },
-	{ "ia", select("@parameter.inner"), mode = { "x", "o" }, desc = "inside argument" },
-	{ "al", select("@loop.outer"), mode = { "x", "o" }, desc = "a loop" },
-	{ "il", select("@loop.inner"), mode = { "x", "o" }, desc = "inside loop" },
+	{ "af", select("@function.outer"), mode = { "x", "o" }, desc = "A function" },
+	{ "if", select("@function.inner"), mode = { "x", "o" }, desc = "Inside function" },
+	{ "ac", select("@class.outer"), mode = { "x", "o" }, desc = "A class" },
+	{ "ic", select("@class.inner"), mode = { "x", "o" }, desc = "Inside class" },
+	{ "aa", select("@parameter.outer"), mode = { "x", "o" }, desc = "An argument (with comma)" },
+	{ "ia", select("@parameter.inner"), mode = { "x", "o" }, desc = "Inside argument" },
+	{ "al", select("@loop.outer"), mode = { "x", "o" }, desc = "A loop" },
+	{ "il", select("@loop.inner"), mode = { "x", "o" }, desc = "Inside loop" },
 
 	-- Jump between functions
 	{ "]f", move("goto_next_start", "@function.outer"), mode = { "n", "x", "o" }, desc = "Next function start" },
-	{ "[f", move("goto_previous_start", "@function.outer"), mode = { "n", "x", "o" }, desc = "Previous function start" },
+	{
+		"[f",
+		move("goto_previous_start", "@function.outer"),
+		mode = { "n", "x", "o" },
+		desc = "Previous function start",
+	},
 	{ "]F", move("goto_next_end", "@function.outer"), mode = { "n", "x", "o" }, desc = "Next function end" },
 	{ "[F", move("goto_previous_end", "@function.outer"), mode = { "n", "x", "o" }, desc = "Previous function end" },
 }

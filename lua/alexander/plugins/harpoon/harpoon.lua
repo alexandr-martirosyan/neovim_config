@@ -31,21 +31,21 @@ M.config = function(_, opts)
 	-- <leader>j… = Harpoon ("jump"); was <leader>hi (menu) and <leader>a (add)
 	map("n", "<leader>jj", function()
 		harpoon.ui:toggle_quick_menu(harpoon:list())
-	end, { desc = "open harpoon ui" })
+	end, { desc = "Open harpoon ui" })
 	map("n", "<leader>ja", function()
 		harpoon:list():add()
-	end, { desc = "harpoon list add" })
+	end, { desc = "Harpoon list add" })
 	map("n", "<leader>fp", function()
 		toggle_telescope(harpoon:list())
-	end, { desc = "telescope open harpoon window" })
+	end, { desc = "Telescope open harpoon window" })
 
 	-- Toggle previous & next buffers stored within Harpoon list
 	map("n", "<C-S-P>", function()
 		harpoon:list():prev()
-	end, { desc = "harpoon list prev" })
+	end, { desc = "Harpoon list prev" })
 	map("n", "<C-S-N>", function()
 		harpoon:list():next()
-	end, { desc = "harpoon list next" })
+	end, { desc = "Harpoon list next" })
 end
 
 -- TODO: Maybe add harpoon ui too

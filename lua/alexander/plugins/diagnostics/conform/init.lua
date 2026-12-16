@@ -11,6 +11,15 @@ M.opts = {
 		typescriptreact = { "prettier" },
 		json = { "prettier" },
 		jsonc = { "prettier" },
+		-- Every file type in this config has a formatter (2026-12-14): Markdown and YAML through prettier too
+		-- (settings: .prettierrc.json in the project, here the config folder).
+		markdown = { "prettier" },
+		yaml = { "prettier" },
+		-- PowerShell: PSScriptAnalyzer through pwsh (formatters/psscriptanalyzer.lua; tools pwsh +
+		-- powershell-editor-services)
+		-- PowerShell starts slowly (0.3 s on the Mac, 0.8 s on the Surface's Ubuntu, more on Windows); conform gives up
+		-- after 1 s by default.
+		ps1 = { "psscriptanalyzer", timeout_ms = 15000 },
 		python = { "black" },
 		rust = { "rustfmt" },
 		-- kulala-core's LSP does not provide formatting; use Conform's built-in kulala-fmt.
@@ -49,6 +58,15 @@ M.config = function(_, opts)
 	conform.setup(opts)
 end
 
+-- Shows why <leader>fm didn't format. Added 2026-12-15: conform itself says only "Formatter failed", and only the first
+-- time: while a formatter kept failing, every further press did nothing without a word. (conform gives no error when a
+-- formatter crashes without an exit code, so that case still shows nothing.)
+M.report = function(err)
+	if err then
+		vim.notify(err, vim.log.levels.WARN, { title = "Format" })
+	end
+end
+
 M.keys = {
 	{
 		"<leader>fm",
@@ -56,10 +74,11 @@ M.keys = {
 			require("conform").format({
 				lsp_format = "fallback",
 				stop_after_first = true,
-			})
+				quiet = true, -- M.report shows the messages
+			}, M.report)
 		end,
 		mode = "n",
-		desc = "general format file",
+		desc = "General format file",
 	},
 }
 

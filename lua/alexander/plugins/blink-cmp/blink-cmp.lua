@@ -35,6 +35,8 @@ end
 
 M.opts = function()
 	require("lspkind").init({
+		-- lspkind's type marks every kind as required; only the Copilot icon is added here.
+		---@diagnostic disable-next-line: missing-fields
 		symbol_map = { Copilot = "" },
 	})
 

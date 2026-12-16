@@ -7,24 +7,24 @@ Ask before installing anything (`brew install tmux`, TPM clone) and before creat
 
 ## 1. Current state (checked)
 
-| Item | State |
-|---|---|
-| tmux | **not installed**. Homebrew has **3.8**, built with `--enable-sixel` and `--enable-utf8proc` |
-| `~/.tmux.conf`, `~/.config/tmux/` | don't exist |
-| kitty | not installed (alternative from AGENTS.md, not chosen) |
-| Terminal | iTerm2 (`TERM_PROGRAM=iTerm.app`), Option key sends Esc+ (so `<A-…>` keys work) |
-| Neovim | 0.12.6 via bob; `termguicolors = true`; `clipboard = "unnamedplus"` (pbcopy, works inside tmux on macOS without extras) |
+| Item                              | State                                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| tmux                              | **not installed**. Homebrew has **3.8**, built with `--enable-sixel` and `--enable-utf8proc`                            |
+| `~/.tmux.conf`, `~/.config/tmux/` | don't exist                                                                                                             |
+| kitty                             | not installed (alternative from AGENTS.md, not chosen)                                                                  |
+| Terminal                          | iTerm2 (`TERM_PROGRAM=iTerm.app`), Option key sends Esc+ (so `<A-…>` keys work)                                         |
+| Neovim                            | 0.12.6 via bob; `termguicolors = true`; `clipboard = "unnamedplus"` (pbcopy, works inside tmux on macOS without extras) |
 
 ### Neovim keys that tmux setup touches
 
-| Key | Where | Now |
-|---|---|---|
-| `<C-h/j/k/l>` (n, x) | `configs/mappings.lua:13-16` | move between Neovim windows |
-| `<C-S-h/j/k/l>` (n) | `configs/mappings.lua:37-40` | resize window by 1 |
-| `<A-j>/<A-k>` (n, x) | `configs/mappings.lua:43-44, 63-64` | move lines |
-| `<A-v> <A-h> <A-i> <A-t> <A-1…>` (n, t) | `plugins/toggleterm/toggleterm.lua:68+` | toggleterm terminals |
-| `<C-S-P>/<C-S-N>` | `plugins/harpoon/harpoon.lua:43-46` | Harpoon prev/next |
-| `<C-Space>` (insert) | `plugins/blink-cmp/blink-cmp.lua:49` | open completion menu |
+| Key                                     | Where                                   | Now                         |
+| --------------------------------------- | --------------------------------------- | --------------------------- |
+| `<C-h/j/k/l>` (n, x)                    | `configs/mappings.lua:13-16`            | move between Neovim windows |
+| `<C-S-h/j/k/l>` (n)                     | `configs/mappings.lua:37-40`            | resize window by 1          |
+| `<A-j>/<A-k>` (n, x)                    | `configs/mappings.lua:43-44, 63-64`     | move lines                  |
+| `<A-v> <A-h> <A-i> <A-t> <A-1…>` (n, t) | `plugins/toggleterm/toggleterm.lua:68+` | toggleterm terminals        |
+| `<C-S-P>/<C-S-N>`                       | `plugins/harpoon/harpoon.lua:43-46`     | Harpoon prev/next           |
+| `<C-Space>` (insert)                    | `plugins/blink-cmp/blink-cmp.lua:49`    | open completion menu        |
 
 ## 2. Findings
 
@@ -49,8 +49,8 @@ Ask before installing anything (`brew install tmux`, TPM clone) and before creat
    (toggleterm horizontal) and `<A-j>/<A-k>` (move lines). Options:
    - (a) keep the user's `<C-S-hjkl>` for resize (needs extended keys, see 3) — recommended, no conflicts;
    - (b) use `<A-H/J/K/L>` (Alt+Shift) as an extra fallback.
-   Decide with the user. Also map smart-splits `swap_buf_*` (docs use `<leader><leader>h…`; check which-key
-   conflicts first).
+     Decide with the user. Also map smart-splits `swap_buf_*` (docs use `<leader><leader>h…`; check which-key
+     conflicts first).
 3. **Ctrl+Shift keys inside tmux.** tmux ≥ 3.5 rewrote extended keys: `set -g extended-keys on` +
    `set -g extended-keys-format csi-u` (3.5+), and add `extkeys` for the outer terminal
    (`set -as terminal-features 'xterm*:extkeys'`). iTerm2 must report the keys (Profiles → Keys →
@@ -122,19 +122,20 @@ What was actually set up (differs from the plan where noted). tmux's files live 
 On a new Mac: `brew install tmux lazygit fzf zoxide fd`, clone TPM to `~/.tmux/plugins/tpm`, restore those two
 files, start tmux, `prefix I`.
 
-| Area | Setting |
-|---|---|
-| tmux | 3.8 (Homebrew, built with Sixel), TPM in `~/.tmux/plugins/tpm` |
-| Prefix | **Ctrl+\\** (`prefix Ctrl+\\` sends a real Ctrl+\\) |
-| Basics | `default-terminal tmux-256color`, RGB, `escape-time 10`, `focus-events on`, extended keys (`csi-u`, `extkeys`), Sixel + `allow-passthrough on`, `visual-activity off`, mouse, base-index 1, renumber, history 50000, vi copy mode (`v` select, `y` copy to pbcopy) |
-| Splits / panes | `prefix s` / `d` (side by side / top-bottom), `prefix S` / `D` (full height / full width), `prefix h/j/k/l` select pane, `prefix q` detach, `prefix R` reload, `prefix b` toggle status bar |
-| Neovim + tmux | smart-splits: `Ctrl+h/j/k/l` move, `Ctrl+Shift+h/j/k/l` resize by 1 across Neovim splits and panes (`@pane-is-vim`); copy-mode `Ctrl+h/j/k/l`; `prefix Ctrl+l` clears the shell |
-| No-prefix keys | Alt+Shift+h/l previous/next window, Alt+Shift+j/k next/previous session; each bound as `M-S-H`, `M-H` and `M-S-h` (iTerm2 with extended keys sends `M-S-H`) |
-| Look | catppuccin/tmux v2.3.1 macchiato; session pill on the left (square edge, blue, red while prefix is pressed), rounded window tabs with the folder name, running program on the right |
-| Plugins | tmux-resurrect (manual: `prefix Ctrl+s` save, `prefix Ctrl+r` restore, pane contents captured), tmux-which-key (`prefix Space`) |
-| Extras | `prefix g` LazyGit popup in the current folder; `prefix f` project switcher (zoxide + `~/projects`, fzf) → `~/.tmux/scripts/tmux-project.sh` |
+| Area           | Setting                                                                                                                                                                                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| tmux           | 3.8 (Homebrew, built with Sixel), TPM in `~/.tmux/plugins/tpm`                                                                                                                                                                                                     |
+| Prefix         | **Ctrl+\\** (`prefix Ctrl+\\` sends a real Ctrl+\\)                                                                                                                                                                                                                |
+| Basics         | `default-terminal tmux-256color`, RGB, `escape-time 10`, `focus-events on`, extended keys (`csi-u`, `extkeys`), Sixel + `allow-passthrough on`, `visual-activity off`, mouse, base-index 1, renumber, history 50000, vi copy mode (`v` select, `y` copy to pbcopy) |
+| Splits / panes | `prefix s` / `d` (side by side / top-bottom), `prefix S` / `D` (full height / full width), `prefix h/j/k/l` select pane, `prefix q` detach, `prefix R` reload, `prefix b` toggle status bar                                                                        |
+| Neovim + tmux  | smart-splits: `Ctrl+h/j/k/l` move, `Ctrl+Shift+h/j/k/l` resize by 1 across Neovim splits and panes (`@pane-is-vim`); copy-mode `Ctrl+h/j/k/l`; `prefix Ctrl+l` clears the shell                                                                                    |
+| No-prefix keys | Alt+Shift+h/l previous/next window, Alt+Shift+j/k next/previous session; each bound as `M-S-H`, `M-H` and `M-S-h` (iTerm2 with extended keys sends `M-S-H`)                                                                                                        |
+| Look           | catppuccin/tmux v2.3.1 macchiato; session pill on the left (square edge, blue, red while prefix is pressed), rounded window tabs with the folder name, running program on the right                                                                                |
+| Plugins        | tmux-resurrect (manual: `prefix Ctrl+s` save, `prefix Ctrl+r` restore, pane contents captured), tmux-which-key (`prefix Space`)                                                                                                                                    |
+| Extras         | `prefix g` LazyGit popup in the current folder; `prefix f` project switcher (zoxide + `~/projects`, fzf) → `~/.tmux/scripts/tmux-project.sh`                                                                                                                       |
 
 Notes:
+
 - Ctrl+Shift and Alt+Shift keys: iTerm2 sends the capital letter plus an explicit Shift (`ESC[27;6;72~` → `C-S-H`, `ESC[27;4;72~` → `M-S-H`), so bindings use those spellings.
 - Images: Neovim (image.nvim) shows pictures in tmux but tmux drops them on the next redraw (accepted limitation). Yazi previews work.
 - Session restore: windows, panes and folders come back; Neovim is not restarted unless `set -g @resurrect-processes '"~nvim->nvim"'` is added (offered, not applied).

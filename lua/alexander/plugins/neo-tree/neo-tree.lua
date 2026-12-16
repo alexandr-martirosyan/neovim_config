@@ -26,7 +26,7 @@ M.opts = {
 -- that window to a new empty buffer, leaving an extra "[No Name]" buffer focused.
 M.init = function()
 	if vim.fn.argc(-1) == 1 then
-		local stat = vim.uv.fs_stat(vim.fn.argv(0))
+		local stat = vim.uv.fs_stat(vim.fn.argv(0) --[[@as string]])
 		if stat and stat.type == "directory" then
 			require("neo-tree")
 		end
@@ -35,8 +35,8 @@ end
 
 -- TODO: need to be configured after, it is just initial config
 M.keys = {
-	{ "<C-n>", "<cmd>Neotree toggle<CR>", mode = "n", desc = "neotree toggle window" },
-	{ "<leader>e", "<cmd>Neotree focus<CR>", mode = "n", desc = "neotree focus window" },
+	{ "<C-n>", "<cmd>Neotree toggle<CR>", mode = "n", desc = "Neotree toggle window" },
+	{ "<leader>e", "<cmd>Neotree focus<CR>", mode = "n", desc = "Neotree focus window" },
 }
 
 return M

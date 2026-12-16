@@ -110,6 +110,16 @@ local function widths_of(wins)
 	return widths
 end
 
+-- nvim_win_set_width is deprecated since Neovim 0.13 (use nvim_win_resize; -1 = keep the height).
+local function set_width(win, width)
+	if vim.fn.has("nvim-0.13") == 1 then
+		vim.api.nvim_win_resize(win, width, -1)
+	else
+		---@diagnostic disable-next-line: deprecated
+		vim.api.nvim_win_set_width(win, width)
+	end
+end
+
 -- Set widths left to right; Vim gives the difference to the next window, so two passes settle it.
 local function apply(targets)
 	local wins = vim.tbl_keys(targets)
@@ -119,7 +129,7 @@ local function apply(targets)
 	for _ = 1, 2 do
 		for _, win in ipairs(wins) do
 			if vim.api.nvim_win_is_valid(win) then
-				vim.api.nvim_win_set_width(win, math.max(1, targets[win]))
+				set_width(win, math.max(1, targets[win]))
 			end
 		end
 	end

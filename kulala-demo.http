@@ -1,14 +1,14 @@
-### httpbin: GET with query params and custom headers
+### httpbin_get
 
 # @name httpbin_get
 
-GET https://httpbin.org/get?source=kulala&user=Alexandr HTTP/1.1
+GET https://httpbin.org/get?source=kulala
+  &user=Alexandr HTTP/1.1
 Accept: application/json
 X-Demo-Client: kulala.nvim
 X-Request-Id: kulala-demo
 
-
-### httpbin: POST JSON body, variables, and response assertions
+### httpbin_post_json
 
 # @name httpbin_post_json
 
@@ -34,8 +34,7 @@ Content-Type: application/json
   });
 %}
 
-
-### httpbin: Basic auth
+### httpbin_basic_auth
 
 # @name httpbin_basic_auth
 
@@ -49,8 +48,7 @@ Authorization: Basic a3VsYWxhOnNlY3JldA==
   });
 %}
 
-
-### JSONPlaceholder: GET a resource
+### jsonplaceholder_todo
 
 # @name jsonplaceholder_todo
 
@@ -66,8 +64,7 @@ Accept: application/json
   });
 %}
 
-
-### JSONPlaceholder: Create a fake post
+### jsonplaceholder_create_post
 
 # @name jsonplaceholder_create_post
 
@@ -90,16 +87,14 @@ Content-Type: application/json
   });
 %}
 
-
-### JSONPlaceholder: Filter comments by query parameter
+### jsonplaceholder_filtered_comments
 
 # @name jsonplaceholder_filtered_comments
 
 GET https://jsonplaceholder.typicode.com/comments?postId=1 HTTP/1.1
 Accept: application/json
 
-
-### JSONPlaceholder: PATCH a fake post
+### jsonplaceholder_patch_post
 
 # @name jsonplaceholder_patch_post
 
@@ -111,8 +106,7 @@ Content-Type: application/json
   "title": "Patched from Kulala"
 }
 
-
-### JSONPlaceholder: DELETE a fake post
+### jsonplaceholder_delete_post
 
 # @name jsonplaceholder_delete_post
 

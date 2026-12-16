@@ -42,7 +42,6 @@ See [MIGRATION_NOTES.md](MIGRATION_NOTES.md) for implementation decisions, compa
 - AI frontends and Harpoon load through their own commands/keys. Lualine no longer forces Noice/Trouble to initialize; symbols appear when LSP attaches, and the Kulala winbar workaround is retained.
 - Copilot moves to v3's native backend; existing credentials are preserved. Kulala moves to 6.33.1 at your request, and its backend is now activated with your license token (see section 8).
 
-
 ### 6. Verify and document the final behavior
 
 - Added Avante's newly required command-parser/logging dependencies; repaired the nested Node-in-Deno overlap found during acceptance.
@@ -196,7 +195,7 @@ See [MIGRATION_NOTES.md](MIGRATION_NOTES.md) for implementation decisions, compa
 
 - Claude is available next to Codex, using your Claude Pro subscription through Zed's adapter `claude-agent-acp` (installed with npm). It uses the `claude` command's own login: run `claude auth login --claudeai` once in a terminal. No API key and no token in any file.
 - Avante: new provider `claude-code`; switch with `<leader>iap` (Codex stays the default). Claude asks before changing files, as Codex does.
-- CodeCompanion: the chat now starts with Claude (`<leader>icc`); change to Codex or Ollama inside a chat with `ga`. Inline edits and commands stay on your local Ollama model (agents only work in the chat). *(Ollama part superseded by section 25.)* The terminal mode (`<leader>icx`) keeps Codex; `:CodeCompanionCLI agent=claude_code` uses Claude.
+- CodeCompanion: the chat now starts with Claude (`<leader>icc`); change to Codex or Ollama inside a chat with `ga`. Inline edits and commands stay on your local Ollama model (agents only work in the chat). _(Ollama part superseded by section 25.)_ The terminal mode (`<leader>icx`) keeps Codex; `:CodeCompanionCLI agent=claude_code` uses Claude.
 
 ### 25. No local AI configured (templates only)
 
@@ -223,5 +222,236 @@ See [MIGRATION_NOTES.md](MIGRATION_NOTES.md) for implementation decisions, compa
 - Treesitter: the `cylc` language was dropped upstream and removed; updates no longer print "Parser not available" warnings for it or for Kulala's parser.
 - kulala-fmt (formats `.http` files) now comes from npm at its newest version (4.7.0): the project moved to a new npm name, and Mason's package still points at the old one, whose version can't download the engine it needs and formatted nothing. It updates with your other global npm tools. The new version is stricter about the file format (e.g. a header needs a space after the colon).
 - Removed Mason's `typos` tool (an Intel-only build that couldn't run on this Mac; Neovim doesn't use it). Homebrew's native `typos` (newest) stays.
-- Tested for real: Codex in Avante answered a prompt; Kulala sent requests to public test APIs (200) and `<leader>fm` formatted the file. After logging in to Claude again, Claude in Avante answered too.
+- Tested for real: Codex in Avante answered a prompt; Kulala sent requests to public test APIs (200) and `<leader>fm` formatted the file. After logging in to Claude again, all four AI paths answered a tiny test prompt: Codex and Claude in Avante, and Claude and Codex in CodeCompanion.
+- CodeCompanion's Claude chat (`<leader>icc`) never actually worked: it sent a wrong login token ("401 Invalid bearer token"). Fixed; it now uses your normal `claude` login like Avante does.
+- Avante: new provider `openai` that uses your ChatGPT subscription through Avante's own login (`:Avante chatgpt login` once, then pick `openai` with `<leader>iap`). Codex (ACP) stays the default. Tested after your login: gpt-6-luna answered in 1 s. Note: `<leader>iap` opens a picker (`:AvanteSwitchProvider name` only pre-fills its search).
+- New file `AVANTE_BUILTIN_LOGINS.md`: what Avante's own ChatGPT/Claude/Copilot logins would add (automatic suggestions while typing), the costs and risks, and how to turn them on later. Nothing changed in the config.
 - Opened a fix for Mason's outdated kulala-fmt package: [mason-org/mason-registry#17992](https://github.com/mason-org/mason-registry/pull/17992).
+
+### 28. Local AI in Avante and CodeCompanion
+
+- Local AI servers can be used without editing the config: **oMLX / vLLM** (port 8000), **llama.cpp** (8080) and **LM Studio** (1234). Entries are named after the tool; the model is read from the running server. oMLX and LM Studio: only a model you have loaded is used, so nothing gets loaded by accident (both list every downloaded model and would load the one asked for). Note: Avante always has to send a model name; llama.cpp ignores it, but oMLX, LM Studio and vLLM need the right one, which is why it's read from the server.
+- Avante: pick `omlx_vllm`, `llama_cpp`, `lm_studio` or `auto_local` (first one running) with `<leader>iap`.
+- Neither plugin ever makes oMLX or LM Studio load a model: before every message they check which model is loaded right then. If you load a different model in oMLX mid-session, the next message uses it; if none is loaded, nothing is sent.
+- CodeCompanion: inline edits, `:CodeCompanionCmd` and background tasks now use a running local AI first, then Copilot Free, and if neither is available the request fails with the plugin's usual error (nothing breaks, nothing shown at startup). In a chat, `ga` lists the local tools too.
+- `<leader>il` / `:LocalAI`: shows which tools are running (✓/✗ and the model) and lets you pin one for this session, or go back to automatic.
+- Start or stop a local server while Neovim is open — no restart needed. Stopping it in the middle of a request gives one error for that request only.
+
+### 29. Own tool installer instead of Mason
+
+- Language servers, formatters and linters are now installed by the config itself: `:ToolsInstall` (only what's missing), `:ToolsInstallAll` (our copy of everything), `:ToolsUpdate`, `:ToolsUninstall`, and `:Tools` shows a window with every tool, where it comes from (ours / Mason / system) and which copy Neovim uses.
+- Tools come straight from their makers: JavaScript tools from npm, Python tools through uv, native programs as the official GitHub downloads — always the newest versions, nothing compiled, no admin rights. They live in Neovim's own folder, not globally.
+- Order inside Neovim: ours, then Mason, then whatever is installed on the system. Mason stays for browsing and quick installs (`:Mason`); copies from Mason or the system are used as they are and never changed.
+- `:checkhealth alexander.tools` lists what's missing on a new machine (tools, npm/uv, and outside programs like ripgrep, fd, lazygit, Node) with the install command for that system.
+- Works on macOS, Linux and Windows (tested on fresh machines: macOS, Linux Intel/ARM, Windows Intel/ARM).
+- TypeScript/JavaScript now uses TypeScript 7's own language server (`tsc`); typescript-language-server no longer works with TypeScript 7.
+- Language servers installed by the new installer (or found on the system) now start too — before, only Mason-installed ones did.
+- Whole config tested on fresh Windows (Intel, ARM), Linux and macOS machines: all plugins install, load and work (language servers, Treesitter colours, formatting). Fixes found there:
+  - rust-analyzer: rustup places a stand-in program that only works if its component was added; the installer now checks that a found copy really runs, and installs its own otherwise (on such machines Rust's language server didn't start).
+  - Telescope no longer fails to start where its fast sorter couldn't be built (no `make`, e.g. Windows on ARM); it uses its built-in sorter then.
+  - lazy.nvim's Lua packages ("rocks") are turned off: nothing used them, and new machines would compile Lua 5.1 + luarocks for nothing (and `:checkhealth lazy` reported an error).
+
+### 30. Plugin, Mason and Kulala update (2026-11-29)
+
+- 15 plugins updated (Avante, copilot.lua, focus, fzf-lua, gitsigns, indent-blankline, Kulala, lazygit.nvim, mason-lspconfig, Neogit, nvim-lint, nvim-lspconfig, nvim-treesitter, render-markdown, telescope-frecency). Barbar is not touched: it points at your own fork checkout, and lazy would have moved it back to the older pinned commit.
+- Mason: prettier 3.10.1 (formatting fixes only, no option changes), rust-analyzer 2026-11-23, tombi 1.11.3, typescript-language-server 6.1.0 (no longer used since `tsc`). Kulala's core program 3.1.1 (cookie fix) downloaded. Neovim 0.12.6 is still the newest release.
+- Avante changes you may notice:
+  - Local AI kept working: Avante's `openai` setting now always uses OpenAI's newer "Responses" API, and the local AI entries copied it, so requests would have gone to an address llama.cpp / LM Studio / oMLX don't reliably have. They now use the usual chat address again (tested with a fake server).
+  - Avante no longer sends its own fixed defaults (answer length, "medium" reasoning) — each model's own defaults apply. The ChatGPT login answered normally in a test.
+  - `:AvanteSwitchSelectorProvider` and `:AvanteSwitchInputProvider` were removed by Avante (the picker is still Telescope, set in the config).
+  - History: `<leader>iah` (`:Avante resume`) now lists only the current provider's chats (Codex chats with Codex, and so on) instead of mixing all of them, and Avante reopens the last chat by itself on start. New: `:Avante acp sessions`, `/usage` in the chat, drag-and-drop of file names into the chat.
+  - Codex and Claude over ACP: Avante rewrote its connection layer; both answered a test prompt.
+- Other visible changes: fzf-lua pickers gained `Ctrl+/` (toggle preview); render-markdown keeps showing setext (`===`/`---`) underlines; lazygit.nvim can follow worktree switches (`g:lazygit_worktree_switch`, off).
+- Lua language server warnings in the config cleared (type notes only; nothing behaves differently).
+- Tool installer reorganised into smaller files, one per job (one file per source: npm, PyPI, GitHub), so it's easier to read and to extend. Works the same; the `:Tools` window now lists tools alphabetically, and the tool list in `list.lua` is sorted (groups and tools A–Z).
+
+### 31. Everything on the newest version (2026-12-04)
+
+- New rule: plugins are no longer held back on old versions. A version pin stays only where the plugin's own docs ask for one, and each such pin now carries a note to check for a newer major version on every update. That's how CodeCompanion had stayed on 19 while 20 was out.
+  - CodeCompanion 19 → **20.5.0**; nvim-surround now follows its newest code (its docs call the pin optional); blink.compat follows its newest release.
+  - Still pinned because their docs require it: blink.cmp 1.x (2.0 isn't released yet), LuaSnip 2.x, smart-splits 3.x, window-picker 2.x, and the branches of neo-tree (v3.x), Harpoon (harpoon2) and nvim-treesitter / textobjects (main).
+- CodeCompanion 20, what you may notice:
+  - Inline edits (`:CodeCompanion` on a selection) now go through an editing tool, so the model must support tool calls. Upstream says this no longer works on Copilot's free plan; with a local model, use one that supports tools.
+  - In the inline diff: `ga` accepts a hunk, `gr` rejects it, `u` undoes (in a chat `ga` still switches the adapter).
+  - `/fetch` uses MarkItDown, a small program on your computer: it's now installed by the config's own installer (`:ToolsInstall markitdown`; installed on this Mac). Web search uses DuckDuckGo (no key needed).
+  - The Claude login workaround is gone: CodeCompanion fixed it itself. Tested: Claude answered in a CodeCompanion chat; local AI works (fake server).
+- 18 more plugins updated: Avante (fixes; its own assistant can now search the web through Keenable by default — kept, your choice), conform (a fix for blank lines at the end of files on Neovim 0.12.6+), gitsigns (its diff panel separates staged and unstaged changes), Kulala 8.1.1 with its core 3.2.1, render-markdown 8.15.0, treesitter-context (now also SQL and Jinja), dadbod-ui (keys for jq query buffers), and smaller fixes in alpha, copilot.lua, fzf-lua, indent-blankline, Neogit, nvim-lspconfig, nvim-treesitter, nvim-web-devicons, oil.
+- Tools: prettier 3.10.2, rust-analyzer 2026-11-30, tombi 1.11.4, markitdown 0.1.10 (new); Mason's rust-analyzer too. Fix in the installer: Python tools now always get their newest release — before, uv could quietly pick an old release when the newest didn't support your default Python yet (markitdown got 0.0.2 instead of 0.1.10).
+- Neovim 0.12.7 (you had already switched; security and LSP fixes). Everything else the config uses was already current (Codex CLI, Claude Code, tree-sitter, the ACP adapters, kulala-fmt/kulala-ls).
+
+### 32. Windows on ARM (Surface) and local AI on another computer (2026-12-04)
+
+- Neovim is set up on the Surface Pro (Snapdragon X2 Elite) both on Windows and in WSL Ubuntu; two Windows fixes:
+  - Avante on Windows now compiles its native parts from source when Rust is installed, as on the Mac. Before, Windows downloaded the parts of Avante's last release, a month older than the code the config follows, which could make Avante fail in odd ways. Without Rust it still downloads them.
+  - Kulala has no Windows ARM version of its core program; on Windows ARM it now uses the Intel version, which Windows runs through its built-in emulation.
+- Local AI can run on another computer, without any per-device setting: hosts are listed in `local-ai.json` in the config folder (kept out of the public repo, but it travels with the config to your machines). Add them from Neovim — `:LocalAI host add mac aleksandrs-macbook-pro`, or a link: `:LocalAI host add tunnel https://… lm_studio` — and Neovim finds them automatically (this computer first, then each host), or pick one with `:LocalAI host` (each machine remembers its pick). `:LocalAI status` shows what's reachable, `:LocalAI key` enters a key for the session. Without the file, only this computer is used — a fresh copy of the config needs no settings. The Mac's servers have to listen on the network for this (and should check a key) — see CONFIG_GUIDE 7.16.
+- The health check no longer warns about rustup's rust-analyzer stand-in when the config's own copy is used (just a note). The whole-config test now also notices when Avante's native parts are incomplete (it had passed with old downloaded parts on Windows).- Copy and paste in Neovim inside WSL now go straight to the Windows clipboard (win32yank, like Neovim on Windows); the Mac keeps its own clipboard. Picture display (image.nvim) is off in Neovim on native Windows, which it doesn't support — it showed a warning at every start; WSL in Windows Terminal still shows pictures. Kulala on Windows gets Git's certificate list, because its core couldn't verify HTTPS sites there.
+- Result on the Surface: everything works on Windows and in WSL — Avante (built from source on Windows ARM), Kulala (HTTPS requests on Windows too), language servers, Treesitter, formatting, tools, the clipboard both ways; the whole-config test passes on both.
+- graphify (the code map tried for this folder) is removed: it couldn't read the Lua config well and refreshing it cost a lot.
+- Avante's model list (`<leader>iam`, `:AvanteModels`, `/models`) is always fresh now: a model you load or unload while Neovim is open shows up right away (before, Avante kept the first list until you restarted Neovim). For local AI it shows only the models loaded right now; for oMLX it used to list every model on disk. Switching models works as before; requests and prompt caching are unchanged. **Note: this changes Avante's default behaviour** (Avante normally keeps the list until restart). To go back: comment out `M.fresh_model_lists()` in `ai/avante/avante.lua` (fresh lists) and/or the `list_models` line in `ai/local_ai.lua` (loaded-only list).
+
+### 33. Update 2026-12-06
+
+- Plugins: Avante (keeps the chat you're looking at when its sidebar redraws; adds AtomCode to its list of agents, not used here), copilot.lua (newer Copilot language server), Neogit (a background Git read is no longer shown), nvim-treesitter (parser updates). Nothing in the config needed changing; Avante's native parts were rebuilt.
+- Tools: black 26.12.0 (the config's own copy), tombi 1.11.4 (Mason).
+- Already the newest: Neovim 0.12.7, bob, Kulala's core 3.2.1, Codex CLI, Claude Code, the ACP adapters, tree-sitter, kulala-fmt, kulala-ls; no pinned plugin has a newer major version.
+- The whole-config test now also runs on a normal machine (it stopped with an error when every Treesitter parser is installed).
+
+### 34. Neovim 0.13.0 (2026-12-09)
+
+- Neovim 0.13.0 works with the whole config; nothing had to be fixed.
+- `Esc` in Normal mode now also removes extra cursors (Neovim 0.13 has built-in multiple cursors: `Q` adds or removes one, select lines + `Q` puts one on each line, `zq*` one on every match of the word, `q=` makes them follow your movements, `gQ` brings the last ones back). Neovim's own key for removing them, `Ctrl+L`, moves to the right split here.
+- Different from before in Neovim itself: `Q` no longer replays the last recorded macro (use `@@` or `@a`); `ZR` restarts Neovim; `.` after a visual edit repeats on the same kind of text, not the same number of characters; undo puts the cursor back where it was; files changed outside Neovim reload right away.
+- Plugins: Avante (inline edit with Codex/Claude could delete the selected code instead of editing it — fixed), Neogit ("push elsewhere" pushes the current branch; better colours in diffs), Gitsigns (folds stay open while staging), Trouble, Oil, Conform, file icons, nvim-treesitter (Go parser from its maintained copy). No config changes needed.
+
+### 35. Restructured, tested and faster start (2026-12-14)
+
+Why: the parts written by AI tools had grown without tests, and some plugins loaded at every start without being
+needed. Goal: a structure that is easy to maintain, proof that nothing changed by accident, and rules any AI tool
+follows from now on.
+
+- **Faster start** (Mac, median of 7 starts): `nvim` 103 → 74 ms, `nvim file` 172 → 151 ms, `nvim .` 121 → 90 ms;
+  the start screen loads 23 plugins instead of 34.
+  - Indent guides, folds (ufo), word highlighting (illuminate) and TODO highlighting waited for `BufEnter`, which
+    also fires for the start screen and neo-tree, so they loaded at every start. They now load when a file is opened
+    or created. Checked: they work the same on a file given at start, opened later, and restored by a session.
+    (gitsigns got the same change, but still loads at start: barbar needs it for its git signs.)
+  - auto-session loaded Telescope at startup (and with it nvim-dap, Trouble and three extensions) only to offer
+    `:Telescope session-lens`. Telescope now loads when you first use it; `:AutoSession search` still opens the
+    session picker. `:Telescope session-lens` works only after Telescope was loaded once.
+- **Tools:** `:ToolsInstall` now installs the config's own copy of every tool, even when Mason or the system has one
+  (before, only `:ToolsInstallAll` did that). `:ToolsInstallMissing` installs only tools found nowhere (what
+  `:ToolsInstall` did before). In `:Tools`: `I` installs all ours, `M` installs missing ones. `:checkhealth
+alexander.tools` warns when a tool still uses Mason's or the system's copy. Mason stays the second choice for quick
+  installs.
+- **Safer updates:** an npm or GitHub tool is installed next to the working copy and swapped in only when complete, so
+  a failed update never breaks the tool. On Windows, updating a tool that is running (an open language server) now
+  reports "is it running?" and keeps the old copy; before, it claimed success while the old copy stayed.
+- **Windows:** file references in AI chats with Windows paths (`C:\proj\a.lua:12`) open now; before, they were never
+  found.
+- **Formatting:** every file type has one formatter, also in Neovim (`<leader>fm`): Markdown and YAML now through
+  prettier (120 columns, `.prettierrc.json`). All files of the config are formatted. The Kulala demo's request titles
+  were replaced by their names (that's how kulala-fmt formats).
+- **Code structure** (no change in behaviour): local AI is now a folder of small files (`plugins/ai/local_ai/`) instead
+  of one 793-line file; the tool installer and local AI share one JSON helper (`lua/alexander/util/json.lua`).
+- **Tests** (`.github/`): offline unit tests for all AI-written code (every line covered), a "break test" that proves
+  the tests notice mistakes, a startup test (which plugins load, do the file plugins work), and a snapshot tool to
+  compare the whole config before and after a change. The whole-config test no longer installs tools on your own
+  machine (only on GitHub's test machines).
+- **Smaller things you asked for:** every key description starts with a capital letter now (which-key showed half of
+  them lower-case); `illuminate/init.lua` returns a list like your other plugin files; nvim-dap is no longer a
+  Telescope dependency (Telescope's docs only show it as an example extension; it was loaded with every first Telescope
+  use) and has its own small spec (`nvim-dap/`) so it stays installed. Trouble stays a Telescope dependency: your
+  Telescope settings use it (`Ctrl+T`).
+- **Rules:** `AGENTS.md` now holds only the rules (structure, your plugin style, where AI code goes, how plugins should
+  load, formatting, tests, docs), for any AI tool. Today's state and open ideas moved to the new `STATUS.md`.
+- **Bugs found and fixed** (with your OK): a folder reference in an AI chat counted as a file while a file inside it
+  was open (it would have opened the folder); `:LocalAI host` stopped with an error if Neovim's state folder couldn't be
+  created; `NVIM_TS_PARSERS` (test machines only) kept an empty name for a double comma.
+- **PowerShell (`.ps1`):** a language server (problems, completion, hover: PowerShell Editor Services) and formatting
+  with `<leader>fm` (PSScriptAnalyzer, the official formatter). Both come from the config's own installer: the new tools
+  `pwsh` (PowerShell 7) and `powershell-editor-services`. The server starts only where pwsh is installed.
+  `build-windows.ps1` is formatted (`} else {` → `}` + `else {` on the next line: PowerShell's default style).
+  PowerShell 7 is also installed on your Mac with Homebrew, for the terminal.
+- **Runaway test processes (fixed):** while you were away, test processes kept your Mac at 100% CPU for over an hour.
+  Cause: the break test ran each test as Neovim → sealed Neovim; when a deliberate mistake caused an endless loop, the
+  time limit stopped only the outer process, the inner one kept looping without a parent, and such orphans piled up;
+  stopping the break test didn't touch them. Fix: every test program now has a watchdog (`.github/watchdog.lua`): it
+  stops itself and everything it started as soon as its caller is gone or its time limit passes, also inside endless
+  loops. Tested: endless loop, hung wait, started program, dead caller, and the break test killed mid-run: no process
+  left within seconds. Parallel break tests run under one supervising process (`mutate.lua --all`), never a shell job
+  runner, with a 30-second limit per test run.
+  - A second cause showed up in the next full run (two more orphans, killed at once): the watchdog noticed its caller was
+    gone, but Neovim's normal exit doesn't end the process when it is called from inside a running callback, so the
+    loop went on. The watchdog now ends its process directly. Re-tested every case plus the exact mistake that leaked
+    (9 endless loops in one file): 0 processes left. A test helper program that could stay open after a failed command
+    now always ends.
+- **Side effects of testing, cleaned up:** some test runs wrote into your real Neovim folders before the tests were
+  sealed: fake tools and log lines in the tools folder, two sessions for the test folders, compiled-Lua cache files,
+  and barbar's list of recently closed buffers (its earlier entries are lost; it's only a cache). Everything else was
+  moved to `~/nvim-backups/2026-12-14-test-leftovers/`; all tests now run sealed.
+
+### 36. Everything updated (2026-12-14)
+
+- **Plugins** (14): alpha (fix for Neovim 0.13), CodeCompanion 20.6.0 (new features only), conform, copilot.lua (newer
+  Copilot server), fzf-lua, gitsigns (no longer supports the old Neovim 0.11; 0.12 and 0.13 are fine), Kulala, Neogit,
+  nvim-dap, nvim-lint, nvim-lspconfig, nvim-treesitter (Go, Swift, Scala, Erlang, Perl and VHDL parsers rebuilt),
+  file icons, Oil (works with Neovim 0.13's own folder browser). No config changes needed. No pinned plugin has a new
+  major version (blink.cmp 2.0 isn't released; neo-tree has no v4 branch). Barbar stays on your local fork.
+- **Tools** (the config's own copies): prettier 3.10.3, lua-language-server 3.19.4, stylua 2.7.0, deno 2.9.9, hadolint
+  2.16.1, rust-analyzer 2026-12-14, typos-lsp 0.1.59, tombi 1.12.0. stylua 2.7 wraps a few long lines differently: all
+  Lua files reformatted (layout only). Deno and stylua now publish native Windows ARM builds: the Surface gets those
+  instead of the Intel ones.
+- **Mason** (second choice, not used while our copies exist): black, deno, hadolint, prettier, rust-analyzer, tombi,
+  typos-lsp updated.
+- **Kulala's core program** 3.2.1 → 3.2.4 (the version the updated plugin expects). **fzf** 0.76.0 and **codex-acp**
+  2.15.0 (Codex in Avante/CodeCompanion) updated; Neovim 0.13.0, Rust, tree-sitter, Codex, Claude Code and
+  claude-agent-acp were already current.
+- Tested after the update: unit tests, startup test and the whole-config test pass (0 warnings).
+
+### 37. Cleanup you decided on (2026-12-14)
+
+- **diffview → diffview+**: Neogit's diff view now comes from the maintained fork (`dlyongemallo/diffview-plus.nvim`,
+  release v0.40; the original had no change since Aug 2024). Same commands; Neogit's integration works unchanged
+  (tested: `:DiffviewOpen`).
+- **Switched off, still installed**: fzf-lua, mcphub, nvim-dap — installed but never configured (mcphub loaded with
+  every CodeCompanion start without doing anything). Each comes back by removing its `cond = false` once configured.
+- **Own folders** for LuaSnip, nvim-autopairs and lspkind (they were in the folder of the disabled nvim-cmp; blink.cmp
+  uses them). Their settings didn't change.
+- **nvim-cmp removed** (nvim-cmp, its six sources, copilot-cmp), replaced since October by blink.cmp. Backup of every
+  file, the exact versions and the downloaded plugin folders, with how to restore: `~/nvim-backups/2026-12-14-nvim-cmp/`.
+  Completion checked afterwards: blink.cmp, LuaSnip snippets, auto-closing brackets, Copilot.
+- **Decided against**: snacks.nvim (none of its parts would fully replace your setup with a gain) and, for now,
+  sidekick.nvim (noted in `STATUS.md` as an option for Copilot's next-edit suggestions). Comment.nvim stays: it can
+  comment part of a line, which Neovim's built-in `gc` can't. nvim-ufo stays too: Neovim's own folding was tested
+  against it and isn't the same (indentation folds leave out the header line; nested callbacks lose a fold level).
+
+### 38. Fixes after the first test on the Surface's Ubuntu (2026-12-14)
+
+- **PowerShell didn't start on Ubuntu**, so `<leader>fm` on a `.ps1` file did nothing (without an error) and the
+  PowerShell language server crashed. Cause: PowerShell needs the system package `libicu`, which isn't installed there.
+  Our copy now runs without it (a setting only for this tool, only on Linux); nothing to install with `sudo`.
+- **`:checkhealth alexander.tools` no longer asks for something impossible**: circom-lsp has no build for Linux on ARM,
+  so using the system's copy there is now shown as information, not as a warning.
+- **Tests leave nothing running, also not what a plugin started**: on Ubuntu, Copilot's own download kept running after a
+  test had ended. Every test now stops everything its Neovim started, however the test ends.
+- The whole-config test now really formats a PowerShell file and waits for its language server, so a PowerShell that
+  can't start is found by the test.
+
+### 39. Fixes after the first test on Windows (2026-12-14)
+
+- **`.ps1` files with mixed line ends are formatted too.** Windows programs can leave a file in which some lines end the
+  Windows way and some the Unix way. The PowerShell formatter refused those; now they come out with one kind.
+- **Formatting `.ps1` files gets more time**, because PowerShell starts slowly (0.8 s on the Surface's Ubuntu) and
+  formatting gave up after 1 second. The limit for `.ps1` files is now 15 seconds; other files are unchanged.
+- **The PowerShell language server always stops with Neovim.** On Windows it kept running after Neovim had closed, and
+  on the Mac and Ubuntu it sometimes ignored Neovim's request to stop (most often right after it had started). Now Neovim
+  waits for it at most 1 second, then stops it by force. Quitting usually takes about 0.2 s longer; right after the
+  server has started, the whole second.
+- **Avante's Codex and Claude chats work on Windows.** There Avante couldn't find the programs npm installs
+  ("program not found"); it now gets their full path. CodeCompanion's chats already worked.
+- **The whole-config test really reads `:checkhealth` again.** Since Neovim 0.13 that page is filled in the background,
+  and the test read it while it was still empty. So its "0 warnings" since the 0.13 update said nothing about
+  `:checkhealth`. It now waits for the page and fails if a part is missing.
+- **The startup test works with Windows' data folder** (`nvim-data`, not `nvim`). Without it Neovim found no plugins
+  there, and the test hung for 10 minutes. A Neovim that gets stuck is now reported after a minute.
+- `:checkhealth alexander.tools` no longer asks for ImageMagick on Windows, where pictures in Neovim aren't supported.
+- Four unit tests expected the Mac's line ends and paths; they now also fit Windows.
+
+### 40. Python finds a project's packages; format errors are always shown (2026-12-15)
+
+- **Python: packages from a project's own virtual environment are found.** The Python language server looked only at the
+  `python` command of the computer, so in a project with its own `.venv` (or `venv`) every installed package was marked
+  "could not be resolved", on the Mac too, unless the environment was activated before starting Neovim. Now the
+  project's environment is used by itself. An activated environment still goes first, and
+  `:LspPyrightSetPythonPath <path>` still changes it by hand.
+- **`<leader>fm` always says why it didn't format.** Until now only "Formatter failed" was shown, and only the first
+  time: while a formatter kept failing, pressing the key again did nothing without a word. Now every press shows the
+  formatter's own message (for example the line it can't read), also when there is no formatter for the file. One case
+  still shows nothing: a formatter that crashes without an error code (the plugin takes that for success).
+
+### 41. The Surface gets the config through git (2026-12-16)
+
+- The config is no longer copied to the Surface by hand: it's committed on the Mac, pushed to GitHub and pulled on Ubuntu
+  and Windows. A new file, `.gitattributes`, makes git keep the same line ends on every system; without it, git on
+  Windows could change 176 of the 177 files.

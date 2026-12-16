@@ -19,7 +19,7 @@ local M = {
 		"alexandr-martirosyan/barbar.nvim",
 		-- Fallback for machines without the local checkout: the pushed filename_depth branch
 		-- (same commit as the local checkout). The fork's master is plain upstream.
-		commit = "a49658503cceab4c45ac9f37c695de0554df4162",
+		commit = "3aa77e1b342e2e7bbdcd8f4966fd9ba984bfb665",
 		dir = vim.uv.fs_stat(vim.fn.expand("~/projects/lua/barbar.nvim")) and vim.fn.expand("~/projects/lua/barbar.nvim")
 			or nil,
 		dependencies = {

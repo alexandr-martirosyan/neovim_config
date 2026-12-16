@@ -13,7 +13,7 @@ local function highlights()
 	-- Neo-tree uses its own separator group; Catppuccin paints it in the background colour (invisible)
 	vim.api.nvim_set_hl(0, "NeoTreeWinSeparator", { fg = "#6e738d", bg = "NONE" })
 	vim.api.nvim_set_hl(0, "LualineMessagePill", { bg = "#363a4f", fg = "#cad3f5" })
-	vim.api.nvim_set_hl(0, "CmpItemKindCopilot", { fg = "#6CC644" })
+	-- vim.api.nvim_set_hl(0, "CmpItemKindCopilot", { fg = "#6CC644" }) -- nvim-cmp removed (owner's request, 2026-12-14; backup: ~/nvim-backups/2026-12-14-nvim-cmp)
 	vim.api.nvim_set_hl(0, "BlinkCmpKindCopilot", { fg = "#6CC644" })
 end
 highlights()
@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = highlight
 -- buffer list. Runs once; empty buffers you create yourself later are never touched.
 -- Only unnamed, unmodified, completely empty, normal buffers are removed.
 local started_in_folder = vim.fn.argc(-1) == 1
-	and (vim.uv.fs_stat(vim.fn.argv(0)) or {}).type == "directory"
+	and (vim.uv.fs_stat(vim.fn.argv(0) --[[@as string]]) or {}).type == "directory"
 vim.api.nvim_create_autocmd("BufEnter", {
 	group = group,
 	callback = function(ev)

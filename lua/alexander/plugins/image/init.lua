@@ -3,6 +3,11 @@
 --   sixel: iTerm2 (macOS), Windows Terminal (also when running WSL inside it)
 -- Any other terminal: image.nvim stays disabled (installed, just not loaded).
 local function image_backend()
+	-- image.nvim doesn't support native Windows ("unsupported OS — cannot query terminal size" at every start, even in
+	-- Windows Terminal); WSL inside Windows Terminal works (sixel, below).
+	if vim.fn.has("win32") == 1 then
+		return nil
+	end
 	local term, program = vim.env.TERM or "", vim.env.TERM_PROGRAM or ""
 	if vim.env.KITTY_WINDOW_ID or term == "xterm-kitty" or term == "xterm-ghostty" or program == "ghostty" then
 		return "kitty"

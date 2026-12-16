@@ -28,13 +28,13 @@ M.opts = {
 
 M.keys = {
 	-- Move to previous/next
-	{ "<S-h>", "<Cmd>BufferPrevious<CR>", mode = "n", desc = "buffer goto previous" },
-	{ "<S-l>", "<Cmd>BufferNext<CR>", mode = "n", desc = "buffer goto next" },
+	{ "<S-h>", "<Cmd>BufferPrevious<CR>", mode = "n", desc = "Buffer goto previous" },
+	{ "<S-l>", "<Cmd>BufferNext<CR>", mode = "n", desc = "Buffer goto next" },
 	-- Re-order to previous/next
-	{ "<A-,>", "<Cmd>BufferMovePrevious<CR>", mode = "n", desc = "buffer move previous" },
-	{ "<A-.>", "<Cmd>BufferMoveNext<CR>", mode = "n", desc = "buffer move next" },
+	{ "<A-,>", "<Cmd>BufferMovePrevious<CR>", mode = "n", desc = "Buffer move previous" },
+	{ "<A-.>", "<Cmd>BufferMoveNext<CR>", mode = "n", desc = "Buffer move next" },
 	-- Goto buffer in position...
-	{ "<A-0>", "<Cmd>BufferLast<CR>", mode = "n", desc = "buffer goto last" },
+	{ "<A-0>", "<Cmd>BufferLast<CR>", mode = "n", desc = "Buffer goto last" },
 	-- map('n', '<A-2>', '<Cmd>BufferGoto 2<CR>', opts)
 	-- map('n', '<A-3>', '<Cmd>BufferGoto 3<CR>', opts)
 	-- map('n', '<A-4>', '<Cmd>BufferGoto 4<CR>', opts)
@@ -45,12 +45,12 @@ M.keys = {
 	-- map('n', '<A-9>', '<Cmd>BufferGoto 9<CR>', opts)
 	-- Pin/unpin buffer
 	-- was <A-p>; that key is vim-illuminate's "previous reference"
-	{ "<leader>bp", "<Cmd>BufferPin<CR>", mode = "n", desc = "buffer pin" },
+	{ "<leader>bp", "<Cmd>BufferPin<CR>", mode = "n", desc = "Buffer pin" },
 	-- Goto pinned/unpinned buffer
 	--                 :BufferGotoPinned
 	--                 :BufferGotoUnpinned
 	-- Close buffer
-	{ "<leader>x", "<Cmd>BufferClose<CR>", mode = "n", desc = "buffer close" },
+	{ "<leader>x", "<Cmd>BufferClose<CR>", mode = "n", desc = "Buffer close" },
 	-- Wipeout buffer
 	--                 :BufferWipeout
 	-- Close commands
@@ -69,13 +69,13 @@ M.keys = {
 	},
 	{ "<leader>bv", "<Cmd>BufferCloseAllButVisible<CR>", mode = "n", desc = "Close every buffer except visible" },
 	-- Magic buffer-picking mode
-	{ "<A-S-p>", "<Cmd>BufferPick<CR>", mode = "n", desc = "buffer pick" },
+	{ "<A-S-p>", "<Cmd>BufferPick<CR>", mode = "n", desc = "Buffer pick" },
 	-- Sort automatically by...
-	{ "<leader>bb", "<Cmd>BufferOrderByBufferNumber<CR>", mode = "n", desc = "buffer order by buffer number" },
-	{ "<leader>bn", "<Cmd>BufferOrderByName<CR>", mode = "n", desc = "buffer order by name" },
-	{ "<leader>bd", "<Cmd>BufferOrderByDirectory<CR>", mode = "n", desc = "buffer order by directory" },
-	{ "<leader>bl", "<Cmd>BufferOrderByLanguage<CR>", mode = "n", desc = "buffer order by language" },
-	{ "<leader>bw", "<Cmd>BufferOrderByWindowNumber<CR>", mode = "n", desc = "buffer order by window number" },
+	{ "<leader>bb", "<Cmd>BufferOrderByBufferNumber<CR>", mode = "n", desc = "Buffer order by buffer number" },
+	{ "<leader>bn", "<Cmd>BufferOrderByName<CR>", mode = "n", desc = "Buffer order by name" },
+	{ "<leader>bd", "<Cmd>BufferOrderByDirectory<CR>", mode = "n", desc = "Buffer order by directory" },
+	{ "<leader>bl", "<Cmd>BufferOrderByLanguage<CR>", mode = "n", desc = "Buffer order by language" },
+	{ "<leader>bw", "<Cmd>BufferOrderByWindowNumber<CR>", mode = "n", desc = "Buffer order by window number" },
 }
 
 return M

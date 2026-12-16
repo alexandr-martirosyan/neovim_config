@@ -65,17 +65,17 @@ M.toggle_exclusive = function(target_id)
 end
 
 M.keys = {
-	{ "<A-v>", "<cmd>1ToggleTerm direction=vertical<cr>", mode = { "n", "t" }, desc = "terminal vertical term" },
-	{ "<A-h>", "<cmd>1ToggleTerm direction=horizontal<cr>", mode = { "n", "t" }, desc = "terminal horizontal term" },
-	{ "<A-i>", "<cmd>1ToggleTerm direction=float<cr>", mode = { "n", "t" }, desc = "terminal float term" },
-	{ "<A-t>", "<cmd>1ToggleTerm direction=tab<cr>", mode = { "n", "t" }, desc = "terminal tab term" },
+	{ "<A-v>", "<cmd>1ToggleTerm direction=vertical<cr>", mode = { "n", "t" }, desc = "Terminal vertical term" },
+	{ "<A-h>", "<cmd>1ToggleTerm direction=horizontal<cr>", mode = { "n", "t" }, desc = "Terminal horizontal term" },
+	{ "<A-i>", "<cmd>1ToggleTerm direction=float<cr>", mode = { "n", "t" }, desc = "Terminal float term" },
+	{ "<A-t>", "<cmd>1ToggleTerm direction=tab<cr>", mode = { "n", "t" }, desc = "Terminal tab term" },
 	{
 		"<A-1>",
 		function()
 			require("alexander.plugins.toggleterm.toggleterm").toggle_exclusive(2)
 		end,
 		mode = { "n", "t" },
-		desc = "tab terminal #2",
+		desc = "Tab terminal #2",
 	},
 	{
 		"<A-2>",
@@ -83,7 +83,7 @@ M.keys = {
 			require("alexander.plugins.toggleterm.toggleterm").toggle_exclusive(3)
 		end,
 		mode = { "n", "t" },
-		desc = "tab terminal #3",
+		desc = "Tab terminal #3",
 	},
 	{ "<leader>pt", "<cmd>TermSelect<CR>", mode = "n", desc = "Select terminal" },
 }

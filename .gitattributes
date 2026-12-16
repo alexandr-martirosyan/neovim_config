@@ -1,0 +1,2 @@
+# The same line ends (LF) on every system, so that a clone on Windows has exactly the same files as on the Mac.
+* text=auto eol=lf

@@ -6,7 +6,7 @@ formatting, UFO folds, ToggleTerm, and two AI frontends (Avante, CodeCompanion) 
 
 ## Requirements
 
-- Neovim 0.12 or newer. The migration was tested with 0.12.6.
+- Neovim 0.12 or newer. Tested with 0.13.0.
 - Git, curl, a C compiler, make, and **tree-sitter-cli >= 0.26.1**. On Homebrew,
   `brew install tree-sitter-cli`; the `tree-sitter` formula alone is only a library.
 - Rust/Cargo for Avante's current native build and LuaSnip's optional build tools.
@@ -16,8 +16,11 @@ formatting, UFO folds, ToggleTerm, and two AI frontends (Avante, CodeCompanion) 
 - `lazygit` for the LazyGit UI; the database's command-line client (e.g. `psql`, `mysql`) for
   vim-dadbod-ui. Connections are stored outside the repo in `~/.local/share/nvim/db_ui/`.
 - `codex` and `codex-acp` on PATH for the configured Codex integrations; `claude` and `claude-agent-acp`
-  (`npm i -g @agentclientprotocol/claude-agent-acp`) for Claude, logged in with `claude auth login --claudeai`. No local AI is
-  configured; commented templates for oMLX, llama.cpp and LM Studio are in the Avante and CodeCompanion configs.
+  (`npm i -g @agentclientprotocol/claude-agent-acp`) for Claude, logged in with `claude auth login --claudeai`. Local AI
+  servers (oMLX/vLLM :8000, llama.cpp :8080, LM Studio :1234) are used when running: `<leader>il` / `:LocalAI`.
+  Servers on other computers: copy `local-ai.example.json` to `local-ai.json` (git-ignored, stays on your machines)
+  and edit it, or add hosts from Neovim with `:LocalAI host add <name> <address|link> [tool]`; without that file only
+  this computer is used. `:LocalAI status` shows what's reachable.
 - Kulala Core license access for the upgraded HTTP backend; see below.
 
 ## Layout and ownership
@@ -67,9 +70,10 @@ remains available. Bufferline was removed on request.
 
 ## Language tools
 
-Use `:MasonInstallAll` for missing packages from
-`plugins/diagnostics/lsp/mason/settings.lua`. `:MasonReinstallAll` intentionally
-forces reinstallation of that list. Merely installing another LSP does not enable
+`:ToolsInstall` installs the config's own copy of every tool (`:ToolsInstallMissing`: only tools found nowhere; the
+installer's list is `lua/alexander/tools/list.lua`; it needs npm and uv — `:checkhealth alexander.tools` shows what's
+missing and how to install it). `:Tools` shows every tool and which copy is used (ours → Mason → system). Mason stays
+for browsing and quick installs. Merely installing another LSP does not enable
 it: edit `settings.servers` to opt it in. Approved servers installed during a
 session activate automatically. Circom remains opt-in via `enable_circom`.
 Lua libraries are supplied by lazydev. Native root detection separates Node and
@@ -92,8 +96,8 @@ this machine; the old 0.7.0 backend is not used). The steps below are for a new 
    Alternatively pass `KULALA_CORE_LICENSE_TOKEN` through the environment of the
    process launching Neovim. Never commit a token in this configuration.
 4. After activation, check a local request with `<leader>Rs` and the response window's
-   tabs/winbar. `<leader>fm` formats `.http` files with `kulala-fmt` (`npm i -g
-   @dont-be-evil-company/kulala-fmt`; Mason's package is outdated); Kulala's language server does not format.
+   tabs/winbar. `<leader>fm` formats `.http` files with `kulala-fmt` (installed by
+   `:ToolsInstall`); Kulala's language server does not format.
 
 The public demo's response assertions were corrected without executing its
 POST/PATCH/DELETE requests. A script-only mock check is documented in the notes.
@@ -112,7 +116,8 @@ user's remote fork pinned in the spec. The fallback is not a claim that the loca
 fork has the same HEAD. Keep that distinction when updating.
 
 See [CONFIG_GUIDE.md](CONFIG_GUIDE.md) for a full description of the config (every plugin,
-shortcut and feature), [AGENTS.md](AGENTS.md) for the current state and open items,
+shortcut and feature), [AGENTS.md](AGENTS.md) for the rules when changing it (also for AI tools),
+[STATUS.md](STATUS.md) for the current state and open items,
 [CHANGELOG.md](CHANGELOG.md) for conceptual changes and
 [MIGRATION_NOTES.md](MIGRATION_NOTES.md) for exact revisions, compatibility,
 validation, deferred suggestions, and the complete pre-migration backup path.

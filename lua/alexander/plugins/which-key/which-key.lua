@@ -26,7 +26,7 @@ M.opts = {
 }
 
 M.keys = {
-	{ "<leader>wK", "<cmd>WhichKey <CR>", mode = "n", desc = "whichkey all keymaps" },
+	{ "<leader>wK", "<cmd>WhichKey <CR>", mode = "n", desc = "Whichkey all keymaps" },
 	{
 		"<leader>wk",
 		function()
@@ -36,7 +36,7 @@ M.keys = {
 			end
 		end,
 		mode = "n",
-		desc = "whichkey query lookup",
+		desc = "Whichkey query lookup",
 	},
 	{
 		"<leader>?",

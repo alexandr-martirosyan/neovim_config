@@ -2,31 +2,37 @@
 local map = vim.keymap.set
 -- local nomap = vim.keymap.del
 
--- map("i", "<C-b>", "<ESC>^i", { desc = "move beginning of line" })
--- map("i", "<C-e>", "<End>", { desc = "move end of line" })
+-- map("i", "<C-b>", "<ESC>^i", { desc = "Move beginning of line" })
+-- map("i", "<C-e>", "<End>", { desc = "Move end of line" })
 -- Disabled: never used; restores built-in <C-h> backspace, <C-j> new line, <C-k> digraphs
--- map("i", "<C-h>", "<Left>", { desc = "move left" })
--- map("i", "<C-l>", "<Right>", { desc = "move right" })
--- map("i", "<C-j>", "<Down>", { desc = "move down" })
--- map("i", "<C-k>", "<Up>", { desc = "move up" })
+-- map("i", "<C-h>", "<Left>", { desc = "Move left" })
+-- map("i", "<C-l>", "<Right>", { desc = "Move right" })
+-- map("i", "<C-j>", "<Down>", { desc = "Move down" })
+-- map("i", "<C-k>", "<Up>", { desc = "Move up" })
 
 -- Moved to smart-splits (plugins/smart-splits): same keys, but they also cross into tmux panes
--- map({ "n", "x" }, "<C-h>", "<C-w>h", { desc = "switch window left" })
--- map({ "n", "x" }, "<C-l>", "<C-w>l", { desc = "switch window right" })
--- map({ "n", "x" }, "<C-j>", "<C-w>j", { desc = "switch window down" })
--- map({ "n", "x" }, "<C-k>", "<C-w>k", { desc = "switch window up" })
+-- map({ "n", "x" }, "<C-h>", "<C-w>h", { desc = "Switch window left" })
+-- map({ "n", "x" }, "<C-l>", "<C-w>l", { desc = "Switch window right" })
+-- map({ "n", "x" }, "<C-j>", "<C-w>j", { desc = "Switch window down" })
+-- map({ "n", "x" }, "<C-k>", "<C-w>k", { desc = "Switch window up" })
 
-map("n", "<Esc>", "<cmd>noh<CR>", { desc = "general clear highlights" })
+-- map("n", "<Esc>", "<cmd>noh<CR>", { desc = "General clear highlights" })
+-- Also removes the extra cursors of Neovim 0.13's multicursor (Q, zq…): its own key for that, Ctrl+L, moves to the
+-- right split here (smart-splits). `gQ` brings the cursors back. See :help multicursor.
+map("n", "<Esc>", function()
+	vim.cmd.nohlsearch()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear highlights and extra cursors" })
 
-map("n", "<leader>ln", "<cmd>set nu!<CR>", { desc = "toggle line number" })
+map("n", "<leader>ln", "<cmd>set nu!<CR>", { desc = "Toggle line number" })
 -- moved from <leader>rn, which is LSP rename in LSP buffers
-map("n", "<leader>lr", "<cmd>set rnu!<CR>", { desc = "toggle relative number" })
+map("n", "<leader>lr", "<cmd>set rnu!<CR>", { desc = "Toggle relative number" })
 
 -- global lsp mappings
 map("n", "<leader>ds", vim.diagnostic.setloclist, { desc = "LSP diagnostic loclist" })
 
 -- Terminal
-map("t", "<C-x>", "<C-\\><C-N>", { desc = "terminal escape terminal mode" })
+map("t", "<C-x>", "<C-\\><C-N>", { desc = "Terminal escape terminal mode" })
 
 -------------------------------------- User ------------------------------------------
 
@@ -76,3 +82,21 @@ map("n", "<leader>sS", "<cmd>botright vsplit<CR>", { desc = "Split full height o
 -- Insert new line without entering insert mode
 map("n", "<leader>o", 'o<ESC>0"_D', { desc = "New line without insert mode" })
 map("n", "<leader>O", 'O<ESC>0"_D', { desc = "New line without insert mode" })
+
+-- Local AI (oMLX/vLLM, llama.cpp, LM Studio): choose which running tool CodeCompanion's auto_local uses
+-- (inline / cmd / background), or go back to automatic. See lua/alexander/plugins/ai/local_ai.lua.
+-- vim.api.nvim_create_user_command("LocalAI", function()
+-- 	require("alexander.plugins.ai.local_ai").pick()
+-- end, { desc = "Pick the local AI tool" })
+-- `:LocalAI host` picks or adds hosts (servers on other computers, from local-ai.json in this folder),
+-- `:LocalAI status` shows what's reachable, `:LocalAI key` enters a key for this session.
+vim.api.nvim_create_user_command("LocalAI", function(o)
+	require("alexander.plugins.ai.local_ai").command(o.fargs)
+end, {
+	nargs = "*",
+	complete = function(...)
+		return require("alexander.plugins.ai.local_ai").complete(...)
+	end,
+	desc = "Local AI: pick the tool, or set the host",
+})
+vim.keymap.set("n", "<leader>il", "<cmd>LocalAI<CR>", { desc = "Local AI: pick tool" })

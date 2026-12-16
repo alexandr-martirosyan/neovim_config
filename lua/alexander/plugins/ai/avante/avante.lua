@@ -1,4 +1,5 @@
 local M = {}
+local local_ai = require("alexander.plugins.ai.local_ai")
 
 M.init = function()
 	local group = vim.api.nvim_create_augroup("AlexanderAvanteFileReference", { clear = true })
@@ -18,6 +19,19 @@ M.init = function()
 	})
 end
 
+-- Avante's own ACP part (written in Rust) starts the agent program itself and finds only `<name>.exe` on Windows, but
+-- npm installs `<name>.cmd` there ("program not found"). So on Windows it gets the full path, looked up when Neovim
+-- starts (restart Neovim after installing a program). Elsewhere: the plain name. (2026-12-14)
+function M.program(name)
+	if vim.fn.has("win32") == 1 then
+		local path = vim.fn.exepath(name)
+		if path ~= "" then
+			return path
+		end
+	end
+	return name
+end
+
 M.opts = {
 	provider = "codex",
 	mode = "agentic",
@@ -27,7 +41,8 @@ M.opts = {
 	-- ACP providers preserved for reference
 	acp_providers = {
 		codex = {
-			command = "codex-acp",
+			-- command = "codex-acp", -- before 2026-12-14; Windows needs the full path (M.program)
+			command = M.program("codex-acp"),
 			args = {
 				"-c",
 				'web_search="live"',
@@ -42,7 +57,8 @@ M.opts = {
 		-- Switch with <leader>iap (a picker; `:AvanteSwitchProvider --save` keeps the choice). Permissions are asked in Avante
 		-- (Avante's default ACP_PERMISSION_MODE=bypassPermissions is not read by claude-agent-acp 0.89+).
 		["claude-code"] = {
-			command = "claude-agent-acp",
+			-- command = "claude-agent-acp", -- before 2026-12-14; Windows needs the full path (M.program)
+			command = M.program("claude-agent-acp"),
 			args = {},
 			env = {
 				NODE_NO_WARNINGS = "1",
@@ -50,7 +66,19 @@ M.opts = {
 		},
 	},
 
-	-- Local AI servers (none configured; uncomment one and set the model to use it with :AvanteSwitchProvider).
+	-- Avante's own ChatGPT login (Plus/Pro subscription, no API key): `:Avante chatgpt login` once, then pick
+	-- `openai` with <leader>iap; models with :AvanteModels (default gpt-6-luna). Unlike the ACP providers, Avante's
+	-- own assistant does the work here. See AVANTE_BUILTIN_LOGINS.md (auto-suggestions, limits, Claude login risk).
+	-- Local AI (omlx_vllm, llama_cpp, lm_studio, auto_local; see ai/local_ai.lua): pick with <leader>iap. Before every
+	-- request the loaded model and the address are read from the server (M.config); nothing loaded → nothing is sent.
+	providers = vim.tbl_extend("force", {
+		openai = {
+			auth_type = "subscription",
+		},
+	}, local_ai.avante_providers()),
+
+	-- Local AI servers (none configured; uncomment one, set the model and pick it with <leader>iap).
+	-- (Put an uncommented local provider inside the `providers` table above.)
 	-- oMLX http://localhost:8000, llama.cpp server http://localhost:8080, LM Studio http://localhost:1234;
 	-- all three offer an OpenAI-style (/v1/chat/completions) and an Anthropic-style (/v1/messages) API.
 	-- providers = {
@@ -128,6 +156,32 @@ M.opts = {
 	},
 }
 
+-- NOTE: this CHANGES AVANTE'S DEFAULT BEHAVIOUR (our choice, 2026-12-06). To get Avante's default back (lists
+-- remembered for the session; a fresh one only with `:AvanteModels --no-cache`), comment out the
+-- `M.fresh_model_lists()` line in M.config below.
+-- Avante remembers each provider's model list for the whole Neovim session, so a model loaded or unloaded meanwhile
+-- (oMLX, LM Studio, a new ChatGPT model) wouldn't show up. Every model picker (<leader>iam, :AvanteModels, /models)
+-- asks again instead, as `:AvanteModels --no-cache` does. Only the list is affected: requests and prompt caches aren't.
+function M.fresh_model_lists()
+	local ok, selector = pcall(require, "avante.model_selector")
+	if not ok or type(selector.open) ~= "function" then
+		return vim.notify(
+			"Avante changed: model lists are no longer refreshed (avante.model_selector.open missing).",
+			vim.log.levels.WARN
+		)
+	end
+	local open = selector.open
+	selector.open = function(all, timeout, _, default_query)
+		return open(all, timeout, true, default_query)
+	end
+end
+
+M.config = function(_, opts)
+	require("avante").setup(opts)
+	local_ai.hook_avante()
+	M.fresh_model_lists() -- NOTE: changes Avante's default (model lists always fresh); see above to undo
+end
+
 M.cmd = {
 	"Avante",
 	"AvanteAsk",
@@ -146,15 +200,16 @@ M.cmd = {
 	"AvanteModels",
 	"AvanteACPModels",
 	"AvanteACPModes",
-	"AvanteSwitchSelectorProvider",
-	"AvanteSwitchInputProvider",
+	-- Removed by Avante (Nov 2026, "drop rarely used input/selector provider switching"); set them in opts instead.
+	-- "AvanteSwitchSelectorProvider",
+	-- "AvanteSwitchInputProvider",
 }
 
 M.keys = {
-	{ "<leader>iaa", "<cmd>AvanteAsk<CR>", mode = "n", desc = "avante ask" },
-	{ "<leader>iaa", ":AvanteAsk<CR>", mode = "x", desc = "avante ask selection" },
-	{ "<leader>iae", ":AvanteEdit<CR>", mode = "x", desc = "avante edit selection" },
-	{ "<leader>iac", "<cmd>AvanteChat<CR>", mode = "n", desc = "avante chat" },
+	{ "<leader>iaa", "<cmd>AvanteAsk<CR>", mode = "n", desc = "Avante ask" },
+	{ "<leader>iaa", ":AvanteAsk<CR>", mode = "x", desc = "Avante ask selection" },
+	{ "<leader>iae", ":AvanteEdit<CR>", mode = "x", desc = "Avante edit selection" },
+	{ "<leader>iac", "<cmd>AvanteChat<CR>", mode = "n", desc = "Avante chat" },
 	-- Same action as Avante's `mappings.new_ask`, defined here so the key also loads Avante.
 	{
 		"<leader>ian",
@@ -162,22 +217,22 @@ M.keys = {
 			require("avante.api").ask({ new_chat = true })
 		end,
 		mode = { "n", "x" },
-		desc = "avante new ask",
+		desc = "Avante new ask",
 	},
-	{ "<leader>iaN", "<cmd>AvanteChatNew<CR>", mode = "n", desc = "avante new chat" },
+	{ "<leader>iaN", "<cmd>AvanteChatNew<CR>", mode = "n", desc = "Avante new chat" },
 	{
 		"<leader>iaz",
 		function()
 			require("avante.api").zen_mode()
 		end,
 		mode = "n",
-		desc = "avante zen mode",
+		desc = "Avante zen mode",
 	},
-	{ "<leader>iat", "<cmd>Avante toggle<CR>", mode = "n", desc = "toggle avante sidebar" },
+	{ "<leader>iat", "<cmd>Avante toggle<CR>", mode = "n", desc = "Toggle avante sidebar" },
 	-- Previously added by Avante's automatic keymaps (behaviour.auto_set_keymaps, now off).
-	{ "<leader>iad", "<Plug>(AvanteToggleDebug)", mode = "n", remap = true, desc = "toggle avante debug" },
-	{ "<leader>iaC", "<Plug>(AvanteToggleSelection)", mode = "n", remap = true, desc = "toggle avante selection" },
-	{ "<leader>iaS", "<Plug>(AvanteToggleSuggestion)", mode = "n", remap = true, desc = "toggle avante suggestion" },
+	{ "<leader>iad", "<Plug>(AvanteToggleDebug)", mode = "n", remap = true, desc = "Toggle avante debug" },
+	{ "<leader>iaC", "<Plug>(AvanteToggleSelection)", mode = "n", remap = true, desc = "Toggle avante selection" },
+	{ "<leader>iaS", "<Plug>(AvanteToggleSuggestion)", mode = "n", remap = true, desc = "Toggle avante suggestion" },
 	-- `mappings.files.add_current` is only set by Avante's automatic keymaps (off), so it is defined here,
 	-- doing what Avante's own mapping does: add the current buffer to the open sidebar's files. It is a
 	-- toggle: a file that is already in the list (e.g. added automatically) is removed again.
@@ -200,18 +255,18 @@ M.keys = {
 			end
 		end,
 		mode = "n",
-		desc = "avante add current file",
+		desc = "Avante add current file",
 	},
-	{ "<leader>iaB", "<Plug>(AvanteAddAllBuffers)", mode = "n", remap = true, desc = "avante add all open buffers" },
-	{ "<leader>iaf", "<cmd>AvanteFocus<CR>", mode = "n", desc = "focus avante sidebar" },
-	{ "<leader>iar", "<cmd>AvanteRefresh<CR>", mode = "n", desc = "refresh avante" },
-	{ "<leader>ias", "<cmd>AvanteStop<CR>", mode = "n", desc = "stop avante request" },
-	{ "<leader>iah", "<cmd>Avante resume<CR>", mode = "n", desc = "avante history" },
-	{ "<leader>iam", "<cmd>AvanteModels<CR>", mode = "n", desc = "avante models" },
-	{ "<leader>iaM", "<cmd>Avante acp models<CR>", mode = "n", desc = "avante acp models" },
-	{ "<leader>iao", "<cmd>Avante acp modes<CR>", mode = "n", desc = "avante acp mode" },
-	{ "<leader>iaR", "<cmd>AvanteShowRepoMap<CR>", mode = "n", desc = "avante repo map" },
-	{ "<leader>iap", "<cmd>AvanteSwitchProvider<CR>", mode = "n", desc = "switch avante provider" },
+	{ "<leader>iaB", "<Plug>(AvanteAddAllBuffers)", mode = "n", remap = true, desc = "Avante add all open buffers" },
+	{ "<leader>iaf", "<cmd>AvanteFocus<CR>", mode = "n", desc = "Focus avante sidebar" },
+	{ "<leader>iar", "<cmd>AvanteRefresh<CR>", mode = "n", desc = "Refresh avante" },
+	{ "<leader>ias", "<cmd>AvanteStop<CR>", mode = "n", desc = "Stop avante request" },
+	{ "<leader>iah", "<cmd>Avante resume<CR>", mode = "n", desc = "Avante history" },
+	{ "<leader>iam", "<cmd>AvanteModels<CR>", mode = "n", desc = "Avante models" },
+	{ "<leader>iaM", "<cmd>Avante acp models<CR>", mode = "n", desc = "Avante acp models" },
+	{ "<leader>iao", "<cmd>Avante acp modes<CR>", mode = "n", desc = "Avante acp mode" },
+	{ "<leader>iaR", "<cmd>AvanteShowRepoMap<CR>", mode = "n", desc = "Avante repo map" },
+	{ "<leader>iap", "<cmd>AvanteSwitchProvider<CR>", mode = "n", desc = "Switch avante provider" },
 }
 
 return M

@@ -58,7 +58,12 @@ M.keys = {
 		desc = "Gitsigns toggle current line blame",
 	},
 	{ "<leader>gd", "<cmd>Gitsigns diffthis<CR>", mode = "n", desc = "Gitsigns diff this" },
-	{ "<leader>gD", '<cmd>lua require"gitsigns".diffthis("~")<CR>', mode = "n", desc = "Gitsigns diff this against the commit before HEAD (~)" },
+	{
+		"<leader>gD",
+		'<cmd>lua require"gitsigns".diffthis("~")<CR>',
+		mode = "n",
+		desc = "Gitsigns diff this against the commit before HEAD (~)",
+	},
 	{ "<leader>td", "<cmd>Gitsigns toggle_deleted<CR>", mode = "n", desc = "Gitsigns toggle deleted" },
 	{ "ih", ":<C-U>Gitsigns select_hunk<CR>", mode = { "o", "x" }, desc = "Gitsigns select hunk" },
 }
