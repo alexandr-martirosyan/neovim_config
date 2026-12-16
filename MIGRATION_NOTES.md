@@ -1096,6 +1096,8 @@ nil` vs bare `return`/`false` where only truthiness is used, `>=` vs `>` on valu
 
 - Trial clones of all 177 files on the Mac, compared by md5: `core.autocrlf=true` (Git for Windows' default) without
   `.gitattributes` 176 differ; with `* text=auto eol=lf` 0 differ; `autocrlf=false` 0 differ.
+- GitHub's Windows machines no longer have `unzip` (tools-test stopped before Neovim was installed) → both workflows unpack
+  Neovim with Windows' own `tar.exe`.
 - Pushing changes in `lua/alexander/tools/**` starts the `tools-test` workflow on GitHub (two Windows machines).
 
 ## 9. Prompt for the next AI

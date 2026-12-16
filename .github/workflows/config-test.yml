@@ -36,7 +36,7 @@ jobs:
             Windows-ARM64) f=nvim-win-arm64.zip; d=nvim-win-arm64 ;;
           esac
           curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/neovim/neovim/releases/download/stable/$f"
-          case "$f" in *.zip) unzip -q "$RUNNER_TEMP/$f" -d "$RUNNER_TEMP" ;; *) tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" ;; esac
+          case "$f" in *.zip) /c/Windows/System32/tar.exe -xf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" ;; *) tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" ;; esac
           echo "$RUNNER_TEMP/$d/bin" >> "$GITHUB_PATH"
       - name: Install uv (unix)
         if: runner.os != 'Windows'

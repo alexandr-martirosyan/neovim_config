@@ -455,3 +455,4 @@ alexander.tools` warns when a tool still uses Mason's or the system's copy. Maso
 - The config is no longer copied to the Surface by hand: it's committed on the Mac, pushed to GitHub and pulled on Ubuntu
   and Windows. A new file, `.gitattributes`, makes git keep the same line ends on every system; without it, git on
   Windows could change 176 of the 177 files.
+- The automatic tests on GitHub work again: GitHub had removed a program (`unzip`) that they used to unpack Neovim.
