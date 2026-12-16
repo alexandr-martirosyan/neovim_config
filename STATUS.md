@@ -24,7 +24,7 @@ every change. Rules are in `AGENTS.md`; how everything works is in `CONFIG_GUIDE
 - Removed only on the owner's request so far: CopilotChat, copilot-lsp, popup.nvim, bufferline, luafilesystem,
   mini.pick, telescope-media-files, nvim-cmp + its sources + copilot-cmp (2026-12-14).
 
-## Next session: owner's decisions of 2026-12-14 (do these first, then test on the Mac, then the Surface)
+## Owner's decisions of 2026-12-14 (all done)
 
 1. ~~diffview → maintained fork~~ **done**: `dlyongemallo/diffview-plus.nvim` v0.40 (renamed fork, same `diffview` module), tested with Neogit.
 2. ~~Disable fzf-lua, mcphub, nvim-dap~~ **done** (`cond = false`, still installed; checked they no longer load).
@@ -39,18 +39,14 @@ every change. Rules are in `AGENTS.md`; how everything works is in `CONFIG_GUIDE
 7. ~~nvim-ufo~~ **kept** (tested 2026-12-14: Neovim's own folding gave identical folds in 7 of 9 file types, but
    (a) indentation folds don't include the header line, and (b) only one fold can start per line, so nested callbacks
    like `each(x, function() … end)` lose a level). Not a full replacement → owner's rule: keep ufo.
-8. Mac: **done and tested** (unit, startup, config-test ALL PASSED / 0 warnings). Surface: **done** (2026-12-14). Package 5 installed and tested on
-   Ubuntu and Windows: unit 163 passed (100%), startup and config tests ALL PASSED with 0 warnings, `.ps1` formatting and
-   powershell_es (stops with Neovim), Codex/Claude in Avante and CodeCompanion answer on both. Only `STATUS.md` changed on
-   the Mac afterwards. Backups there: `~/nvim-config-before-2026-12-14` and `-package1/3/4-…` (Ubuntu, in ~), the same
-   in `%USERPROFILE%\Setup-Temp` (Windows). Left for the owner to decide: staging folders (`~/nvim-sync*` on the
-   Mac and Ubuntu, `nvim-sync-…`, `junction-check`, `outside` in Setup-Temp), the Mac's working copy
-   `~/nvim-restructure`, the backups. Windows has no `update_all`: codex, codex-acp, claude-agent-acp need
-   `npm update -g` there.
-
-9. CHANGELOG 40 (pyright uses `.venv`, format errors always shown): done and tested on the Mac; **not on the Surface yet**
-   (comes through git, CHANGELOG 41). Windows also has no `python` command (only the
-   Store placeholder); proposed: `uv python install --default` there.
+8. **Everything above is done and tested on all three** (2026-12-16, commit `7dd6c0c`): unit 169 passed (100%), startup and
+   config tests ALL PASSED with 0 warnings on the Mac, Ubuntu and Windows; `tools-test` passed on GitHub (Windows x64 and
+   ARM). The Surface's config folders are git clones now (AGENTS.md, Machines). Windows got the `python` command (uv,
+   3.15.2), a GitHub login and git name/e-mail; pushing from there was only tested with `--dry-run`.
+   - Not tested: AI chats beyond one question each (follow-up, file edit, permission prompt).
+   - Windows has no `update_all`: codex, codex-acp and claude-agent-acp need `npm install -g <package>@latest` there.
+   - Backups kept: `~/nvim-backups/` (Mac); `nvim-config-before-…` in `~` (Ubuntu) and `%USERPROFILE%\Setup-Temp`
+     (Windows). The transfer folders and working copy on the Mac are deleted.
 
 - Comment.nvim stays (it comments part of a line; built-in gc can't) — decided, don't suggest removing it again.
 
