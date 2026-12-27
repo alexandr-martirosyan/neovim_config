@@ -456,3 +456,20 @@ alexander.tools` warns when a tool still uses Mason's or the system's copy. Maso
   and Windows. A new file, `.gitattributes`, makes git keep the same line ends on every system; without it, git on
   Windows could change 176 of the 177 files.
 - The automatic tests on GitHub work again: GitHub had removed a program (`unzip`) that they used to unpack Neovim.
+
+### 42. Everything updated after the Mac reinstall (2026-12-27)
+
+- **Plugins** (20): Avante, catppuccin, CodeCompanion 20.7.0, copilot.lua, gitsigns (new continuous patch view),
+  grug-far, Kulala, lazy.nvim, lazydev, mini.icons, Neogit (fix: dropping stashes could lose data), nvim-autopairs,
+  nvim-lspconfig, nvim-treesitter (66 parsers rebuilt, among them Vim, comments and SCSS, which switched to new
+  grammars), treesitter-context, treesitter-textobjects, file icons, promise-async (used by folding), render-markdown,
+  vim-dadbod-ui. No pinned plugin has a new major version. Barbar stays on your local fork.
+- **One settings change:** Avante now marks its "thinking" part with a `[!THOUGHT]` line. render-markdown now knows that
+  marker (the setting Avante's README recommends), so it still shows as "Thought content 🤔" instead of the raw text.
+  Opening a Markdown file still doesn't load Avante.
+- **Tools:** the config's own copies were already the newest; Mason has nothing installed on this Mac. Neovim 0.13.0,
+  Codex, Claude Code and the ACP programs were current.
+- **After the reinstall:** Kulala's core program (3.2.4) was downloaded again with your saved license token, and image.nvim
+  was installed. Old history you didn't need went to the Trash: 4 unsaved-work files from the old account name, undo
+  history of 153 files that no longer exist, the old recent-files database (v1) and 76 empty Harpoon lists.
+- Tested after the update: unit tests, startup test and the whole-config test pass (0 warnings).

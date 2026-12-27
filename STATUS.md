@@ -3,7 +3,10 @@
 Where the config stands, what is waiting for the owner, and ideas that were offered but not decided. Update it with
 every change. Rules are in `AGENTS.md`; how everything works is in `CONFIG_GUIDE.md`.
 
-## State (2026-12-16)
+## State (2026-12-27)
+
+- **Mac reinstalled 2026-12-26** (new account name); config, plugins, tools and
+  history restored and checked (MIGRATION_NOTES 8zl). CHANGELOG 42 (update of 2026-12-27) is **not committed yet**.
 
 - Config: `~/.config/nvim`, branch `main` (the only branch). CHANGELOG sections 30–41 were committed and
   pushed on 2026-12-16; the Surface gets them through git. `lazy-lock.json` is tracked.
@@ -52,6 +55,10 @@ every change. Rules are in `AGENTS.md`; how everything works is in `CONFIG_GUIDE
 
 ## Waiting for the owner
 
+- Commit and push CHANGELOG 42 (plugin update of 2026-12-27), then the Surface pulls it (`git restore lazy-lock.json`
+  first; new plugin versions → `Lazy! restore`).
+- Recent files (`<leader>fr`) still list the old account's paths: run `:FrecencyValidate!` and choose "Yes" (or ask the
+  assistant to do it while Neovim is closed).
 - Should `<leader>iam` open the ACP agent's model list when the current provider is Codex or Claude? (asked
   2026-12-09, no answer yet).
 - **Dimming trial:** Catppuccin `dim_inactive` (10%) is on and colorful-winsep is `cond = false` (comments say
@@ -63,8 +70,8 @@ every change. Rules are in `AGENTS.md`; how everything works is in `CONFIG_GUIDE
   Neovim (needs `claude auth login --claudeai` once in iTerm2; if a plugin rejects the CLI login, fall back to
   `claude setup-token` stored in the macOS Keychain and read through CodeCompanion's `cmd:` env value — never write
   the token into a file).
-- Verified by the owner: Oil float border, separators, neo-tree thick separator, Kulala (license token works),
-  image.nvim (Sixel in iTerm2).
+- Verified by the owner: Oil float border, separators, neo-tree thick separator, Kulala (license token works; again
+  after the reinstall, 2026-12-27), image.nvim (Sixel in iTerm2), the Cmd/Ctrl swap after the reinstall.
 - Databases: container `stack-overflow-db` (port 55008) runs in Docker Desktop. Connection `live-bootcamp-docker-db`
   (localhost:5432) has no matching container (`ps-db` exists but publishes no port) — ask before touching it.
 - The public test branch `tools-installer-test` and the GitHub workflows: suggestions given 2026-12-14 (CHANGELOG 35),

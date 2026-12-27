@@ -1100,6 +1100,34 @@ nil` vs bare `return`/`false` where only truthiness is used, `>=` vs `>` on valu
   Neovim with Windows' own `tar.exe`.
 - Pushing changes in `lua/alexander/tools/**` starts the `tools-test` workflow on GitHub (two Windows machines).
 
+## 8zl. Update 2026-12-27 (after the macOS reinstall)
+
+- Mac reinstalled 2026-12-26; account renamed. Restored by the reinstall session;
+  checked here: unit/startup/config-test pass; pty and tmux starts (sealed state/data) attach lua_ls, pyright, typos_lsp,
+  render-markdown, treesitter; Copilot authenticated; undo files are read under the new path. Kulala core 3.2.4
+  downloaded with the saved token (owner sent the demo requests). Moved to the Trash (`/usr/bin/trash`): 4 swap files of
+  the old account, 153 undo files of missing files, `file_frecency.bin` (v1), 76 empty harpoon lists.
+  `file_frecency_v2.bin` still lists the old paths: `:FrecencyValidate!` removes them (asks first, db_safe_mode).
+- Backup: `~/nvim-backups/2026-12-27-before-update/` (lazy-lock.json, tool list). lazy `check` (sealed state/cache,
+  `TERM_PROGRAM=iTerm.app`) → 20 updates, all applied by `update` (lock = the check's list; image.nvim installed at its
+  locked commit). Commit subjects read for all 20. Breaking-marked ones that don't touch this config: nvim-treesitter
+  `@none` removed, vim/comment/scss/csharp/… parsers and queries replaced (no own queries here), mini.icons drops
+  Neovim 0.9, promise-async `Promise.any` rejects with AggregateError (nvim-ufo doesn't use `any`), lspconfig
+  scilab_ls option, dadbod-ui `db_ui_oracle_trim`. lspconfig rust_analyzer runs rustc with `RUSTUP_AUTO_INSTALL=0`.
+- Avante cb3b84f (history/render.lua) writes thinking as `> [!THOUGHT]` (was a "🤔 Thought content:" heading) and
+  offers `require("avante.config").render_markdown_avante_config()`. Its `file_types` entry `markdown.Avante` isn't
+  needed: render-markdown (980585a, core/manager.lua) also matches each part of a dotted filetype, so `Avante` matches.
+  Its callout is copied into `ai/init.lua` (a `require` there would load Avante with every Markdown file). Checked:
+  a `> [!THOUGHT]` buffer gets the "Thought content" virtual text; Avante stays unloaded.
+- Snapshot before/after: the callout, and `lazydev | LspDetach` gone (lazydev 0583847 registers LspAttach only).
+- Pinned majors (`git ls-remote --tags`): blink.cmp v1.10.2, codecompanion v20.7.0, smart-splits v3.0.0, LuaSnip v2.5.0,
+  window-picker v2.4.0, toggleterm v2.13.1, neo-tree 3.42.0 (v3.x branch; no v4) — no new majors.
+- Tools: `operations.update` → "All our tools are up to date"; Mason: no packages installed. `brew outdated` lists only
+  bottom (not used by Neovim). Parsers: 323 available, 0 missing; 66 rebuilt by the build step.
+- cond=false plugins (colorful-winsep, fzf-lua, mcphub, nvim-dap, nvim-dbee) aren't installed on a fresh machine (lazy
+  skips them) and keep their lock entries; lazy doesn't update them.
+- Checks: unit 169 passed (100%), startup ALL PASSED, config-test ALL PASSED, 0 warnings; stylua check ok.
+
 ## 9. Prompt for the next AI
 
 > Read AGENTS.md first (the rules), then STATUS.md (current state, what is pending). The prompt below is from the original migration and is partly outdated.

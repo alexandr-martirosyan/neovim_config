@@ -80,6 +80,19 @@ local M = {
 		ft = { "markdown", "codecompanion", "Avante" },
 		opts = {
 			file_types = { "markdown", "codecompanion", "Avante" },
+			-- NOTE: added 2026-12-27. Avante (since cb3b84f) writes its thinking as a `> [!THOUGHT]` callout instead
+			-- of a "🤔 Thought content:" heading; without this entry render-markdown shows it as a plain quote with the
+			-- raw "[!THOUGHT]" text. Same value as Avante's `require("avante.config").render_markdown_avante_config()`
+			-- (its README's render-markdown section), copied here so that opening a Markdown file doesn't load Avante.
+			-- To undo: delete `callout`.
+			callout = {
+				thought = {
+					raw = "[!THOUGHT]",
+					rendered = "Thought content 🤔 ",
+					highlight = "RenderMarkdownSuccess",
+					category = "github",
+				},
+			},
 		},
 	},
 	{

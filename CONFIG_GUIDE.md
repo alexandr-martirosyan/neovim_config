@@ -5,7 +5,7 @@ every shortcut and where it is defined, every plugin and what it does here, and 
 the repository. It is a reference for people and AI assistants working on this config.
 
 > **Snapshot.** Fully checked against commit `3abb37c` (2026-10-12), then updated with every later
-> change, up to and including CHANGELOG section 41 (2026-12-16). Verified by reading every file and by inspecting a running
+> change, up to and including CHANGELOG section 42 (2026-12-27). Verified by reading every file and by inspecting a running
 > Neovim (loaded plugins, real key mappings, buffer-local LSP/Kulala mappings).
 >
 > **Freshness check.** Compare the last commit that changed this file with the last commit that
@@ -882,7 +882,9 @@ Telescope `<leader>gt` status / `<leader>cm` commits.
   (default, `codex --no-alt-screen --search`) and `claude_code` (`claude`; `:CodeCompanionCLI agent=claude_code`).
   Log level ERROR. Commented templates for local servers (`local_openai` via `openai_compatible`, `local_anthropic`
   via `anthropic`) are still in `codecompanion.lua`. mcphub is a dependency awaiting configuration (`TODO`), switched off (`cond = false`) until then.
-- **render-markdown**: Markdown rendering in `markdown`, `codecompanion`, `Avante` buffers.
+- **render-markdown**: Markdown rendering in `markdown`, `codecompanion`, `Avante` buffers. NOTE: one added callout,
+  `thought` (`> [!THOUGHT]`, Avante's thinking), drawn as "Thought content 🤔" — the value Avante recommends; to undo,
+  delete `callout` in `ai/init.lua`.
 - **img-clip**: image paste into CodeCompanion (Markdown link, absolute path, no name prompt) and Avante
   (drag & drop in Insert mode, absolute path).
 
