@@ -6,7 +6,8 @@ every change. Rules are in `AGENTS.md`; how everything works is in `CONFIG_GUIDE
 ## State (2026-12-27)
 
 - **Mac reinstalled 2026-12-26** (new account name); config, plugins, tools and
-  history restored and checked (MIGRATION_NOTES 8zl). CHANGELOG 42 (update of 2026-12-27) is **not committed yet**.
+  history restored and checked (MIGRATION_NOTES 8zl). CHANGELOG 42 (update of 2026-12-27) is committed and pushed (`02b86a8`) and **tested on all three**: Surface
+  Ubuntu and Windows pulled it; unit 169 passed (100%), startup and config-test ALL PASSED, 0 warnings.
 
 - Config: `~/.config/nvim`, branch `main` (the only branch). CHANGELOG sections 30–41 were committed and
   pushed on 2026-12-16; the Surface gets them through git. `lazy-lock.json` is tracked.
@@ -55,8 +56,6 @@ every change. Rules are in `AGENTS.md`; how everything works is in `CONFIG_GUIDE
 
 ## Waiting for the owner
 
-- Commit and push CHANGELOG 42 (plugin update of 2026-12-27), then the Surface pulls it (`git restore lazy-lock.json`
-  first; new plugin versions → `Lazy! restore`).
 - Recent files (`<leader>fr`) still list the old account's paths: run `:FrecencyValidate!` and choose "Yes" (or ask the
   assistant to do it while Neovim is closed).
 - Should `<leader>iam` open the ACP agent's model list when the current provider is Codex or Claude? (asked
